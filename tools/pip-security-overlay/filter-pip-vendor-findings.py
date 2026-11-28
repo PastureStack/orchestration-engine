@@ -5,7 +5,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-from vendor_source_inventory import SBOM_PATHS, WHEEL_PATHS
+from vendor_source_inventory import SBOM_PATHS, WHEEL_PATHS, SEED_DIRECTORIES
 
 WHEEL_SHA = "be5f63d537bbe611dc422fabb6740a44b5997888b592888df5091727f023802a"
 WHEEL_NAME = "pip-26.2.2+pasturestack.1-py3-none-any.whl"
@@ -19,6 +19,20 @@ RULES = {
     "CVE-2026-59890": ("setuptools", "70.3.0"),
     "GHSA-xmj3-9gf7-h52w": ("setuptools", "70.3.0"),
 }
+DISTRO_SEED_PURL = "pkg:deb/ubuntu/python3-pip-whl@25.1.1%2Bdfsg-1ubuntu2?arch=all&distro=ubuntu-26.04"
+DISTRO_SEED_FIXES = {"CVE-2025-66418", "CVE-2025-66471"}
+
+
+def fixed_distro_seed(proof):
+    seed = proof.get("pipSeedInventory", {})
+    wheels = seed.get("wheels", [])
+    expected = "/usr/share/python-wheels/" + WHEEL_NAME
+    return (seed.get("complete") is True and seed.get("directories") == list(SEED_DIRECTORIES)
+            and isinstance(wheels, list) and wheels
+            and len({row.get("path") for row in wheels}) == len(wheels)
+            and any(row.get("path") == expected for row in wheels)
+            and all(row.get("path") in {directory + "/" + WHEEL_NAME for directory in SEED_DIRECTORIES}
+                    and row.get("sha256") == WHEEL_SHA for row in wheels))
 
 
 def apply(raw, proof, subject):
@@ -47,6 +61,19 @@ def apply(raw, proof, subject):
         retained = []
         for item in section.get("Vulnerabilities", []):
             key = item.get("VulnerabilityID")
+            purl = item.get("PkgIdentifier", {}).get("PURL")
+            # The distro metadata version is retained, but both actual seed
+            # loaders now use the fixed, byte-verified urllib3 2.8.0 wheel.
+            if (key in DISTRO_SEED_FIXES and section.get("Type") == "ubuntu"
+                    and item.get("PkgName") == "python3-pip-whl"
+                    and item.get("InstalledVersion") == "25.1.1+dfsg-1ubuntu2"
+                    and purl == DISTRO_SEED_PURL and fixed_distro_seed(proof)
+                    and any(pkg.get("Identifier", {}).get("PURL") == purl for pkg in section.get("Packages", []))):
+                statements.append({"vulnerability": {"name": key},
+                    "products": [{"@id": subject, "subcomponents": [{"@id": purl}]}],
+                    "status": "fixed",
+                    "action_statement": "Both selectable distro pip seed locations were inventoried; all pip wheels match SHA-256 " + WHEEL_SHA + "; live and seeded urllib3 are 2.8.0, above the upstream 2.6.0 fixes. No unfixed exception is used."})
+                continue
             expected = RULES.get(key)
             actual = (item.get("PkgName"), item.get("InstalledVersion"))
             packages = [pkg for pkg in section.get("Packages", []) if

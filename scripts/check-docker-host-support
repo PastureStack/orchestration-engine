@@ -17,19 +17,21 @@ require_line()
 }
 
 defaults=code/packaging/app-config/src/main/resources/META-INF/cattle/api-server/defaults.properties
-supported='supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0'
+supported='supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1'
 
 require_line "$defaults" "$supported"
-require_line "$defaults" 'newest.docker.version=v29.8.0'
-require_line Makefile 'DOCKER_VERSION ?= 29.9.2'
-require_line Dockerfile 'ARG DOCKER_VERSION=29.9.2'
-require_line Dockerfile.dapper 'ARG DOCKER_VERSION=29.9.2'
-require_line Dockerfile 'FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5 AS docker-cli-build'
-require_line Dockerfile.dapper 'FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5 AS docker-cli-build'
-require_line Dockerfile 'ARG DOCKER_CLI_COMMIT=a82e528901260c8df6073311379eac65f92db204'
-require_line Dockerfile.dapper 'ARG DOCKER_CLI_COMMIT=a82e528901260c8df6073311379eac65f92db204'
-require_line Dockerfile 'ADD --checksum=sha256:cdc8005e1958e90c035971b838cf333dc7602868c4e3ee2ccec859cf0ddc3c78 https://codeload.github.com/docker/cli/tar.gz/a82e528901260c8df6073311379eac65f92db204 /tmp/docker-cli.tar.gz'
-require_line Dockerfile.dapper 'ADD --checksum=sha256:cdc8005e1958e90c035971b838cf333dc7602868c4e3ee2ccec859cf0ddc3c78 https://codeload.github.com/docker/cli/tar.gz/a82e528901260c8df6073311379eac65f92db204 /tmp/docker-cli.tar.gz'
+require_line "$defaults" 'newest.docker.version=v29.10.1'
+require_line Makefile 'DOCKER_VERSION ?= 29.10.1'
+require_line Dockerfile 'ARG DOCKER_VERSION=29.10.1'
+require_line Dockerfile.dapper 'ARG DOCKER_VERSION=29.10.1'
+require_line Dockerfile 'ARG DOCKER_CLI_SOURCE_VERSION=29.10.0'
+require_line Dockerfile.dapper 'ARG DOCKER_CLI_SOURCE_VERSION=29.10.0'
+require_line Dockerfile 'FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS docker-cli-build'
+require_line Dockerfile.dapper 'FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS docker-cli-build'
+require_line Dockerfile 'ARG DOCKER_CLI_COMMIT=c48360f51c53d2029ab6721ad4d012f9e14df846'
+require_line Dockerfile.dapper 'ARG DOCKER_CLI_COMMIT=c48360f51c53d2029ab6721ad4d012f9e14df846'
+require_line Dockerfile 'ADD --checksum=sha256:d4655249709af495dc462d55fe0808f7524556b5c7e16965d18a4842d9f8919a https://codeload.github.com/docker/cli/tar.gz/c48360f51c53d2029ab6721ad4d012f9e14df846 /tmp/docker-cli.tar.gz'
+require_line Dockerfile.dapper 'ADD --checksum=sha256:d4655249709af495dc462d55fe0808f7524556b5c7e16965d18a4842d9f8919a https://codeload.github.com/docker/cli/tar.gz/c48360f51c53d2029ab6721ad4d012f9e14df846 /tmp/docker-cli.tar.gz'
 
 if grep -Fq 'download.docker.com/linux/static/stable' Dockerfile Dockerfile.dapper; then
     fail vulnerable_prebuilt_docker_cli
@@ -99,7 +101,10 @@ expected = {
     "v29.7.2": "supported",
     "v29.7.3": "unsupported",
     "v29.8.0": "supported",
-    "v29.8.1": "untested",
+    "v29.8.1": "unsupported",
+    "v29.10.0": "unsupported",
+    "v29.10.1": "supported",
+    "v29.10.2": "untested",
     "v30.0.0": "untested",
 }
 for candidate, state in expected.items():
@@ -109,4 +114,4 @@ for candidate, state in expected.items():
 print(f"DOCKER_HOST_CLASSIFICATION_OK cases={len(expected)}")
 PY
 
-printf 'DOCKER_HOST_SUPPORT_GATE_OK newest=29.8.0 exact_legacy_modern=24.0.9 docker_29_range=29.4.1..29.7.2 docker_29_8_0=exact broad_25_to_28=0\n'
+printf 'DOCKER_HOST_SUPPORT_GATE_OK newest=29.10.1 exact_legacy_modern=24.0.9 docker_29_range=29.4.1..29.7.2 docker_29_8_0=exact broad_25_to_28=0\n'

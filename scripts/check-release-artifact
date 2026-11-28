@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 artifact=${1:-dist/artifacts/cattle.jar}
-expected_version=${EXPECTED_ENGINE_VERSION:-0.183.395}
+expected_version=${EXPECTED_ENGINE_VERSION:-0.183.396}
 
 test -f "$artifact"
 artifact=$(realpath "$artifact")
@@ -93,9 +93,9 @@ tr -d '\r' <"$workdir/META-INF/maven/io.cattle/cattle-app/pom.properties" \
 app_config_defaults=$(unzip -p "$workdir/$app_config_entry" \
     META-INF/cattle/api-server/defaults.properties | tr -d '\r')
 printf '%s\n' "$app_config_defaults" | grep -Fx \
-    'supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0' >/dev/null
+    'supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1' >/dev/null
 printf '%s\n' "$app_config_defaults" | grep -Fx \
-    'newest.docker.version=v29.8.0' >/dev/null
+    'newest.docker.version=v29.10.1' >/dev/null
 
 for class_name in \
     io/cattle/platform/iaas/api/auth/projects/ProjectAccessService.class \

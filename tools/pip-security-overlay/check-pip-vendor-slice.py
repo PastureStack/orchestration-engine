@@ -9,7 +9,7 @@ from pathlib import Path
 import zipfile
 import pip
 from pip._vendor import msgpack, urllib3
-from vendor_source_inventory import inventory
+from vendor_source_inventory import inventory, pip_seed_inventory
 
 EXPECTED_SHA = "be5f63d537bbe611dc422fabb6740a44b5997888b592888df5091727f023802a"
 BOM_SHA = "3581cb8f0a6128c19ccec4e9aeab0d3ac8212fd19bd19d485b2e24fd4dc10f2a"
@@ -95,6 +95,7 @@ if __name__ == "__main__":
         with ensurepip._get_pip_whl_path_ctx() as wheel:
             result = verify(Path(wheel))
     result["vendorSourceInventory"] = inventory(Path("/"), EXPECTED_SHA, BOM_SHA)
+    result["pipSeedInventory"] = pip_seed_inventory(Path("/"), EXPECTED_SHA)
     data = json.dumps(result, indent=2) + "\n"
     if args.output:
         args.output.write_text(data)

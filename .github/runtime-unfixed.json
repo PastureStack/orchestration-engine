@@ -13,26 +13,44 @@
       "checkedAt": "2026-10-23"
     },
     {
-      "severity": "LOW",
-      "package": "login.defs",
       "id": "CVE-2024-56433",
-      "purl": "pkg:deb/ubuntu/login.defs@4.17.4-2ubuntu3?arch=all&distro=ubuntu-26.04&epoch=1",
+      "package": "login.defs",
       "version": "1:4.17.4-2ubuntu3",
+      "purl": "pkg:deb/ubuntu/login.defs@4.17.4-2ubuntu3?arch=all&distro=ubuntu-26.04&epoch=1",
+      "severity": "LOW",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2024-56433",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_shadow: deferred (2026-08-31). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2024-56433.json",
+      "vendorEvidenceSha256": "06ba02cc0d669dfd33bffc8926caad957a9cae26ee45b65b4988a3bc2441367b",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute shadow: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
-      "severity": "LOW",
-      "package": "passwd",
       "id": "CVE-2024-56433",
-      "purl": "pkg:deb/ubuntu/passwd@4.17.4-2ubuntu3?arch=amd64&distro=ubuntu-26.04&epoch=1",
+      "package": "passwd",
       "version": "1:4.17.4-2ubuntu3",
+      "purl": "pkg:deb/ubuntu/passwd@4.17.4-2ubuntu3?arch=amd64&distro=ubuntu-26.04&epoch=1",
+      "severity": "LOW",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2024-56433",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_shadow: deferred (2026-08-31). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2024-56433.json",
+      "vendorEvidenceSha256": "06ba02cc0d669dfd33bffc8926caad957a9cae26ee45b65b4988a3bc2441367b",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute shadow: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "purl": "pkg:deb/ubuntu/libelf1t64@0.194-4?arch=amd64&distro=ubuntu-26.04",
@@ -57,26 +75,44 @@
       "checkedAt": "2026-10-23"
     },
     {
-      "severity": "MEDIUM",
-      "package": "dash",
       "id": "CVE-2026-102473",
-      "purl": "pkg:deb/ubuntu/dash@0.5.12-12ubuntu3?arch=amd64&distro=ubuntu-26.04",
+      "package": "dash",
       "version": "0.5.12-12ubuntu3",
+      "purl": "pkg:deb/ubuntu/dash@0.5.12-12ubuntu3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-102473",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_dash: deferred (2026-10-15). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-102473.json",
+      "vendorEvidenceSha256": "e5c562785028cfc92859e29f15b6981d14c373633807e09fd393cc645e7b2a71",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute dash: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
-      "severity": "MEDIUM",
-      "package": "dash",
       "id": "CVE-2026-102474",
-      "purl": "pkg:deb/ubuntu/dash@0.5.12-12ubuntu3?arch=amd64&distro=ubuntu-26.04",
+      "package": "dash",
       "version": "0.5.12-12ubuntu3",
+      "purl": "pkg:deb/ubuntu/dash@0.5.12-12ubuntu3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-102474",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_dash: deferred (2026-10-15). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-102474.json",
+      "vendorEvidenceSha256": "6474673ef95f26a7819749903d44d191829fbf230a7d35be37b3ca28b63092db",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute dash: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -90,37 +126,64 @@
       "checkedAt": "2026-10-23"
     },
     {
-      "severity": "MEDIUM",
+      "id": "CVE-2026-107161",
       "package": "libsasl2-2",
-      "id": "CVE-2026-107161",
+      "version": "2.1.28+dfsg1-9ubuntu3",
       "purl": "pkg:deb/ubuntu/libsasl2-2@2.1.28%2Bdfsg1-9ubuntu3?arch=amd64&distro=ubuntu-26.04",
-      "version": "2.1.28+dfsg1-9ubuntu3",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-107161",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_cyrus-sasl2: deferred (2026-10-14). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-107161.json",
+      "vendorEvidenceSha256": "4602e46af771cd36160747d9735e1d45209ada28b02ee31a317112001c96e0ac",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute cyrus-sasl2: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
-      "severity": "MEDIUM",
-      "package": "libsasl2-modules-db",
       "id": "CVE-2026-107161",
-      "purl": "pkg:deb/ubuntu/libsasl2-modules-db@2.1.28%2Bdfsg1-9ubuntu3?arch=amd64&distro=ubuntu-26.04",
+      "package": "libsasl2-modules-db",
       "version": "2.1.28+dfsg1-9ubuntu3",
+      "purl": "pkg:deb/ubuntu/libsasl2-modules-db@2.1.28%2Bdfsg1-9ubuntu3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-107161",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_cyrus-sasl2: deferred (2026-10-14). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-107161.json",
+      "vendorEvidenceSha256": "4602e46af771cd36160747d9735e1d45209ada28b02ee31a317112001c96e0ac",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute cyrus-sasl2: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
-      "severity": "MEDIUM",
-      "package": "libp11-kit0",
       "id": "CVE-2026-13757",
-      "purl": "pkg:deb/ubuntu/libp11-kit0@0.26.2-2?arch=amd64&distro=ubuntu-26.04",
+      "package": "libp11-kit0",
       "version": "0.26.2-2",
+      "purl": "pkg:deb/ubuntu/libp11-kit0@0.26.2-2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-13757",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_p11-kit: needed. No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-13757.json",
+      "vendorEvidenceSha256": "e1d284987f9b1ee6e5d1045aaf65ee802dd701917237d86dd57a34163a624218",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute p11-kit: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -156,26 +219,44 @@
       "checkedAt": "2026-10-23"
     },
     {
-      "severity": "MEDIUM",
-      "package": "tar",
       "id": "CVE-2026-18477",
-      "purl": "pkg:deb/ubuntu/tar@1.35%2Bdfsg-4ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "package": "tar",
       "version": "1.35+dfsg-4ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/tar@1.35%2Bdfsg-4ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-18477",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_tar: needed. No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-18477.json",
+      "vendorEvidenceSha256": "fae4a6e29dccc471a24515a43691794bba14c6aa9601b228754eee259ae0d06f",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute tar: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
-      "severity": "MEDIUM",
-      "package": "tar",
       "id": "CVE-2026-18508",
-      "purl": "pkg:deb/ubuntu/tar@1.35%2Bdfsg-4ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "package": "tar",
       "version": "1.35+dfsg-4ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/tar@1.35%2Bdfsg-4ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-18508",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_tar: needed. No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-18508.json",
+      "vendorEvidenceSha256": "3942b3ae5b496311aba1b25ef0e6d2911dec7bac2b030926f2a625c31f18c254",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute tar: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -398,37 +479,64 @@
       "checkedAt": "2026-10-23"
     },
     {
-      "severity": "LOW",
+      "id": "CVE-2026-40228",
       "package": "libsystemd0",
-      "id": "CVE-2026-40228",
+      "version": "259.5-0ubuntu3.4",
       "purl": "pkg:deb/ubuntu/libsystemd0@259.5-0ubuntu3.4?arch=amd64&distro=ubuntu-26.04",
-      "version": "259.5-0ubuntu3.4",
-      "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-40228",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_systemd: deferred (2026-06-05). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
-    },
-    {
       "severity": "LOW",
-      "package": "libudev1",
-      "id": "CVE-2026-40228",
-      "purl": "pkg:deb/ubuntu/libudev1@259.5-0ubuntu3.4?arch=amd64&distro=ubuntu-26.04",
-      "version": "259.5-0ubuntu3.4",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-40228",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_systemd: deferred (2026-06-05). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-40228.json",
+      "vendorEvidenceSha256": "ef1d362c86b3190b03c9abbe6ccb1a58a150a294b68fbdd9892de1fea7ce9de1",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute systemd: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
-      "severity": "MEDIUM",
-      "package": "libgnutls30t64",
-      "id": "CVE-2026-67693",
-      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
-      "version": "3.8.12-2ubuntu1.1",
+      "id": "CVE-2026-40228",
+      "package": "libudev1",
+      "version": "259.5-0ubuntu3.4",
+      "purl": "pkg:deb/ubuntu/libudev1@259.5-0ubuntu3.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "LOW",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-67693",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_gnutls28: deferred (2026-10-15). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-40228.json",
+      "vendorEvidenceSha256": "ef1d362c86b3190b03c9abbe6ccb1a58a150a294b68fbdd9892de1fea7ce9de1",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute systemd: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-67693",
+      "package": "libgnutls30t64",
+      "version": "3.8.12-2ubuntu1.1",
+      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-67693.json",
+      "vendorEvidenceSha256": "140f37bc0ddd2b7c10acec98780e12c1fb3b9433a59f8c028110dd7fdad2cfe7",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute gnutls28: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -442,26 +550,44 @@
       "checkedAt": "2026-10-23"
     },
     {
-      "severity": "MEDIUM",
-      "package": "libgnutls30t64",
       "id": "CVE-2026-88647",
-      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
+      "package": "libgnutls30t64",
       "version": "3.8.12-2ubuntu1.1",
+      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-88647",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_gnutls28: deferred (2026-10-15). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-88647.json",
+      "vendorEvidenceSha256": "1d737e420de652d9c7423904eb4abf6247410f453a4cca0e4693baeb9b427d75",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute gnutls28: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
-      "severity": "MEDIUM",
-      "package": "libgnutls30t64",
       "id": "CVE-2026-88648",
-      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
+      "package": "libgnutls30t64",
       "version": "3.8.12-2ubuntu1.1",
+      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-88648",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_gnutls28: deferred (2026-10-15). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-88648.json",
+      "vendorEvidenceSha256": "c3989454c9954d773a55792922a0d6c40a1795e67e9370f3c103e8ace1a1f8e9",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute gnutls28: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -563,15 +689,24 @@
       "checkedAt": "2026-10-23"
     },
     {
-      "severity": "MEDIUM",
-      "package": "libgnutls30t64",
       "id": "CVE-2026-95184",
-      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
+      "package": "libgnutls30t64",
       "version": "3.8.12-2ubuntu1.1",
+      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-95184",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_gnutls28: deferred (2026-10-15). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-95184.json",
+      "vendorEvidenceSha256": "671cef8f6474bd12a4eaf88da2317506aa80bb2db35cdcd5d9911171340d09cb",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute gnutls28: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -585,15 +720,24 @@
       "checkedAt": "2026-10-23"
     },
     {
-      "severity": "MEDIUM",
-      "package": "libgnutls30t64",
       "id": "CVE-2026-95210",
-      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
+      "package": "libgnutls30t64",
       "version": "3.8.12-2ubuntu1.1",
+      "purl": "pkg:deb/ubuntu/libgnutls30t64@3.8.12-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-95210",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_gnutls28: deferred (2026-10-15). No official resolute fixed package is available; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-95210.json",
+      "vendorEvidenceSha256": "04cbab08e9d1b3decfa75bbeb88f670c2f69a0ec56fa0e6b4f2e109df0e1836b",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute gnutls28: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2024-52005",
@@ -602,9 +746,18 @@
       "purl": "pkg:deb/ubuntu/git@2.53.0-1ubuntu1?arch=amd64&distro=ubuntu-26.04&epoch=1",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2024-52005",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_git: deferred. No official fixed package in this Ubuntu series; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2024-52005.json",
+      "vendorEvidenceSha256": "284eb5b5c700fc45515c33f18036c7aa17236044133ec3381af9bd3d24b517ad",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute git: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2024-52005",
@@ -613,9 +766,18 @@
       "purl": "pkg:deb/ubuntu/git-man@2.53.0-1ubuntu1?arch=all&distro=ubuntu-26.04&epoch=1",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2024-52005",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_git: deferred. No official fixed package in this Ubuntu series; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2024-52005.json",
+      "vendorEvidenceSha256": "284eb5b5c700fc45515c33f18036c7aa17236044133ec3381af9bd3d24b517ad",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute git: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2025-66382",
@@ -624,9 +786,18 @@
       "purl": "pkg:deb/ubuntu/libexpat1@2.7.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2025-66382",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_expat: deferred (2026-09-28). No official fixed package in this Ubuntu series; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2025-66382.json",
+      "vendorEvidenceSha256": "e6ebc6305c0e69ab2107cb5a8e80f28082302ef30b5808f36780b8338096ad4f",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute expat: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-103111",
@@ -745,9 +916,18 @@
       "purl": "pkg:deb/ubuntu/python3-pip-whl@25.1.1%2Bdfsg-1ubuntu2?arch=all&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-21441",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_python-pip: needed. No official fixed package in this Ubuntu series; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-21441.json",
+      "vendorEvidenceSha256": "14a3aaaefc2735356bfab2144b61f1560f1aa6d552cffdcb3df22eea55dd5f70",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python-pip: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-1703",
@@ -756,9 +936,18 @@
       "purl": "pkg:deb/ubuntu/python3-pip-whl@25.1.1%2Bdfsg-1ubuntu2?arch=all&distro=ubuntu-26.04",
       "severity": "LOW",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-1703",
-      "reason": "Canonical Ubuntu 26.04 status: resolute_python-pip: needed. No official fixed package in this Ubuntu series; keep tracking.",
-      "checkedAt": "2026-10-23"
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-1703.json",
+      "vendorEvidenceSha256": "548b92daf670c5dfb2c854fef91d487b9f5537bdef898f90b80558340f1eac96",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python-pip: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-82560",
@@ -811,12 +1000,17 @@
       "purl": "pkg:deb/ubuntu/libpython3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/CVE-2026-7210",
-      "reason": "Ubuntu26.04 resolute/python3.14 remains vulnerable with no released compatible official fix. Full remediation requires the CPython patch and libexpat>=2.8.0; Dapper retains libexpat2.7.4. Exact Dapper build-only finding remains pending, not fixed or VEX-excluded. Ubuntu/Trivy MEDIUM and upstream CVSS3.1 7.5 HIGH remain disclosed.",
-      "checkedAt": "2026-11-07",
-      "reviewBy": "2026-11-14",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-7210.json",
+      "vendorEvidenceSha256": "7c9d3bf5925ae1d7a1d5f5ff16fcd3f86a8b76376c943d20ccd15511b258b88c",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -826,12 +1020,17 @@
       "purl": "pkg:deb/ubuntu/libpython3.14-stdlib@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/CVE-2026-7210",
-      "reason": "Ubuntu26.04 resolute/python3.14 remains vulnerable with no released compatible official fix. Full remediation requires the CPython patch and libexpat>=2.8.0; Dapper retains libexpat2.7.4. Exact Dapper build-only finding remains pending, not fixed or VEX-excluded. Ubuntu/Trivy MEDIUM and upstream CVSS3.1 7.5 HIGH remain disclosed.",
-      "checkedAt": "2026-11-07",
-      "reviewBy": "2026-11-14",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-7210.json",
+      "vendorEvidenceSha256": "7c9d3bf5925ae1d7a1d5f5ff16fcd3f86a8b76376c943d20ccd15511b258b88c",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -841,12 +1040,17 @@
       "purl": "pkg:deb/ubuntu/python3.14@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/CVE-2026-7210",
-      "reason": "Ubuntu26.04 resolute/python3.14 remains vulnerable with no released compatible official fix. Full remediation requires the CPython patch and libexpat>=2.8.0; Dapper retains libexpat2.7.4. Exact Dapper build-only finding remains pending, not fixed or VEX-excluded. Ubuntu/Trivy MEDIUM and upstream CVSS3.1 7.5 HIGH remain disclosed.",
-      "checkedAt": "2026-11-07",
-      "reviewBy": "2026-11-14",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-7210.json",
+      "vendorEvidenceSha256": "7c9d3bf5925ae1d7a1d5f5ff16fcd3f86a8b76376c943d20ccd15511b258b88c",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -856,12 +1060,17 @@
       "purl": "pkg:deb/ubuntu/python3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/CVE-2026-7210",
-      "reason": "Ubuntu26.04 resolute/python3.14 remains vulnerable with no released compatible official fix. Full remediation requires the CPython patch and libexpat>=2.8.0; Dapper retains libexpat2.7.4. Exact Dapper build-only finding remains pending, not fixed or VEX-excluded. Ubuntu/Trivy MEDIUM and upstream CVSS3.1 7.5 HIGH remain disclosed.",
-      "checkedAt": "2026-11-07",
-      "reviewBy": "2026-11-14",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-7210.json",
+      "vendorEvidenceSha256": "7c9d3bf5925ae1d7a1d5f5ff16fcd3f86a8b76376c943d20ccd15511b258b88c",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -871,12 +1080,17 @@
       "purl": "pkg:deb/ubuntu/python3.14-venv@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/CVE-2026-7210",
-      "reason": "Ubuntu26.04 resolute/python3.14 remains vulnerable with no released compatible official fix. Full remediation requires the CPython patch and libexpat>=2.8.0; Dapper retains libexpat2.7.4. Exact Dapper build-only finding remains pending, not fixed or VEX-excluded. Ubuntu/Trivy MEDIUM and upstream CVSS3.1 7.5 HIGH remain disclosed.",
-      "checkedAt": "2026-11-07",
-      "reviewBy": "2026-11-14",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-7210.json",
+      "vendorEvidenceSha256": "7c9d3bf5925ae1d7a1d5f5ff16fcd3f86a8b76376c943d20ccd15511b258b88c",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -886,12 +1100,17 @@
       "purl": "pkg:deb/ubuntu/python3-pip-whl@25.1.1%2Bdfsg-1ubuntu2?arch=all&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/CVE-2026-8643",
-      "reason": "Ubuntu26.04 resolute/python-pip remains needs evaluation with no official fixed version listed. Dapper replaces live/seed pip with the pinned26.2.2+pasturestack.1 overlay but retains this exact dpkg package identity; the existing vendor-only proof does not qualify this OS finding. Keep pending without a fixed/not_affected claim. Ubuntu/Trivy MEDIUM and upstream CVSS3.1 7.8 HIGH remain disclosed.",
-      "checkedAt": "2026-11-07",
-      "reviewBy": "2026-11-14",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-8643.json",
+      "vendorEvidenceSha256": "4e07f005fc09af606380effd58560f4c13ead3fa106e50d6b527271fe56ff089",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python-pip: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -901,12 +1120,17 @@
       "purl": "pkg:deb/ubuntu/bsdutils@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04&epoch=1",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
-      "reason": "Ubuntu26.04 resolute util-linux remains needs-triage; the official resolute-security archive still publishes 2.41.3-3ubuntu2.2. Upstream2.42.3 is a different release series, not an Ubuntu26.04 fixed package. Ubuntu/Trivy MEDIUM; upstream CVSS3.1 7.9 HIGH remains disclosed.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
+      "vendorEvidenceSha256": "3ab8b37fae1ae40763007ee97661e898405c0b46fd491860d223674ffcb57ff3",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -916,12 +1140,17 @@
       "purl": "pkg:deb/ubuntu/libblkid1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
-      "reason": "Ubuntu26.04 resolute util-linux remains needs-triage; the official resolute-security archive still publishes 2.41.3-3ubuntu2.2. Upstream2.42.3 is a different release series, not an Ubuntu26.04 fixed package. Ubuntu/Trivy MEDIUM; upstream CVSS3.1 7.9 HIGH remains disclosed.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
+      "vendorEvidenceSha256": "3ab8b37fae1ae40763007ee97661e898405c0b46fd491860d223674ffcb57ff3",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -946,12 +1175,17 @@
       "purl": "pkg:deb/ubuntu/libmount1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
-      "reason": "Ubuntu26.04 resolute util-linux remains needs-triage; the official resolute-security archive still publishes 2.41.3-3ubuntu2.2. Upstream2.42.3 is a different release series, not an Ubuntu26.04 fixed package. Ubuntu/Trivy MEDIUM; upstream CVSS3.1 7.9 HIGH remains disclosed.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
+      "vendorEvidenceSha256": "3ab8b37fae1ae40763007ee97661e898405c0b46fd491860d223674ffcb57ff3",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -961,12 +1195,17 @@
       "purl": "pkg:deb/ubuntu/libsmartcols1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
-      "reason": "Ubuntu26.04 resolute util-linux remains needs-triage; the official resolute-security archive still publishes 2.41.3-3ubuntu2.2. Upstream2.42.3 is a different release series, not an Ubuntu26.04 fixed package. Ubuntu/Trivy MEDIUM; upstream CVSS3.1 7.9 HIGH remains disclosed.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
+      "vendorEvidenceSha256": "3ab8b37fae1ae40763007ee97661e898405c0b46fd491860d223674ffcb57ff3",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -976,12 +1215,17 @@
       "purl": "pkg:deb/ubuntu/libuuid1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
-      "reason": "Ubuntu26.04 resolute util-linux remains needs-triage; the official resolute-security archive still publishes 2.41.3-3ubuntu2.2. Upstream2.42.3 is a different release series, not an Ubuntu26.04 fixed package. Ubuntu/Trivy MEDIUM; upstream CVSS3.1 7.9 HIGH remains disclosed.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
+      "vendorEvidenceSha256": "3ab8b37fae1ae40763007ee97661e898405c0b46fd491860d223674ffcb57ff3",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -991,12 +1235,17 @@
       "purl": "pkg:deb/ubuntu/login@4.16.0-2%2Breally2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04&epoch=1",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
-      "reason": "Ubuntu26.04 resolute util-linux remains needs-triage; the official resolute-security archive still publishes 2.41.3-3ubuntu2.2. Upstream2.42.3 is a different release series, not an Ubuntu26.04 fixed package. Ubuntu/Trivy MEDIUM; upstream CVSS3.1 7.9 HIGH remains disclosed.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
+      "vendorEvidenceSha256": "3ab8b37fae1ae40763007ee97661e898405c0b46fd491860d223674ffcb57ff3",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1006,12 +1255,17 @@
       "purl": "pkg:deb/ubuntu/mount@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
-      "reason": "Ubuntu26.04 resolute util-linux remains needs-triage; the official resolute-security archive still publishes 2.41.3-3ubuntu2.2. Upstream2.42.3 is a different release series, not an Ubuntu26.04 fixed package. Ubuntu/Trivy MEDIUM; upstream CVSS3.1 7.9 HIGH remains disclosed.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
+      "vendorEvidenceSha256": "3ab8b37fae1ae40763007ee97661e898405c0b46fd491860d223674ffcb57ff3",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1021,12 +1275,17 @@
       "purl": "pkg:deb/ubuntu/util-linux@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
-      "reason": "Ubuntu26.04 resolute util-linux remains needs-triage; the official resolute-security archive still publishes 2.41.3-3ubuntu2.2. Upstream2.42.3 is a different release series, not an Ubuntu26.04 fixed package. Ubuntu/Trivy MEDIUM; upstream CVSS3.1 7.9 HIGH remains disclosed.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78408.json",
+      "vendorEvidenceSha256": "3ab8b37fae1ae40763007ee97661e898405c0b46fd491860d223674ffcb57ff3",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1060,33 +1319,43 @@
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
-      "severity": "MEDIUM",
-      "package": "rust-coreutils",
       "id": "CVE-2026-35370",
-      "purl": "pkg:deb/ubuntu/rust-coreutils@0.10.0-1ubuntu2~26.04.1?arch=amd64&distro=ubuntu-26.04",
+      "package": "rust-coreutils",
       "version": "0.10.0-1ubuntu2~26.04.1",
+      "purl": "pkg:deb/ubuntu/rust-coreutils@0.10.0-1ubuntu2~26.04.1?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-35370.json",
-      "reason": "The official Resolute backport0.10.0-1ubuntu2~26.04.1 fixes the separately listed CVEs, but this exact CVE remains needed in Canonical tracking and has no Trivy fixed version. Retain Dapper-only tracking; do not claim the whole package vulnerability-free.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-35370.json",
+      "vendorEvidenceSha256": "180a06f675d894c3687f41c1f8c7e643781cff5a04e3de82704b277ef6b1f653",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute rust-coreutils: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
-      "severity": "MEDIUM",
-      "package": "rust-coreutils",
       "id": "CVE-2026-35371",
-      "purl": "pkg:deb/ubuntu/rust-coreutils@0.10.0-1ubuntu2~26.04.1?arch=amd64&distro=ubuntu-26.04",
+      "package": "rust-coreutils",
       "version": "0.10.0-1ubuntu2~26.04.1",
+      "purl": "pkg:deb/ubuntu/rust-coreutils@0.10.0-1ubuntu2~26.04.1?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-35371.json",
-      "reason": "The official Resolute backport0.10.0-1ubuntu2~26.04.1 fixes the separately listed CVEs, but this exact CVE remains needed in Canonical tracking and has no Trivy fixed version. Retain Dapper-only tracking; do not claim the whole package vulnerability-free.",
-      "checkedAt": "2026-11-10",
-      "reviewBy": "2026-11-17",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-35371.json",
+      "vendorEvidenceSha256": "03535edd4ed235b6da52c36f1606de7ec8b764aad95510c3fffc368621df09b6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute rust-coreutils: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1096,12 +1365,17 @@
       "purl": "pkg:deb/ubuntu/libpython3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-0864",
-      "reason": "Canonical lists resolute_python3.14: needed with no official Ubuntu 26.04 python3.14 fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-0864.json",
+      "vendorEvidenceSha256": "5e654c51a21b89fde3643fdceea5d110eb96e04ebd8dd56221a49425c55917e8",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1111,12 +1385,17 @@
       "purl": "pkg:deb/ubuntu/libpython3.14-stdlib@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-0864",
-      "reason": "Canonical lists resolute_python3.14: needed with no official Ubuntu 26.04 python3.14 fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-0864.json",
+      "vendorEvidenceSha256": "5e654c51a21b89fde3643fdceea5d110eb96e04ebd8dd56221a49425c55917e8",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1126,12 +1405,17 @@
       "purl": "pkg:deb/ubuntu/python3.14@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-0864",
-      "reason": "Canonical lists resolute_python3.14: needed with no official Ubuntu 26.04 python3.14 fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-0864.json",
+      "vendorEvidenceSha256": "5e654c51a21b89fde3643fdceea5d110eb96e04ebd8dd56221a49425c55917e8",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1141,12 +1425,17 @@
       "purl": "pkg:deb/ubuntu/python3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-0864",
-      "reason": "Canonical lists resolute_python3.14: needed with no official Ubuntu 26.04 python3.14 fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-0864.json",
+      "vendorEvidenceSha256": "5e654c51a21b89fde3643fdceea5d110eb96e04ebd8dd56221a49425c55917e8",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1156,12 +1445,17 @@
       "purl": "pkg:deb/ubuntu/python3.14-venv@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-0864",
-      "reason": "Canonical lists resolute_python3.14: needed with no official Ubuntu 26.04 python3.14 fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-0864.json",
+      "vendorEvidenceSha256": "5e654c51a21b89fde3643fdceea5d110eb96e04ebd8dd56221a49425c55917e8",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1171,12 +1465,17 @@
       "purl": "pkg:deb/ubuntu/python3-virtualenv@20.36.1%2Bds-1?arch=all&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-102925",
-      "reason": "Canonical lists resolute_python-virtualenv: needed with no official Ubuntu 26.04 python-virtualenv fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-102925.json",
+      "vendorEvidenceSha256": "231e805f07533b30d970b2200a489b6803d971ea3821c56d4f599a3269854b36",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python-virtualenv: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1201,12 +1500,17 @@
       "purl": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-9538",
-      "reason": "Canonical lists resolute_perl: needed with no official Ubuntu 26.04 perl fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1216,12 +1520,17 @@
       "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-9538",
-      "reason": "Canonical lists resolute_perl: needed with no official Ubuntu 26.04 perl fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1231,12 +1540,17 @@
       "purl": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-9538",
-      "reason": "Canonical lists resolute_perl: needed with no official Ubuntu 26.04 perl fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
       "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
@@ -1246,10 +1560,1555 @@
       "purl": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.3?arch=all&distro=ubuntu-26.04",
       "severity": "MEDIUM",
       "status": "no_official_fix",
-      "officialEvidence": "https://git.launchpad.net/ubuntu-cve-tracker/plain/active/CVE-2026-9538",
-      "reason": "Canonical lists resolute_perl: needed with no official Ubuntu 26.04 perl fix. This exact package occurrence is tracked for the Dapper build image only.",
-      "checkedAt": "2026-11-11",
-      "reviewBy": "2026-11-18",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "bsdutils",
+      "version": "1:2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/bsdutils@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04&epoch=1",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-76642.json",
+      "vendorEvidenceSha256": "c16c5fe50de39da7b7538db4286550968b88d98df6262dc6f3d6c850c41136ff",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "bsdutils",
+      "version": "1:2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/bsdutils@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04&epoch=1",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78410.json",
+      "vendorEvidenceSha256": "d4a4ec99c91e502fcb7d29a1804cb8308cf8cb63b5abd91e891939bd1a2c1fdf",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-105712",
+      "package": "gpgv",
+      "version": "2.4.8-4ubuntu3.1",
+      "purl": "pkg:deb/ubuntu/gpgv@2.4.8-4ubuntu3.1?arch=amd64&distro=ubuntu-26.04",
+      "severity": "LOW",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-105712.json",
+      "vendorEvidenceSha256": "4963cfd399db8e12644bc589b37be4f8ead67becb4e9ca5d7609513f7a545da6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute gnupg2: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "libblkid1",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libblkid1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-76642.json",
+      "vendorEvidenceSha256": "c16c5fe50de39da7b7538db4286550968b88d98df6262dc6f3d6c850c41136ff",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "libblkid1",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libblkid1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78410.json",
+      "vendorEvidenceSha256": "d4a4ec99c91e502fcb7d29a1804cb8308cf8cb63b5abd91e891939bd1a2c1fdf",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "libmount1",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libmount1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-76642.json",
+      "vendorEvidenceSha256": "c16c5fe50de39da7b7538db4286550968b88d98df6262dc6f3d6c850c41136ff",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "libmount1",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libmount1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78410.json",
+      "vendorEvidenceSha256": "d4a4ec99c91e502fcb7d29a1804cb8308cf8cb63b5abd91e891939bd1a2c1fdf",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-18938",
+      "package": "libp11-kit0",
+      "version": "0.26.2-2",
+      "purl": "pkg:deb/ubuntu/libp11-kit0@0.26.2-2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-18938.json",
+      "vendorEvidenceSha256": "1d6793fb476028cd4b3f48f586c96f21f526b7982213066f779acbe998a3b300",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute p11-kit: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "libperl5.40",
+      "version": "5.40.1-7ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "libperl5.40",
+      "version": "5.40.1-7ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-11940",
+      "package": "libpython3.14-minimal",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libpython3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-11940.json",
+      "vendorEvidenceSha256": "460f58fa0fdfe7f6903b394e5825cdb8ed316d6590b0708b5ab30c4808912ea9",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-12345",
+      "package": "libpython3.14-minimal",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libpython3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-12345.json",
+      "vendorEvidenceSha256": "102da5981ceeee1ee24aaa42e595019429d7fc69294f4e6500256d1dba46da54",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19445",
+      "package": "libpython3.14-minimal",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libpython3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19445.json",
+      "vendorEvidenceSha256": "6cea31bf43d23b52d3db2233e0ee64676241e81df710c3f75127adcc9886a826",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19553",
+      "package": "libpython3.14-minimal",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libpython3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19553.json",
+      "vendorEvidenceSha256": "ce7237c422843bddc06f44c2e8b0ea3ba9be3d2c251a5b5e7011a900da3b5218",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-11940",
+      "package": "libpython3.14-stdlib",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libpython3.14-stdlib@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-11940.json",
+      "vendorEvidenceSha256": "460f58fa0fdfe7f6903b394e5825cdb8ed316d6590b0708b5ab30c4808912ea9",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-12345",
+      "package": "libpython3.14-stdlib",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libpython3.14-stdlib@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-12345.json",
+      "vendorEvidenceSha256": "102da5981ceeee1ee24aaa42e595019429d7fc69294f4e6500256d1dba46da54",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19445",
+      "package": "libpython3.14-stdlib",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libpython3.14-stdlib@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19445.json",
+      "vendorEvidenceSha256": "6cea31bf43d23b52d3db2233e0ee64676241e81df710c3f75127adcc9886a826",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19553",
+      "package": "libpython3.14-stdlib",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/libpython3.14-stdlib@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19553.json",
+      "vendorEvidenceSha256": "ce7237c422843bddc06f44c2e8b0ea3ba9be3d2c251a5b5e7011a900da3b5218",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "libsmartcols1",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libsmartcols1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-76642.json",
+      "vendorEvidenceSha256": "c16c5fe50de39da7b7538db4286550968b88d98df6262dc6f3d6c850c41136ff",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "libsmartcols1",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libsmartcols1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78410.json",
+      "vendorEvidenceSha256": "d4a4ec99c91e502fcb7d29a1804cb8308cf8cb63b5abd91e891939bd1a2c1fdf",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119371",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119371.json",
+      "vendorEvidenceSha256": "d2cb36804b56d775998b0987d72d604e14c8467d32851c521fddd94e345606e1",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119372",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119372.json",
+      "vendorEvidenceSha256": "dd54a8f88fd52be07d4918a07098618acdad6a083a1571dc0aa350b39884bfa4",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119373",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119373.json",
+      "vendorEvidenceSha256": "dc9d660c75540c563088380f23d911ea2874ae497bf97ffd6f0328ab806a95db",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119374",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119374.json",
+      "vendorEvidenceSha256": "9d22f9ec95f8c7dc8c8931538761870d668f5f94032ab9310e35b0507b31ff76",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119375",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119375.json",
+      "vendorEvidenceSha256": "f92f94b24262e307e6c281a3005f08f01b059c661fb1d2879c4039a56c3ff773",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119376",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119376.json",
+      "vendorEvidenceSha256": "f766aca3fc795d2acf2448344893cc3d6858712d1a99622647b6c0441e9ab379",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119377",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119377.json",
+      "vendorEvidenceSha256": "7c508dfe31075f42b1daf5625875ddd5349d2f99360fcf274cf14577b4422970",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119378",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119378.json",
+      "vendorEvidenceSha256": "078b71171d4d06ce149f986269da03b2d8fa2d9afcbe807a54eb8f15bb32641d",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119379",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119379.json",
+      "vendorEvidenceSha256": "c7eb9654cf76da2f4352d29cacf0c8f2f5e383c1ef713c732726a523253e0b5d",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-119591",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-9ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libsqlite3-0@3.46.1-9ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-119591.json",
+      "vendorEvidenceSha256": "2f00953025172f6efcb755ccd653e81188f410da9e0f6d6d94ab4869236b418a",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute sqlite3: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-107493",
+      "package": "libssl3t64",
+      "version": "3.5.5-1ubuntu3.7",
+      "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-107493.json",
+      "vendorEvidenceSha256": "2eb006e170fa722cf5525b56525f29c934d53e1701801435f8f666ed923ef95f",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute openssl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-121876",
+      "package": "libsystemd0",
+      "version": "259.5-0ubuntu3.4",
+      "purl": "pkg:deb/ubuntu/libsystemd0@259.5-0ubuntu3.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-121876.json",
+      "vendorEvidenceSha256": "0d9af26374ecaa4b92684bea836be4a709179c769982bb7e9dfd05d844c5cead",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute systemd: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-121876",
+      "package": "libudev1",
+      "version": "259.5-0ubuntu3.4",
+      "purl": "pkg:deb/ubuntu/libudev1@259.5-0ubuntu3.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-121876.json",
+      "vendorEvidenceSha256": "0d9af26374ecaa4b92684bea836be4a709179c769982bb7e9dfd05d844c5cead",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute systemd: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "libuuid1",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libuuid1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-76642.json",
+      "vendorEvidenceSha256": "c16c5fe50de39da7b7538db4286550968b88d98df6262dc6f3d6c850c41136ff",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "libuuid1",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/libuuid1@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78410.json",
+      "vendorEvidenceSha256": "d4a4ec99c91e502fcb7d29a1804cb8308cf8cb63b5abd91e891939bd1a2c1fdf",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "login",
+      "version": "1:4.16.0-2+really2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/login@4.16.0-2%2Breally2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04&epoch=1",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-76642.json",
+      "vendorEvidenceSha256": "c16c5fe50de39da7b7538db4286550968b88d98df6262dc6f3d6c850c41136ff",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "login",
+      "version": "1:4.16.0-2+really2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/login@4.16.0-2%2Breally2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04&epoch=1",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78410.json",
+      "vendorEvidenceSha256": "d4a4ec99c91e502fcb7d29a1804cb8308cf8cb63b5abd91e891939bd1a2c1fdf",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "mount",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/mount@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-76642.json",
+      "vendorEvidenceSha256": "c16c5fe50de39da7b7538db4286550968b88d98df6262dc6f3d6c850c41136ff",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "mount",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/mount@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78410.json",
+      "vendorEvidenceSha256": "d4a4ec99c91e502fcb7d29a1804cb8308cf8cb63b5abd91e891939bd1a2c1fdf",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-107493",
+      "package": "openssl",
+      "version": "3.5.5-1ubuntu3.7",
+      "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-107493.json",
+      "vendorEvidenceSha256": "2eb006e170fa722cf5525b56525f29c934d53e1701801435f8f666ed923ef95f",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute openssl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-107493",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.5-1ubuntu3.7",
+      "purl": "pkg:deb/ubuntu/openssl-provider-legacy@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-107493.json",
+      "vendorEvidenceSha256": "2eb006e170fa722cf5525b56525f29c934d53e1701801435f8f666ed923ef95f",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute openssl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "perl",
+      "version": "5.40.1-7ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "perl",
+      "version": "5.40.1-7ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "perl-base",
+      "version": "5.40.1-7ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "perl-base",
+      "version": "5.40.1-7ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-7ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.3?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-7ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.3?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-136440",
+      "package": "python3-pip-whl",
+      "version": "25.1.1+dfsg-1ubuntu2",
+      "purl": "pkg:deb/ubuntu/python3-pip-whl@25.1.1%2Bdfsg-1ubuntu2?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-136440.json",
+      "vendorEvidenceSha256": "ed6819d0feb1c2948f86872e77bae70568cc49f013efca6bcdd181edff227ac9",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python-pip: deferred. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-59890",
+      "package": "python3-setuptools-whl",
+      "version": "78.1.1-0.1build1",
+      "purl": "pkg:deb/ubuntu/python3-setuptools-whl@78.1.1-0.1build1?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-59890.json",
+      "vendorEvidenceSha256": "a99d2675b5255917964c397251039aa26e4aaf9cacadfea4cbd38beedee5227b",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute setuptools: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-102930",
+      "package": "python3-virtualenv",
+      "version": "20.36.1+ds-1",
+      "purl": "pkg:deb/ubuntu/python3-virtualenv@20.36.1%2Bds-1?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-102930.json",
+      "vendorEvidenceSha256": "606503285b085c5cccf9ae9685d11cc4c04565b8ff7c8e57ef7e301bf9c5de9c",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python-virtualenv: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-11940",
+      "package": "python3.14",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-11940.json",
+      "vendorEvidenceSha256": "460f58fa0fdfe7f6903b394e5825cdb8ed316d6590b0708b5ab30c4808912ea9",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-12345",
+      "package": "python3.14",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-12345.json",
+      "vendorEvidenceSha256": "102da5981ceeee1ee24aaa42e595019429d7fc69294f4e6500256d1dba46da54",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19445",
+      "package": "python3.14",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19445.json",
+      "vendorEvidenceSha256": "6cea31bf43d23b52d3db2233e0ee64676241e81df710c3f75127adcc9886a826",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19553",
+      "package": "python3.14",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19553.json",
+      "vendorEvidenceSha256": "ce7237c422843bddc06f44c2e8b0ea3ba9be3d2c251a5b5e7011a900da3b5218",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-11940",
+      "package": "python3.14-minimal",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-11940.json",
+      "vendorEvidenceSha256": "460f58fa0fdfe7f6903b394e5825cdb8ed316d6590b0708b5ab30c4808912ea9",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-12345",
+      "package": "python3.14-minimal",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-12345.json",
+      "vendorEvidenceSha256": "102da5981ceeee1ee24aaa42e595019429d7fc69294f4e6500256d1dba46da54",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19445",
+      "package": "python3.14-minimal",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19445.json",
+      "vendorEvidenceSha256": "6cea31bf43d23b52d3db2233e0ee64676241e81df710c3f75127adcc9886a826",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19553",
+      "package": "python3.14-minimal",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14-minimal@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19553.json",
+      "vendorEvidenceSha256": "ce7237c422843bddc06f44c2e8b0ea3ba9be3d2c251a5b5e7011a900da3b5218",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-11940",
+      "package": "python3.14-venv",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14-venv@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-11940.json",
+      "vendorEvidenceSha256": "460f58fa0fdfe7f6903b394e5825cdb8ed316d6590b0708b5ab30c4808912ea9",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-12345",
+      "package": "python3.14-venv",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14-venv@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-12345.json",
+      "vendorEvidenceSha256": "102da5981ceeee1ee24aaa42e595019429d7fc69294f4e6500256d1dba46da54",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19445",
+      "package": "python3.14-venv",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14-venv@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19445.json",
+      "vendorEvidenceSha256": "6cea31bf43d23b52d3db2233e0ee64676241e81df710c3f75127adcc9886a826",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-19553",
+      "package": "python3.14-venv",
+      "version": "3.14.4-1ubuntu0.2",
+      "purl": "pkg:deb/ubuntu/python3.14-venv@3.14.4-1ubuntu0.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-19553.json",
+      "vendorEvidenceSha256": "ce7237c422843bddc06f44c2e8b0ea3ba9be3d2c251a5b5e7011a900da3b5218",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute python3.14: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "util-linux",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/util-linux@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-76642.json",
+      "vendorEvidenceSha256": "c16c5fe50de39da7b7538db4286550968b88d98df6262dc6f3d6c850c41136ff",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "util-linux",
+      "version": "2.41.3-3ubuntu2.2",
+      "purl": "pkg:deb/ubuntu/util-linux@2.41.3-3ubuntu2.2?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-78410.json",
+      "vendorEvidenceSha256": "d4a4ec99c91e502fcb7d29a1804cb8308cf8cb63b5abd91e891939bd1a2c1fdf",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute util-linux: needed. Actual builder scan; unresolved risk is retained without asserting absence of vulnerable code.",
+      "trackingEvidence": {
+        "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
+        "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "perl-base",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reason": "Exact officially updated package observed in the current peer builder; Engine native readback is still required. Canonical Ubuntu Resolute perl: needed . No official compatible released fix; runtime package tracked, not an assertion of unreachability.",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "reviewBy": "2026-12-06",
+      "trackingEvidence": {
+        "peerLedgerSha256": "e52e759becb11a5d223050abe8b94c24ebf34b74a5d4d4fb42b93d8472304381",
+        "scope": "exact same package/version/PURL, not a claim that the Engine image has already passed"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "perl-base",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reason": "Exact officially updated package observed in the current peer builder; Engine native readback is still required. Canonical Ubuntu Resolute perl: needed . No official compatible released fix; runtime package tracked, not an assertion of unreachability.",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "reviewBy": "2026-12-06",
+      "trackingEvidence": {
+        "peerLedgerSha256": "e52e759becb11a5d223050abe8b94c24ebf34b74a5d4d4fb42b93d8472304381",
+        "scope": "exact same package/version/PURL, not a claim that the Engine image has already passed"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl-base",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl-base@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reason": "Exact officially updated package observed in the current peer builder; Engine native readback is still required. Canonical Ubuntu Resolute perl: needed . No official compatible released fix; runtime package tracked, not an assertion of unreachability.",
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "reviewBy": "2026-12-06",
+      "trackingEvidence": {
+        "peerLedgerSha256": "e52e759becb11a5d223050abe8b94c24ebf34b74a5d4d4fb42b93d8472304381",
+        "scope": "exact same package/version/PURL, not a claim that the Engine image has already passed"
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2025-66382",
+      "package": "libexpat1",
+      "version": "2.7.4-1ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libexpat1@2.7.4-1ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2025-66382.json",
+      "vendorEvidenceSha256": "e6ebc6305c0e69ab2107cb5a8e80f28082302ef30b5808f36780b8338096ad4f",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute expat: deferred. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "libperl5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "libperl5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "libperl5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "perl",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "perl",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      },
       "phase": "builder",
       "imageScope": "pasturestack/orchestration-engine-dapper",
       "trackingStatus": "pending_official_ubuntu_fix"

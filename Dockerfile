@@ -1,15 +1,16 @@
-FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5 AS docker-cli-build
+FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS docker-cli-build
 
-ARG DOCKER_VERSION=29.9.2
-ARG DOCKER_CLI_COMMIT=a82e528901260c8df6073311379eac65f92db204
-ADD --checksum=sha256:cdc8005e1958e90c035971b838cf333dc7602868c4e3ee2ccec859cf0ddc3c78 https://codeload.github.com/docker/cli/tar.gz/a82e528901260c8df6073311379eac65f92db204 /tmp/docker-cli.tar.gz
+ARG DOCKER_VERSION=29.10.1
+ARG DOCKER_CLI_SOURCE_VERSION=29.10.0
+ARG DOCKER_CLI_COMMIT=c48360f51c53d2029ab6721ad4d012f9e14df846
+ADD --checksum=sha256:d4655249709af495dc462d55fe0808f7524556b5c7e16965d18a4842d9f8919a https://codeload.github.com/docker/cli/tar.gz/c48360f51c53d2029ab6721ad4d012f9e14df846 /tmp/docker-cli.tar.gz
 RUN set -eux; \
     mkdir -p /go/src/github.com/docker/cli; \
     tar -xzf /tmp/docker-cli.tar.gz -C /go/src/github.com/docker/cli --strip-components=1; \
     cd /go/src/github.com/docker/cli; \
-    test "$(cat VERSION)" = "${DOCKER_VERSION}"; \
-    test "$(go env GOVERSION)" = go1.27.3; \
-    CGO_ENABLED=0 GO_STRIP=1 VERSION="${DOCKER_VERSION}" GITCOMMIT="${DOCKER_CLI_COMMIT}" SOURCE_DATE_EPOCH=1792495447 ./scripts/build/binary; \
+    test "$(cat VERSION)" = "${DOCKER_CLI_SOURCE_VERSION}"; \
+    test "$(go env GOVERSION)" = go1.27.4; \
+    CGO_ENABLED=0 GO_STRIP=1 VERSION="${DOCKER_VERSION}" GITCOMMIT="${DOCKER_CLI_COMMIT}" SOURCE_DATE_EPOCH=1795547191 ./scripts/build/binary; \
     test -x build/docker-linux-amd64; \
     build/docker-linux-amd64 --version | grep -F "Docker version ${DOCKER_VERSION}"
 
@@ -44,7 +45,7 @@ ARG TEMURIN_JDK25_URL="https://api.github.com/repos/adoptium/temurin25-binaries/
 ARG TEMURIN_JDK25_SHA256=68982529869257d0ee6b824ec5aa270ff8b118bb438670da0b97ebdab178d7fb
 ARG MAVEN_VERSION=3.9.16
 ARG MAVEN_SHA512=831a8591fe20c8243b1dbe7d71e3244f31d1665b0804b2e825e38cbbe5ce0cafb8338851f90780735568773e0a6cd07bbec107cda0b896b008b861075358b6f6
-ARG DOCKER_VERSION=29.9.2
+ARG DOCKER_VERSION=29.10.1
 ENV JAVA_HOME=/opt/java/openjdk
 ENV MAVEN_HOME=/opt/apache-maven
 ENV PATH=${JAVA_HOME}/bin:${MAVEN_HOME}/bin:${PATH}
@@ -213,7 +214,7 @@ RUN mkdir -p ${JAVA_HOME} /usr/lib/jvm && \
     mvn -version | grep -F 'Apache Maven 3.9.16' && \
     test "$(python3 --version)" = 'Python 3.14.4' && \
     tox --version | grep -F '4.33.0' && \
-    docker --version | grep -F 'Docker version 29.9.2'
+    docker --version | grep -F 'Docker version 29.10.1'
 
 WORKDIR /workspace
 
