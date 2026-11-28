@@ -434,7 +434,7 @@ require_line "$settings" "rancher.compose.darwin.url=${release_base}/compose-cli
 require_line "$settings" "rancher.compose.windows.url=${release_base}/compose-cli-0.14.30-windows-amd64.zip"
 require_line "$settings" "service.package.catalog.url=${release_base}/catalog-service-0.20.6.tar.xz,catalog-service"
 require_line "$settings" 'service.package.compose.executor.url=https://github.com/PastureStack/compose-cli/releases/download/v0.14.35/compose-executor-0.14.35-linux-amd64.gz,compose-executor'
-require_line "$settings" 'service.package.websocket.proxy.url=https://github.com/PastureStack/websocket-proxy/releases/download/v0.23.15/websocket-proxy-0.23.15-linux-amd64.tar.xz,websocket-proxy'
+require_line "$settings" 'service.package.websocket.proxy.url=https://github.com/PastureStack/websocket-proxy/releases/download/v0.23.20/websocket-proxy-0.23.20-linux-amd64.tar.xz,websocket-proxy'
 require_line "$settings" "service.package.go.machine.service.url=${release_base}/host-provisioner-0.39.4-linux-amd64.tar.xz,host-provisioner"
 require_line "$settings" "service.package.docker.machine.url=${release_base}/machine-driver-bundle-0.14.0-linux-amd64.tar.xz,docker-machine"
 require_line "$settings" "service.package.govc.url=${release_base}/vsphere-cli-bundle-0.54.1-linux-amd64.tar.xz,govc"
@@ -489,7 +489,7 @@ if tr -d '\r' <"$settings" | grep -E '=(https?://|ghcr\.io/)' \
         -e 'agent.package.host.api.url=https://github.com/PastureStack/host-api/releases/download/v0.38.12/host-api-0.38.12.tar.gz' \
         -e 'agent.package.windows.agent.url=https://github.com/PastureStack/node-agent/releases/download/v0.13.24/node-agent-0.13.24-windows-amd64.zip' \
         -e 'service.package.compose.executor.url=https://github.com/PastureStack/compose-cli/releases/download/v0.14.35/compose-executor-0.14.35-linux-amd64.gz,compose-executor' \
-        -e 'service.package.websocket.proxy.url=https://github.com/PastureStack/websocket-proxy/releases/download/v0.23.15/websocket-proxy-0.23.15-linux-amd64.tar.xz,websocket-proxy' \
+        -e 'service.package.websocket.proxy.url=https://github.com/PastureStack/websocket-proxy/releases/download/v0.23.20/websocket-proxy-0.23.20-linux-amd64.tar.xz,websocket-proxy' \
     | grep -Ev "=${release_base}/|=ghcr\\.io/pasturestack/"; then
     fail non_pasturestack_runtime_source
 fi
