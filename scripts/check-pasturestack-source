@@ -51,7 +51,7 @@ fi
 
 project_version=$(sed -n 's/^[[:space:]]*<version>\([^<]*\)<\/version>[[:space:]]*$/\1/p' code/meta-parent/pom.xml | head -n 1)
 [[ "$project_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail non_numeric_project_version
-require_line code/meta-parent/pom.xml '    <version>0.183.395</version>'
+require_line code/meta-parent/pom.xml '    <version>0.183.396</version>'
 require_line code/meta-parent/pom.xml '                <version>33.7.2-jre</version>'
 require_line ubuntu-security-packages.lock 'libbrotli1=1.2.0-3ubuntu0.1'
 require_line ubuntu-security-packages.lock 'apt=3.2.1ubuntu0.1'
@@ -105,7 +105,7 @@ require_line ubuntu-apt.lock "UBUNTU_APT_CURL_VERSION='8.18.0-1ubuntu2.8'"
 require_line Dockerfile 'ADD --checksum=sha256:2c418a61d7165d0cde01d9cb05ae025cc41fc75ef6d3f095996bd045ba0945dc https://security.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.8_amd64.deb /tmp/curl.deb'
 require_line Dockerfile 'ADD --checksum=sha256:8db913e1fa5a694ca6ba7b828bd18c5204e6853ac07fe7ed9c6e1f94e3444d8e https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl3t64-gnutls_8.18.0-1ubuntu2.8_amd64.deb /tmp/libcurl3t64-gnutls.deb'
 require_line Dockerfile 'ADD --checksum=sha256:7c0b37592f83a629cc22f0c98effa176da9edbd6d77b3f38184a9d0ddc5e0266 https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl4t64_8.18.0-1ubuntu2.8_amd64.deb /tmp/libcurl4t64.deb'
-require_line Dockerfile '    test "$(go env GOVERSION)" = go1.27.3; \'
+require_line Dockerfile '    test "$(go env GOVERSION)" = go1.27.4; \'
 require_line Dockerfile '    dpkg -i /tmp/curl.deb /tmp/libcurl3t64-gnutls.deb /tmp/libcurl4t64.deb; \'
 require_line Dockerfile '        test "$(dpkg-deb -f "/tmp/${package}.deb" Package)" = "${package}"; \'
 require_line Dockerfile '        test "$(dpkg-deb -f "/tmp/${package}.deb" Version)" = "${UBUNTU_APT_CURL_VERSION}"; \'
@@ -118,7 +118,7 @@ require_text Dockerfile 'curl="${UBUNTU_APT_CURL_BOOTSTRAP_VERSION}"'
 require_line Dockerfile.dapper 'ADD --checksum=sha256:2c418a61d7165d0cde01d9cb05ae025cc41fc75ef6d3f095996bd045ba0945dc https://security.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.8_amd64.deb /tmp/curl.deb'
 require_line Dockerfile.dapper 'ADD --checksum=sha256:8db913e1fa5a694ca6ba7b828bd18c5204e6853ac07fe7ed9c6e1f94e3444d8e https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl3t64-gnutls_8.18.0-1ubuntu2.8_amd64.deb /tmp/libcurl3t64-gnutls.deb'
 require_line Dockerfile.dapper 'ADD --checksum=sha256:7c0b37592f83a629cc22f0c98effa176da9edbd6d77b3f38184a9d0ddc5e0266 https://security.ubuntu.com/ubuntu/pool/main/c/curl/libcurl4t64_8.18.0-1ubuntu2.8_amd64.deb /tmp/libcurl4t64.deb'
-require_line Dockerfile.dapper '    test "$(go env GOVERSION)" = go1.27.3; \'
+require_line Dockerfile.dapper '    test "$(go env GOVERSION)" = go1.27.4; \'
 require_line Dockerfile.dapper '    dpkg -i /tmp/curl.deb /tmp/libcurl3t64-gnutls.deb /tmp/libcurl4t64.deb; \'
 require_line Dockerfile.dapper '        test "$(dpkg-deb -f "/tmp/${package}.deb" Package)" = "${package}"; \'
 require_line Dockerfile.dapper '        test "$(dpkg-deb -f "/tmp/${package}.deb" Version)" = "${UBUNTU_APT_CURL_VERSION}"; \'
@@ -169,24 +169,24 @@ require_line Dockerfile 'ENV JAVA_HOME=/opt/java/openjdk'
 require_line Dockerfile.dapper 'ENV JAVA_HOME=/opt/java/openjdk'
 require_line Dockerfile '    test "$(python3 --version)" = '\''Python 3.14.4'\'' && \'
 require_line Dockerfile.dapper '    test "$(python3 --version)" = '\''Python 3.14.4'\'' && \'
-require_line Makefile 'DOCKER_VERSION ?= 29.9.2'
-require_line Dockerfile 'ARG DOCKER_VERSION=29.9.2'
-require_line Dockerfile.dapper 'ARG DOCKER_VERSION=29.9.2'
-require_line Dockerfile 'FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5 AS docker-cli-build'
-require_line Dockerfile.dapper 'FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5 AS docker-cli-build'
-require_line Dockerfile 'ARG DOCKER_CLI_COMMIT=a82e528901260c8df6073311379eac65f92db204'
-require_line Dockerfile.dapper 'ARG DOCKER_CLI_COMMIT=a82e528901260c8df6073311379eac65f92db204'
-require_line Dockerfile 'ADD --checksum=sha256:cdc8005e1958e90c035971b838cf333dc7602868c4e3ee2ccec859cf0ddc3c78 https://codeload.github.com/docker/cli/tar.gz/a82e528901260c8df6073311379eac65f92db204 /tmp/docker-cli.tar.gz'
-require_line Dockerfile.dapper 'ADD --checksum=sha256:cdc8005e1958e90c035971b838cf333dc7602868c4e3ee2ccec859cf0ddc3c78 https://codeload.github.com/docker/cli/tar.gz/a82e528901260c8df6073311379eac65f92db204 /tmp/docker-cli.tar.gz'
-require_line Dockerfile '    CGO_ENABLED=0 GO_STRIP=1 VERSION="${DOCKER_VERSION}" GITCOMMIT="${DOCKER_CLI_COMMIT}" SOURCE_DATE_EPOCH=1792495447 ./scripts/build/binary; \'
-require_line Dockerfile.dapper '    CGO_ENABLED=0 GO_STRIP=1 VERSION="${DOCKER_VERSION}" GITCOMMIT="${DOCKER_CLI_COMMIT}" SOURCE_DATE_EPOCH=1792495447 ./scripts/build/binary; \'
+require_line Makefile 'DOCKER_VERSION ?= 29.10.1'
+require_line Dockerfile 'ARG DOCKER_VERSION=29.10.1'
+require_line Dockerfile.dapper 'ARG DOCKER_VERSION=29.10.1'
+require_line Dockerfile 'FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS docker-cli-build'
+require_line Dockerfile.dapper 'FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS docker-cli-build'
+require_line Dockerfile 'ARG DOCKER_CLI_COMMIT=c48360f51c53d2029ab6721ad4d012f9e14df846'
+require_line Dockerfile.dapper 'ARG DOCKER_CLI_COMMIT=c48360f51c53d2029ab6721ad4d012f9e14df846'
+require_line Dockerfile 'ADD --checksum=sha256:d4655249709af495dc462d55fe0808f7524556b5c7e16965d18a4842d9f8919a https://codeload.github.com/docker/cli/tar.gz/c48360f51c53d2029ab6721ad4d012f9e14df846 /tmp/docker-cli.tar.gz'
+require_line Dockerfile.dapper 'ADD --checksum=sha256:d4655249709af495dc462d55fe0808f7524556b5c7e16965d18a4842d9f8919a https://codeload.github.com/docker/cli/tar.gz/c48360f51c53d2029ab6721ad4d012f9e14df846 /tmp/docker-cli.tar.gz'
+require_line Dockerfile '    CGO_ENABLED=0 GO_STRIP=1 VERSION="${DOCKER_VERSION}" GITCOMMIT="${DOCKER_CLI_COMMIT}" SOURCE_DATE_EPOCH=1795547191 ./scripts/build/binary; \'
+require_line Dockerfile.dapper '    CGO_ENABLED=0 GO_STRIP=1 VERSION="${DOCKER_VERSION}" GITCOMMIT="${DOCKER_CLI_COMMIT}" SOURCE_DATE_EPOCH=1795547191 ./scripts/build/binary; \'
 require_line Dockerfile 'COPY --from=docker-cli-build /go/src/github.com/docker/cli/build/docker-linux-amd64 /usr/bin/docker'
 require_line Dockerfile.dapper 'COPY --from=docker-cli-build /go/src/github.com/docker/cli/build/docker-linux-amd64 /usr/bin/docker'
 if grep -Fq 'download.docker.com/linux/static/stable' Dockerfile Dockerfile.dapper; then
     fail vulnerable_prebuilt_docker_cli
 fi
-require_line code/packaging/app-config/src/main/resources/META-INF/cattle/api-server/defaults.properties 'supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0'
-require_line code/packaging/app-config/src/main/resources/META-INF/cattle/api-server/defaults.properties 'newest.docker.version=v29.8.0'
+require_line code/packaging/app-config/src/main/resources/META-INF/cattle/api-server/defaults.properties 'supported.docker.range=~v1.12.3 || ~v1.13.0 || ~v17.03.0 || ~v17.06.0 || ~v17.09.0 || ~v17.12.0 || ~v18.03.0 || ~v18.06.0 || ~v18.09.0 || ~v19.03.2 || v24.0.9 || >=v29.4.1 <=v29.7.2 || v29.8.0 || v29.10.1'
+require_line code/packaging/app-config/src/main/resources/META-INF/cattle/api-server/defaults.properties 'newest.docker.version=v29.10.1'
 require_line code/meta-parent/pom.xml '        <jackson.version>2.22.3</jackson.version>'
 require_line code/meta-parent/pom.xml '        <hazelcast.version>5.7.7</hazelcast.version>'
 require_line code/meta-parent/pom.xml '        <jetty.version>12.1.12</jetty.version>'
@@ -421,12 +421,12 @@ require_line code/iaas/allocator/src/test/java/io/cattle/platform/allocator/cons
 require_line "$settings" 'api.ui.index=local'
 require_line "$settings" 'api.ui.js.url='
 require_line "$settings" 'api.ui.css.url='
-require_line "$settings" 'lb.instance.image=ghcr.io/pasturestack/load-balancer-service:v0.9.27'
-require_line "$settings" 'bootstrap.required.image=ghcr.io/pasturestack/node-agent:v1.2.31@sha256:89a1703d236fb2ba34d568faef1cf0a41f91a2a5a7e6b8052415ba5a12f2d0e1'
+require_line "$settings" 'lb.instance.image=ghcr.io/pasturestack/load-balancer-service:v0.9.36'
+require_line "$settings" 'bootstrap.required.image=ghcr.io/pasturestack/node-agent:v1.2.37@sha256:0d73d3bd3c4f38adb7f67a3a21fb327da3e8f55cbfb2eb1ecd3411c149032c77'
 require_line "$settings" 'bootstrap.required.windows.image='
 
-require_line "$settings" 'agent.package.python.agent.url=https://github.com/PastureStack/node-agent/releases/download/v0.13.35/node-agent-0.13.35.tar.gz'
-require_line "$settings" 'agent.package.host.api.url=https://github.com/PastureStack/host-api/releases/download/v0.38.9/host-api-0.38.9.tar.gz'
+require_line "$settings" 'agent.package.python.agent.url=https://github.com/PastureStack/node-agent/releases/download/v0.13.39/node-agent-0.13.39.tar.gz'
+require_line "$settings" 'agent.package.host.api.url=https://github.com/PastureStack/host-api/releases/download/v0.38.12/host-api-0.38.12.tar.gz'
 require_line "$settings" 'agent.package.windows.agent.url=https://github.com/PastureStack/node-agent/releases/download/v0.13.24/node-agent-0.13.24-windows-amd64.zip'
 require_line "$settings" "agent.package.per.host.subnet.url=${release_base}/per-host-subnet-0.2.4-windows-amd64.zip"
 require_line "$settings" "rancher.compose.linux.url=${release_base}/compose-cli-0.14.30-linux-amd64.tar.gz"
@@ -485,8 +485,8 @@ fi
 
 if tr -d '\r' <"$settings" | grep -E '=(https?://|ghcr\.io/)' \
     | grep -Fvx \
-        -e 'agent.package.python.agent.url=https://github.com/PastureStack/node-agent/releases/download/v0.13.35/node-agent-0.13.35.tar.gz' \
-        -e 'agent.package.host.api.url=https://github.com/PastureStack/host-api/releases/download/v0.38.9/host-api-0.38.9.tar.gz' \
+        -e 'agent.package.python.agent.url=https://github.com/PastureStack/node-agent/releases/download/v0.13.39/node-agent-0.13.39.tar.gz' \
+        -e 'agent.package.host.api.url=https://github.com/PastureStack/host-api/releases/download/v0.38.12/host-api-0.38.12.tar.gz' \
         -e 'agent.package.windows.agent.url=https://github.com/PastureStack/node-agent/releases/download/v0.13.24/node-agent-0.13.24-windows-amd64.zip' \
         -e 'service.package.compose.executor.url=https://github.com/PastureStack/compose-cli/releases/download/v0.14.35/compose-executor-0.14.35-linux-amd64.gz,compose-executor' \
         -e 'service.package.websocket.proxy.url=https://github.com/PastureStack/websocket-proxy/releases/download/v0.23.15/websocket-proxy-0.23.15-linux-amd64.tar.xz,websocket-proxy' \
@@ -500,4 +500,4 @@ require_line README.md 'PastureStack is an independent community effort to prese
 require_line README.md 'Rancher 1.6 ecosystem. It is not affiliated with Rancher Labs or SUSE.'
 require_line ORIGIN.md '- Preserved upstream boundary: `82d154a53f4089fecfb9f320caad826bb4f6055f`'
 
-printf 'PASTURESTACK_SOURCE_GATE_OK version=0.183.395 runtime_sources=github_release images=digest_pinned ubuntu=26.04 ubuntu_snapshot=20260826T000000Z jdk=25.0.5 go=1.27.3 curl=8.18.0-1ubuntu2.8 openssl=3.5.5-1ubuntu3.7 maven=3.9.16 patched_hazelcast=5.7.7 docker_cli=29.9.2 docker_host_29_8_0=exact credential_secret_capacity=mediumtext port_preflight=authoritative volume_preflight=runtime_resolution_aligned volume_preflight_project_schema=authorized volume_preflight_type_set=registered v1_hardware_schema=container-and-launchConfig network_driver_rollback=launch-config-restored stack_driver_rollback=child-launch-config-restored auth_token_session_binding=authorized-create-only auth_token_transport=bare-or-bearer-normalized auth_token_frozen_v1_schema=base-superadmin-token oidc_external_types=validated-before-mutation-owned-stable-account oidc_account_activation=sync-before-mfa oidc_v1_project_member_schema=core-options-merged-scoped oidc_identity_link_owner=explicit-and-verified legacy_token_link_repair=exact-match-only oidc_required_local_recovery=active-admin-only default_project=shared-idempotent-role-preserving,atomic-identity-set oidc_restricted_project_membership=stable-account-aware-required-allowlist-only mfa_policy_confirmation=actor-purpose-digest-single-use auth_config_proxy_identity=caller-platform-credential project_member_collection_acl=requested-project-checked-before-load project_template_v1_public=readonly-frozen-field-merged network_purge=retry-removing dev_artifact=forbidden\n'
+printf 'PASTURESTACK_SOURCE_GATE_OK version=0.183.396 runtime_sources=github_release images=digest_pinned ubuntu=26.04 ubuntu_snapshot=20260826T000000Z jdk=25.0.5 go=1.27.4 curl=8.18.0-1ubuntu2.8 openssl=3.5.5-1ubuntu3.7 maven=3.9.16 patched_hazelcast=5.7.7 docker_cli=29.10.1 docker_host_29_8_0=exact credential_secret_capacity=mediumtext port_preflight=authoritative volume_preflight=runtime_resolution_aligned volume_preflight_project_schema=authorized volume_preflight_type_set=registered v1_hardware_schema=container-and-launchConfig network_driver_rollback=launch-config-restored stack_driver_rollback=child-launch-config-restored auth_token_session_binding=authorized-create-only auth_token_transport=bare-or-bearer-normalized auth_token_frozen_v1_schema=base-superadmin-token oidc_external_types=validated-before-mutation-owned-stable-account oidc_account_activation=sync-before-mfa oidc_v1_project_member_schema=core-options-merged-scoped oidc_identity_link_owner=explicit-and-verified legacy_token_link_repair=exact-match-only oidc_required_local_recovery=active-admin-only default_project=shared-idempotent-role-preserving,atomic-identity-set oidc_restricted_project_membership=stable-account-aware-required-allowlist-only mfa_policy_confirmation=actor-purpose-digest-single-use auth_config_proxy_identity=caller-platform-credential project_member_collection_acl=requested-project-checked-before-load project_template_v1_public=readonly-frozen-field-merged network_purge=retry-removing dev_artifact=forbidden\n'
