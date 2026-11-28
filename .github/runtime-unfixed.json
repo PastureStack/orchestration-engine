@@ -2928,7 +2928,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48959",
@@ -2945,7 +2948,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48962",
@@ -2962,7 +2968,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-9538",
@@ -2979,7 +2988,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48959",
@@ -2996,7 +3008,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48962",
@@ -3013,7 +3028,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-9538",
@@ -3030,7 +3048,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48959",
@@ -3047,7 +3068,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48962",
@@ -3064,7 +3088,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-9538",
@@ -3081,7 +3108,10 @@
       "trackingEvidence": {
         "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
         "scope": "exact observed package/version/PURL"
-      }
+      },
+      "phase": "builder",
+      "imageScope": "pasturestack/orchestration-engine-dapper",
+      "trackingStatus": "pending_official_ubuntu_fix"
     }
   ]
 }
