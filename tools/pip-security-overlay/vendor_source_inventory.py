@@ -17,6 +17,30 @@ SBOM_PATHS = {"/usr/local/lib/python3.14/dist-packages/pip/_vendor/bom.cdx.json"
               "/usr/lib/python3/dist-packages/pip/_vendor/bom.cdx.json",
               "/licenses/pip-security/pip-vendor.cdx.json"}
 TARGETS = {"msgpack": "1.1.2", "setuptools": "70.3.0"}
+SEED_DIRECTORIES = ("/usr/share/python-wheels", "/usr/lib/python3.14/ensurepip/_bundled")
+
+
+def pip_seed_inventory(root, wheel_sha):
+    """Read every selectable pip seed, including obsolete names, from both loaders."""
+    root = Path(root)
+    wheels = []
+    for directory in SEED_DIRECTORIES:
+        parent = root / directory.lstrip("/")
+        if parent.is_symlink():
+            raise ValueError("Pip seed directory is a symlink")
+        if not parent.exists():
+            continue
+        for path in sorted(parent.glob("pip-*.whl")):
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("Unverified pip seed type")
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            if path.name != WHEEL_NAME or digest != wheel_sha:
+                raise ValueError("Obsolete or unverified selectable pip seed")
+            wheels.append({"path": "/" + path.relative_to(root).as_posix(), "sha256": digest})
+    expected = "/usr/share/python-wheels/" + WHEEL_NAME
+    if not any(row["path"] == expected for row in wheels):
+        raise ValueError("Verified distro pip seed is missing")
+    return {"complete": True, "directories": list(SEED_DIRECTORIES), "wheels": wheels}
 
 
 def matches(name, version, purl=""):

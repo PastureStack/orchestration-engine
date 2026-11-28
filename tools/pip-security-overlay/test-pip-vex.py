@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
-from vendor_source_inventory import inventory, matching_sbom
+from vendor_source_inventory import inventory, matching_sbom, pip_seed_inventory, SEED_DIRECTORIES, WHEEL_NAME
 
 spec = importlib.util.spec_from_file_location("pip_vex", Path(__file__).with_name("filter-pip-vendor-findings.py"))
 vex = importlib.util.module_from_spec(spec)
@@ -42,6 +42,65 @@ class VexBoundary(unittest.TestCase):
         self.assertEqual(result["Results"][0]["Vulnerabilities"], [])
         self.assertEqual(len(document["statements"]), len(vex.RULES))
         self.assertEqual(self.raw, original, "raw evidence must not be mutated")
+
+    def distro_fixture(self):
+        self.proof["pipSeedInventory"] = {"complete": True, "directories": list(SEED_DIRECTORIES),
+            "wheels": [{"path": SEED_DIRECTORIES[0] + "/" + WHEEL_NAME, "sha256": vex.WHEEL_SHA}]}
+        raw = {"Results": [{"Type": "ubuntu", "Packages": [{"Identifier": {"PURL": vex.DISTRO_SEED_PURL}}],
+            "Vulnerabilities": [{"VulnerabilityID": cve, "PkgName": "python3-pip-whl",
+                "InstalledVersion": "25.1.1+dfsg-1ubuntu2", "PkgIdentifier": {"PURL": vex.DISTRO_SEED_PURL}}
+                for cve in sorted(vex.DISTRO_SEED_FIXES)]}]}
+        return raw
+
+    def test_fixed_distro_seed_is_reported_as_fixed_not_unfixed_or_code_absent(self):
+        raw = self.distro_fixture();original = deepcopy(raw)
+        result, document = vex.apply(raw, self.proof, "urn:test:image")
+        self.assertEqual(result["Results"][0]["Vulnerabilities"], [])
+        self.assertEqual([s["status"] for s in document["statements"]], ["fixed", "fixed"])
+        self.assertTrue(all("justification" not in s for s in document["statements"]))
+        self.assertEqual(raw, original)
+
+    def test_seed_proof_cannot_hide_old_foreign_missing_or_duplicate_wheels(self):
+        raw = self.distro_fixture()
+        for kind in ("missing", "old", "foreign", "hash", "duplicate", "loader"):
+            proof = deepcopy(self.proof);seed = proof["pipSeedInventory"]
+            if kind == "missing":proof.pop("pipSeedInventory")
+            elif kind == "old":seed["wheels"][0]["path"] = "/usr/share/python-wheels/pip-25.1.1-py3-none-any.whl"
+            elif kind == "foreign":seed["wheels"][0]["path"] = "/tmp/" + WHEEL_NAME
+            elif kind == "hash":seed["wheels"][0]["sha256"] = "0" * 64
+            elif kind == "duplicate":seed["wheels"] *= 2
+            else:seed["directories"] = []
+            with self.subTest(kind=kind):
+                result, document = vex.apply(raw, proof, "urn:test:image")
+                self.assertEqual(result, raw);self.assertEqual(document["statements"], [])
+
+    def test_seed_fix_cannot_hide_other_package_version_id_or_absent_analysis(self):
+        original = self.distro_fixture()
+        for kind in ("version", "purl", "id", "package", "analysis", "type"):
+            raw = deepcopy(original);row = raw["Results"][0];v = row["Vulnerabilities"][0]
+            row["Vulnerabilities"] = [v]
+            if kind == "version":v["InstalledVersion"] = "25.0"
+            elif kind == "purl":v["PkgIdentifier"]["PURL"] = vex.DISTRO_SEED_PURL + "-other"
+            elif kind == "id":v["VulnerabilityID"] = "CVE-TEST-UNKNOWN"
+            elif kind == "package":v["PkgName"] = "python3-pip"
+            elif kind == "analysis":row["Packages"] = []
+            else:row["Type"] = "python-pkg"
+            with self.subTest(kind=kind):
+                result, document = vex.apply(raw, self.proof, "urn:test:image")
+                self.assertEqual(result, raw);self.assertEqual(document["statements"], [])
+
+    def test_seed_inventory_reads_all_selectable_seeds_and_rejects_obsolete_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp);parent = root / SEED_DIRECTORIES[0].lstrip("/");parent.mkdir(parents=True)
+            payload = b"fixed seed fixture";sha = hashlib.sha256(payload).hexdigest()
+            with self.assertRaises(ValueError):pip_seed_inventory(root, sha)
+            wheel = parent / WHEEL_NAME;wheel.write_bytes(payload)
+            result = pip_seed_inventory(root, sha)
+            self.assertEqual(len(result["wheels"]), 1)
+            stale = parent / "pip-25.1.1-py3-none-any.whl";stale.write_bytes(payload)
+            with self.assertRaises(ValueError):pip_seed_inventory(root, sha)
+            stale.unlink();wheel.write_bytes(b"different")
+            with self.assertRaises(ValueError):pip_seed_inventory(root, sha)
 
     def test_native_apt_comparison_qualifies_both_vendor_views_without_masking_unrelated_drift(self):
         repo = Path(__file__).resolve().parents[2]

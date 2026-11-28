@@ -17,3 +17,5 @@ Upgrade through a newly assembled Server release with its published component
 checksums. Retain the previous Server image and backup, and use native service
 rollback transactions for separately upgraded managed services. This release
 does not require direct database changes or firewall backend changes.
+
+The builder retains the frozen bootstrap snapshot and separately applies signed, installed-only current Ubuntu security updates for glibc, Expat, Kerberos and Perl. The distro pip seed metadata remains unchanged; native inventory and exact wheel hashes must prove that both seed loaders use the fixed urllib3 2.8.0 payload. The two released urllib3 advisories are reported as fixed, never as vendor-unfixed exceptions. Actual package-scoped Medium/Low findings without compatible official fixes remain tracked with a review deadline.
