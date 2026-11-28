@@ -29,7 +29,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2024-56433",
@@ -48,7 +49,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "purl": "pkg:deb/ubuntu/libelf1t64@0.194-4?arch=amd64&distro=ubuntu-26.04",
@@ -89,7 +91,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-102474",
@@ -108,7 +111,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -138,7 +142,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-107161",
@@ -157,7 +162,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-13757",
@@ -176,7 +182,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -228,7 +235,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-18508",
@@ -247,7 +255,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -486,7 +495,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-40228",
@@ -505,7 +515,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-67693",
@@ -524,7 +535,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -554,7 +566,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-88648",
@@ -573,7 +586,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -691,7 +705,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -721,7 +736,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2024-52005",
@@ -740,7 +756,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2024-52005",
@@ -759,7 +776,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2025-66382",
@@ -778,7 +796,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-103111",
@@ -907,7 +926,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-1703",
@@ -926,7 +946,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-82560",
@@ -989,7 +1010,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-7210",
@@ -1008,7 +1030,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-7210",
@@ -1027,7 +1050,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-7210",
@@ -1046,7 +1070,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-7210",
@@ -1065,7 +1090,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-8643",
@@ -1084,7 +1110,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78408",
@@ -1103,7 +1130,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78408",
@@ -1122,7 +1150,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-102633",
@@ -1156,7 +1185,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78408",
@@ -1175,7 +1205,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78408",
@@ -1194,7 +1225,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78408",
@@ -1213,7 +1245,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78408",
@@ -1232,7 +1265,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78408",
@@ -1251,7 +1285,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "severity": "MEDIUM",
@@ -1300,7 +1335,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-35371",
@@ -1319,7 +1355,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-0864",
@@ -1338,7 +1375,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-0864",
@@ -1357,7 +1395,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-0864",
@@ -1376,7 +1415,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-0864",
@@ -1395,7 +1435,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-0864",
@@ -1414,7 +1455,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-102925",
@@ -1433,7 +1475,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-93990",
@@ -1467,7 +1510,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-9538",
@@ -1486,7 +1530,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-9538",
@@ -1505,7 +1550,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-9538",
@@ -1524,7 +1570,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-76642",
@@ -1543,7 +1590,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78410",
@@ -1562,7 +1610,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-105712",
@@ -1581,7 +1630,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-76642",
@@ -1600,7 +1650,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78410",
@@ -1619,7 +1670,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-76642",
@@ -1638,7 +1690,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78410",
@@ -1657,7 +1710,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-18938",
@@ -1676,7 +1730,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48959",
@@ -1695,7 +1750,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48962",
@@ -1714,7 +1770,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-11940",
@@ -1733,7 +1790,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-12345",
@@ -1752,7 +1810,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19445",
@@ -1771,7 +1830,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19553",
@@ -1790,7 +1850,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-11940",
@@ -1809,7 +1870,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-12345",
@@ -1828,7 +1890,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19445",
@@ -1847,7 +1910,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19553",
@@ -1866,7 +1930,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-76642",
@@ -1885,7 +1950,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78410",
@@ -1904,7 +1970,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119371",
@@ -1923,7 +1990,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119372",
@@ -1942,7 +2010,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119373",
@@ -1961,7 +2030,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119374",
@@ -1980,7 +2050,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119375",
@@ -1999,7 +2070,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119376",
@@ -2018,7 +2090,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119377",
@@ -2037,7 +2110,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119378",
@@ -2056,7 +2130,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119379",
@@ -2075,7 +2150,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-119591",
@@ -2094,7 +2170,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-107493",
@@ -2113,7 +2190,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-121876",
@@ -2132,7 +2210,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-121876",
@@ -2151,7 +2230,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-76642",
@@ -2170,7 +2250,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78410",
@@ -2189,7 +2270,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-76642",
@@ -2208,7 +2290,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78410",
@@ -2227,7 +2310,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-76642",
@@ -2246,7 +2330,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78410",
@@ -2265,7 +2350,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-107493",
@@ -2284,7 +2370,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-107493",
@@ -2303,7 +2390,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48959",
@@ -2322,7 +2410,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48962",
@@ -2341,7 +2430,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48959",
@@ -2360,7 +2450,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48962",
@@ -2379,7 +2470,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48959",
@@ -2398,7 +2490,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48962",
@@ -2417,7 +2510,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-136440",
@@ -2436,7 +2530,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-59890",
@@ -2455,7 +2550,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-102930",
@@ -2474,7 +2570,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-11940",
@@ -2493,7 +2590,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-12345",
@@ -2512,7 +2610,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19445",
@@ -2531,7 +2630,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19553",
@@ -2550,7 +2650,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-11940",
@@ -2569,7 +2670,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-12345",
@@ -2588,7 +2690,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19445",
@@ -2607,7 +2710,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19553",
@@ -2626,7 +2730,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-11940",
@@ -2645,7 +2750,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-12345",
@@ -2664,7 +2770,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19445",
@@ -2683,7 +2790,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-19553",
@@ -2702,7 +2810,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-76642",
@@ -2721,7 +2830,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-78410",
@@ -2740,7 +2850,8 @@
       "trackingEvidence": {
         "nativeScanSha256": "a14e211039d844d48e883959ed65af57adfda7f9016838739e2853f3368381a4",
         "scope": "observed builder package/version/PURL; updated native gate remains mandatory"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48959",
@@ -2759,7 +2870,8 @@
       "trackingEvidence": {
         "peerLedgerSha256": "e52e759becb11a5d223050abe8b94c24ebf34b74a5d4d4fb42b93d8472304381",
         "scope": "exact same package/version/PURL, not a claim that the Engine image has already passed"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-48962",
@@ -2778,7 +2890,8 @@
       "trackingEvidence": {
         "peerLedgerSha256": "e52e759becb11a5d223050abe8b94c24ebf34b74a5d4d4fb42b93d8472304381",
         "scope": "exact same package/version/PURL, not a claim that the Engine image has already passed"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     },
     {
       "id": "CVE-2026-9538",
@@ -2797,7 +2910,8 @@
       "trackingEvidence": {
         "peerLedgerSha256": "e52e759becb11a5d223050abe8b94c24ebf34b74a5d4d4fb42b93d8472304381",
         "scope": "exact same package/version/PURL, not a claim that the Engine image has already passed"
-      }
+      },
+      "trackingStatus": "pending_official_ubuntu_fix"
     }
   ]
 }
