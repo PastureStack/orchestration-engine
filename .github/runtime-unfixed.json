@@ -2912,6 +2912,176 @@
         "scope": "exact same package/version/PURL, not a claim that the Engine image has already passed"
       },
       "trackingStatus": "pending_official_ubuntu_fix"
+    },
+    {
+      "id": "CVE-2025-66382",
+      "package": "libexpat1",
+      "version": "2.7.4-1ubuntu0.3",
+      "purl": "pkg:deb/ubuntu/libexpat1@2.7.4-1ubuntu0.3?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2025-66382.json",
+      "vendorEvidenceSha256": "e6ebc6305c0e69ab2107cb5a8e80f28082302ef30b5808f36780b8338096ad4f",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute expat: deferred. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "libperl5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "libperl5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "libperl5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/libperl5.40@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "perl",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "perl",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl@5.40.1-7ubuntu0.4?arch=amd64&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
+    },
+    {
+      "id": "CVE-2026-48959",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48959.json",
+      "vendorEvidenceSha256": "b6f3a4449dd482c00963c059dee26daeb1e120024380c74bccae263a16945519",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
+    },
+    {
+      "id": "CVE-2026-48962",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-48962.json",
+      "vendorEvidenceSha256": "a3bb1d3d04f9e294175d78c63b436dbdc097aa958b2b03c3f28fb2b3a1c902d6",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-7ubuntu0.4",
+      "purl": "pkg:deb/ubuntu/perl-modules-5.40@5.40.1-7ubuntu0.4?arch=all&distro=ubuntu-26.04",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-9538.json",
+      "vendorEvidenceSha256": "5df0963d3d0856985d2b0ee2581eeb97adb71d26253256106ff7491289067c66",
+      "checkedAt": "2026-11-29",
+      "reviewBy": "2026-12-06",
+      "reason": "Canonical Ubuntu Resolute perl: needed. Retain this exact observed unresolved risk; no assertion of code absence or host-kernel repair.",
+      "trackingEvidence": {
+        "nativeScanSha256": "3f0459e082fc171be698accd2be82a1fd304ab32620eb58ee51187471880b89a",
+        "scope": "exact observed package/version/PURL"
+      }
     }
   ]
 }
