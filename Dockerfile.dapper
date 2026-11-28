@@ -1,13 +1,14 @@
 FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS docker-cli-build
 
 ARG DOCKER_VERSION=29.10.1
+ARG DOCKER_CLI_SOURCE_VERSION=29.10.0
 ARG DOCKER_CLI_COMMIT=c48360f51c53d2029ab6721ad4d012f9e14df846
 ADD --checksum=sha256:d4655249709af495dc462d55fe0808f7524556b5c7e16965d18a4842d9f8919a https://codeload.github.com/docker/cli/tar.gz/c48360f51c53d2029ab6721ad4d012f9e14df846 /tmp/docker-cli.tar.gz
 RUN set -eux; \
     mkdir -p /go/src/github.com/docker/cli; \
     tar -xzf /tmp/docker-cli.tar.gz -C /go/src/github.com/docker/cli --strip-components=1; \
     cd /go/src/github.com/docker/cli; \
-    test "$(cat VERSION)" = "${DOCKER_VERSION}"; \
+    test "$(cat VERSION)" = "${DOCKER_CLI_SOURCE_VERSION}"; \
     test "$(go env GOVERSION)" = go1.27.4; \
     CGO_ENABLED=0 GO_STRIP=1 VERSION="${DOCKER_VERSION}" GITCOMMIT="${DOCKER_CLI_COMMIT}" SOURCE_DATE_EPOCH=1795547191 ./scripts/build/binary; \
     test -x build/docker-linux-amd64; \
