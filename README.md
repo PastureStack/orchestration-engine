@@ -10,13 +10,13 @@ upstream history, authorship, licenses, and dependency notices.
 
 ## Current published component
 
-[Engine 0.183.396](https://github.com/PastureStack/orchestration-engine/releases/tag/v0.183.396) finds Hosts by native hostname and optional
+[Engine 0.183.397](https://github.com/PastureStack/orchestration-engine/releases/tag/v0.183.397) finds Hosts by native hostname and optional
 custom name. Search preserves bounded pagination and the caller's role and API
 Key permissions. Web Console 1.6.235 and optional Bridge 0.2.37 can consume
 the existing wire contract.
 
 Use the matching [Server installation guide](https://github.com/PastureStack/server#quick-start).
-The [component release note](docs/releases/orchestration-engine-0.183.396.md) records the original CI and publication
+The [component release note](docs/releases/orchestration-engine-0.183.397.md) records the original CI and publication
 evidence. Matching Server deployment and Host acceptance are tracked separately.
 
 ## Optional AI resource workflows
