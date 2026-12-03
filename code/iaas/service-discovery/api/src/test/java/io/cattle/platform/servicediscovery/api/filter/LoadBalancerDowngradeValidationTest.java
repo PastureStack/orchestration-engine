@@ -28,7 +28,10 @@ public class LoadBalancerDowngradeValidationTest {
             filter.validate(service, strategy);
             fail("a stale client must not downgrade the current managed image");
         } catch (ClientVisibleException expected) {
-            assertEquals("InvalidOption", expected.getCode());
+            assertNotNull(expected.getApiError());
+            assertEquals("InvalidOption", expected.getApiError().getCode());
+            assertEquals(422, expected.getApiError().getStatus());
+            assertTrue(expected.getApiError().getMessage().contains("older image"));
         }
         assertEquals(0, laterChecks.get());
         assertEquals(IMAGE + "v0.9.37", DataAccessor.fieldMap(service, "launchConfig").get("imageUuid"));
