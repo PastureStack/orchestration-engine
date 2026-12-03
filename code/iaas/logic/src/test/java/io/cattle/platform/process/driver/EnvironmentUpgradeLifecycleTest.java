@@ -93,7 +93,7 @@ public class EnvironmentUpgradeLifecycleTest {
             Map<String, Object> oldConfig = new HashMap<>(DataAccessor.fieldMap(service, "launchConfig"));
             EnvironmentUpgrade handler = handler(service, objects, processes, monitor);
             handler.upgradeServices(environment());
-            @SuppressWarnings("unchecked") ArgumentCaptor<Map<String, Object>> params = ArgumentCaptor.forClass(Map.class);
+            ArgumentCaptor<Map<String, Object>> params = ArgumentCaptor.captor();
             verify(processes).scheduleProcessInstanceAsync(eq(ServiceConstants.PROCESS_SERVICE_UPGRADE), eq(service), params.capture());
             InServiceUpgradeStrategy strategy = (InServiceUpgradeStrategy) params.getValue().get("inServiceStrategy");
             assertNotNull(strategy);
@@ -118,7 +118,7 @@ public class EnvironmentUpgradeLifecycleTest {
         ServiceRecord service = service(IMAGE + "v0.9.36", "active");
         EnvironmentUpgrade handler = handler(service, objects, processes, mock(ResourceMonitor.class));
         handler.upgradeServices(environment());
-        @SuppressWarnings("unchecked") ArgumentCaptor<Map<String, Object>> params = ArgumentCaptor.forClass(Map.class);
+        ArgumentCaptor<Map<String, Object>> params = ArgumentCaptor.captor();
         verify(processes).scheduleProcessInstanceAsync(eq(ServiceConstants.PROCESS_SERVICE_UPGRADE), eq(service), params.capture());
         InServiceUpgradeStrategy strategy = (InServiceUpgradeStrategy) params.getValue().get("inServiceStrategy");
         assertEquals(IMAGE + "v0.9.38", ((Map<?, ?>) strategy.getLaunchConfig()).get("imageUuid"));
@@ -137,7 +137,7 @@ public class EnvironmentUpgradeLifecycleTest {
                 return List.of(service);
             });
         handler.upgradeServices(environment());
-        @SuppressWarnings("unchecked") ArgumentCaptor<Map<String, Object>> params = ArgumentCaptor.forClass(Map.class);
+        ArgumentCaptor<Map<String, Object>> params = ArgumentCaptor.captor();
         verify(processes).scheduleProcessInstanceAsync(eq(ServiceConstants.PROCESS_SERVICE_UPGRADE), eq(service), params.capture());
         InServiceUpgradeStrategy strategy = (InServiceUpgradeStrategy) params.getValue().get("inServiceStrategy");
         assertEquals(IMAGE + "v0.9.38", ((Map<?, ?>) strategy.getLaunchConfig()).get("imageUuid"));
