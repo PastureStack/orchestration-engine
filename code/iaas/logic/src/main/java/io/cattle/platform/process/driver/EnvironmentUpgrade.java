@@ -69,27 +69,27 @@ public class EnvironmentUpgrade extends AbstractObjectProcessHandler {
     public void upgradeServices(Account env) {
         List<? extends Service> lbServices = objMgr.find(Service.class, SERVICE.REMOVED, null, SERVICE.ACCOUNT_ID,
                 env.getId(), SERVICE.KIND, ServiceConstants.KIND_LOAD_BALANCER_SERVICE);
-        List<Service> upgradeWaitList = new ArrayList<>();
+        Map<Service, String> upgradeWaitList = new LinkedHashMap<>();
         for (Service lbService : lbServices) {
-            LbConfig lbConfig = DataAccessor.field(lbService, ServiceConstants.FIELD_LB_CONFIG, jsonMapper,
-                    LbConfig.class);
             Map<String, Object> existingLaunchConfig = getLaunchConfig(DataAccessor.fields(lbService)
                     .withKey(ServiceConstants.FIELD_LAUNCH_CONFIG));
             Object image = existingLaunchConfig.get(InstanceConstants.FIELD_IMAGE_UUID);
-            if (image != null && image.toString().equalsIgnoreCase(LB_IMAGE_UUID.get())) {
-                upgradeWaitList.add(lbService);
+            if (!LoadBalancerImageUpgrade.automaticTargetIsNewer(image, LB_IMAGE_UUID.get())) {
                 continue;
             } else {
                 List<String> validUpgradeStates = Arrays.asList(CommonStatesConstants.ACTIVE,
                         CommonStatesConstants.INACTIVE, CommonStatesConstants.UPDATING_ACTIVE);
                 if (validUpgradeStates.contains(lbService.getState())) {
-                    // 1. set lbconfig/new launch config on the service
+                    // Legacy schema conversion is separate from a managed image replacement.
                     InServiceUpgradeStrategy strategy = getUpgradeStrategy(lbService);
-                    lbConfig = lbDao.generateLBConfig(lbService);
-                    Map<String, Object> params = new HashMap<>();
-                    params.put(ServiceConstants.FIELD_LB_CONFIG, lbConfig);
-                    params.put(ServiceConstants.FIELD_LAUNCH_CONFIG, strategy.getLaunchConfig());
-                    lbService = objectManager.setFields(objectManager.reload(lbService), params);
+                    String completionState = CommonStatesConstants.INACTIVE.equals(lbService.getState())
+                            ? CommonStatesConstants.INACTIVE : CommonStatesConstants.ACTIVE;
+                    if (LoadBalancerImageUpgrade.isLegacy(image)) {
+                        LbConfig lbConfig = lbDao.generateLBConfig(lbService);
+                        Map<String, Object> params = new HashMap<>();
+                        params.put(ServiceConstants.FIELD_LB_CONFIG, lbConfig);
+                        lbService = objectManager.setFields(objectManager.reload(lbService), params);
+                    }
 
                     // 2. call upgrade
                     Map<String, Object> upgradeParams = new HashMap<>();
@@ -98,15 +98,15 @@ public class EnvironmentUpgrade extends AbstractObjectProcessHandler {
                             lbService, ProcessUtils.chainInData(upgradeParams,
                                     ServiceConstants.PROCESS_SERVICE_UPGRADE,
                                     ServiceConstants.PROCESS_SERVICE_FINISH_UPGRADE));
+                    upgradeWaitList.put(lbService, completionState);
                 }
-                upgradeWaitList.add(lbService);
             }
         }
 
         // wait for service to be upgraded
-        for (Service service : upgradeWaitList) {
-            Service reloaded = objectManager.reload(service);
-            resourceMonitor.waitForState(reloaded, CommonStatesConstants.ACTIVE);
+        for (Map.Entry<Service, String> entry : upgradeWaitList.entrySet()) {
+            Service reloaded = objectManager.reload(entry.getKey());
+            resourceMonitor.waitForState(reloaded, entry.getValue());
         }
     }
 
@@ -115,8 +115,9 @@ public class EnvironmentUpgrade extends AbstractObjectProcessHandler {
                 .withKey(ServiceConstants.FIELD_LAUNCH_CONFIG));
         Map<String, Object> newLaunchConfig = new HashMap<>();
         newLaunchConfig.putAll(existingLaunchConfig);
+        boolean legacy = LoadBalancerImageUpgrade.isLegacy(existingLaunchConfig.get(InstanceConstants.FIELD_IMAGE_UUID));
         // set ports
-        if (existingLaunchConfig.containsKey(InstanceConstants.FIELD_PORTS)) {
+        if (legacy && existingLaunchConfig.containsKey(InstanceConstants.FIELD_PORTS)) {
             List<String> newPorts = new ArrayList<>();
             for (String port : stringList(existingLaunchConfig.get(InstanceConstants.FIELD_PORTS))) {
                 PortSpec spec = new PortSpec(port);
@@ -130,18 +131,24 @@ public class EnvironmentUpgrade extends AbstractObjectProcessHandler {
         // set labels
         Object labelsObj = existingLaunchConfig.get(InstanceConstants.FIELD_LABELS);
         Map<String, String> labels = labelMapForWrite(labelsObj);
-        labels.put(SystemLabels.LABEL_AGENT_ROLE, AgentConstants.ENVIRONMENT_ADMIN_ROLE + ",agent");
-        labels.put(SystemLabels.LABEL_AGENT_CREATE, "true");
-        if (labelsObj != null) {
-            existingLaunchConfig.put(InstanceConstants.FIELD_LABELS, labels);
+        if (legacy) {
+            labels.put(SystemLabels.LABEL_AGENT_ROLE, AgentConstants.ENVIRONMENT_ADMIN_ROLE + ",agent");
+            labels.put(SystemLabels.LABEL_AGENT_CREATE, "true");
+            newLaunchConfig.put(InstanceConstants.FIELD_LABELS, labels);
         }
-        newLaunchConfig.put(InstanceConstants.FIELD_LABELS, labels);
         // generate version
         String version = io.cattle.platform.util.resource.UUID.randomUUID().toString();
         newLaunchConfig.put(ServiceConstants.FIELD_VERSION, version);
 
-        return new InServiceUpgradeStrategy(newLaunchConfig, new ArrayList<Object>(),
-                existingLaunchConfig, new ArrayList<Object>(), false, 2000L, 1L);
+        Object secondary = DataAccessor.fields(service).withKey(ServiceConstants.FIELD_SECONDARY_LAUNCH_CONFIGS).get();
+        List<Object> oldSecondary = new ArrayList<>();
+        if (secondary != null) {
+            for (Object config : List.class.cast(secondary)) {
+                oldSecondary.add(config);
+            }
+        }
+        return new InServiceUpgradeStrategy(newLaunchConfig, new ArrayList<>(oldSecondary),
+                existingLaunchConfig, oldSecondary, false, 2000L, 1L);
 
     }
 

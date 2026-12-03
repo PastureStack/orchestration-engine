@@ -19,6 +19,7 @@ import io.cattle.platform.object.ObjectManager;
 import io.cattle.platform.object.util.DataAccessor;
 import io.cattle.platform.process.common.util.ProcessUtils;
 import io.cattle.platform.servicediscovery.api.util.ServiceDiscoveryUtil;
+import io.cattle.platform.process.driver.LoadBalancerImageUpgrade;
 import io.cattle.platform.servicediscovery.api.service.ServiceUpgradeValidation;
 import io.cattle.platform.storage.api.filter.ExternalTemplateInstanceFilter;
 import io.cattle.platform.storage.service.StorageService;
@@ -145,6 +146,15 @@ public class ServiceUpgradeValidationFilter extends AbstractDefaultResourceManag
 
     @Override
     public void validate(Service service, InServiceUpgradeStrategy strategy) {
+        if (ServiceConstants.KIND_LOAD_BALANCER_SERVICE.equals(service.getKind())
+                && strategy.getLaunchConfig() instanceof Map<?, ?> target
+                && LoadBalancerImageUpgrade.isDowngrade(
+                        DataAccessor.fieldMap(service, ServiceConstants.FIELD_LAUNCH_CONFIG).get(InstanceConstants.FIELD_IMAGE_UUID),
+                        target.get(InstanceConstants.FIELD_IMAGE_UUID))) {
+            ValidationErrorCodes.throwValidationError(ValidationErrorCodes.INVALID_OPTION,
+                    InstanceConstants.FIELD_IMAGE_UUID,
+                    "A managed load-balancer upgrade cannot select an older image. Use the rollback action to restore an active upgrade.", null);
+        }
         assertUpgradeStrategyAllowed(service, strategy);
         assertUpgradePortsAvailable(service, strategy);
         assertUpgradeVolumesAvailable(service, strategy);

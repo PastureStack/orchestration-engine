@@ -60,6 +60,16 @@ jobs:
           import xml.etree.ElementTree as ET
 
           required = {
+              'io.cattle.platform.process.driver.EnvironmentUpgradeLifecycleTest': {
+                  'newerPinnedCustomAndEqualImagesAreNeverScheduledOrWaited',
+                  'nativeImageUpgradePreservesRollbackPrimarySecondaryAndServiceSettings',
+                  'transitioningServiceIsNotScheduledAndCannotLeaveAnImpossibleWait',
+              },
+              'io.cattle.platform.servicediscovery.api.filter.LoadBalancerDowngradeValidationTest': {
+                  'staleUpgradeCannotOverwriteTheNewerCurrentImage',
+                  'genuineUpgradeAndSameImageConfigurationChangeRetainNativeValidation',
+                  'ordinaryServiceVersionSelectionIsNotChangedByTheLbRule',
+              },
               'io.cattle.platform.iaas.api.auth.ai.view.AiHostSearchTest': {
                   'hostnameAndCustomNameAreSearchableWithoutRewritingTheName',
                   'hostnameSearchKeepsBoundedNativePagesAndTheirContinuation',
