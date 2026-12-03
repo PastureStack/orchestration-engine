@@ -364,7 +364,8 @@ if [ "$PST_APT_MODE" = install-failure ]; then exit 1; fi
                 release = home / 'os-release'
                 release.write_text('ID=ubuntu\nVERSION_ID=26.04\n', newline='\n')
                 lock = home / 'security.lock'
-                lock.write_text('existing-package=2.0\nabsent-package=2.0\n', newline='\n')
+                lock.write_text('# Official Ubuntu 26.04 security/updates snapshot: 20261023T000000Z\n'
+                                'existing-package=2.0\nabsent-package=2.0\n', newline='\n')
                 ca = home / ('unsafe ca.crt' if unsafe_ca else 'ca.crt')
                 ca.write_text('fixture CA bytes\n', newline='\n')
                 def executable(name, text):
