@@ -9,8 +9,8 @@
   "scope": "Declared v1/v2 and source handler/process union; source-only review, not current artifact packaging, live role/state availability or asynchronous completion.",
   "sourceInputs": {
     "algorithm": "c03-source-inputs-v1",
-    "count": 506,
-    "sha256": "9c7c0eb003063e7c1c064e8e87cf629d24e4bda3be1ee69f8bef70729cf480b6",
+    "count": 508,
+    "sha256": "98d8afc623fde1b894ec05bdd5bfb9d37ce3e65154aad2d501cbd5d365bd3158",
     "anchors": [
       "AbstractObjectManager.java",
       "AbstractSchemaFactory.java",
@@ -112,6 +112,7 @@
       "DefaultProcessesParser.java",
       "DriverServiceRemove.java",
       "EngineContext.java",
+      "EnvironmentUpgrade.java",
       "EventBasedProcessHandler.java",
       "EventDiagnostics.java",
       "ExternalDeploymentUnitInstance.java",
@@ -126,6 +127,7 @@
       "InstancePortsLock.java",
       "InstancePortsValidationFilter.java",
       "LaunchConfiguration.java",
+      "LoadBalancerImageUpgrade.java",
       "LoadBalancerServiceCreatePostListener.java",
       "Lock.java",
       "NotWritablePostProcessor.java",

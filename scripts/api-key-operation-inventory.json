@@ -220,13 +220,13 @@
     "defaultProcesses": "ebf41ab873c349656c307511712674e0db434a9c4986e08d03ec35d92bdcd6a7"
   },
   "currentSourceReview": {
-    "version": "unreleased-395-host-name-search",
+    "version": "unreleased-398-managed-lb-direction",
     "status": "SOURCE_ONLY_NOT_ARTIFACT_OR_RUNTIME_ACCEPTANCE",
     "producerCommit": null,
     "sourceInputs": {
       "algorithm": "c03-source-inputs-v1",
-      "count": 506,
-      "sha256": "9c7c0eb003063e7c1c064e8e87cf629d24e4bda3be1ee69f8bef70729cf480b6",
+      "count": 508,
+      "sha256": "98d8afc623fde1b894ec05bdd5bfb9d37ce3e65154aad2d501cbd5d365bd3158",
       "anchors": [
         "AbstractObjectManager.java",
         "AbstractSchemaFactory.java",
@@ -328,6 +328,7 @@
         "DefaultProcessesParser.java",
         "DriverServiceRemove.java",
         "EngineContext.java",
+        "EnvironmentUpgrade.java",
         "EventBasedProcessHandler.java",
         "EventDiagnostics.java",
         "ExternalDeploymentUnitInstance.java",
@@ -342,6 +343,7 @@
         "InstancePortsLock.java",
         "InstancePortsValidationFilter.java",
         "LaunchConfiguration.java",
+        "LoadBalancerImageUpgrade.java",
         "LoadBalancerServiceCreatePostListener.java",
         "Lock.java",
         "NotWritablePostProcessor.java",
@@ -398,19 +400,18 @@
         " collectionAction("
       ]
     },
-    "contractSha256": "963a8359571f119cc539699419bf7bdaae9dbca0dc0ede6efa06eafa2c5b5e0b",
+    "contractSha256": "7b608cce7762af97b68013d47ef5dd99aeb8a4dc553eba946a111249666a673d",
     "tupleCount": 1396,
-    "reviewManifest": "scripts/api-key-operation-review-0.183.395.json",
-    "reviewManifestSha256": "26bc625d23d6e9159551dc5750baa8a0ae6a938bb45cf078422162aa1713ad12",
+    "reviewManifest": "scripts/api-key-operation-review-0.183.398.json",
+    "reviewManifestSha256": "68720c2bd37bd01c48b8c3ea893125aae7181601073753810a9a71ee3e4d7ea6",
     "roleFieldDelta": [],
     "typedFieldDelta": [],
     "typedBaseSchemaDelta": {},
     "dependencyDelta": [],
     "sourceMethodClassification": {
-      "trueNewTestMethods": 4,
-      "existingRenamedFirstMandatory": 0,
-      "newSourceNamesAndRequiredIdentities": 4,
-      "netDeclaredMethodDelta": 4
+      "newRegressionMethods": 13,
+      "newRequiredNativeCases": 8,
+      "newProductionHttpTuples": 0
     },
     "previousReview": {
     "version": "unreleased-394-registry-query-scope",
