@@ -272,6 +272,14 @@ esac
         self.assert_rejected(result)
         self.assertIn('unbound_base_release_origin', result.stderr)
 
+    def test_current_security_snapshot_keeps_the_exact_verified_payload_path(self):
+        current = locked_origin('UBUNTU_APT_CURRENT_SECURITY_SNAPSHOT')
+        self.write_plan(self.uri_line(current + POOL))
+        result = self.run_helper(archive='fail', snapshot='ok')
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertTrue(self.installed.exists())
+        self.assertTrue(any(current + POOL in x for x in self.downloads()))
+
     def test_release_metadata_binding_and_frozen_update_pockets_are_present_in_both_recipes(self):
         self.assertIn("UBUNTU_APT_BASE_INRELEASE_SHA256='45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c'", (ROOT / 'ubuntu-apt.lock').read_text())
         for name in ('Dockerfile', 'Dockerfile.dapper'):

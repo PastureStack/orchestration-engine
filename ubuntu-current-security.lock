@@ -1,4 +1,6 @@
 # Signed official Ubuntu 26.04 same-series security fixes for already installed packages only.
+# Official Ubuntu 26.04 security/updates snapshot: 20261129T000000Z
+# Snapshot suites: resolute-security
 apt=3.2.1ubuntu0.1
 binutils=2.46-3ubuntu2.1
 binutils-common=2.46-3ubuntu2.1

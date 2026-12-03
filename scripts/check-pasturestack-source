@@ -135,8 +135,8 @@ require_line Dockerfile 'ADD --checksum=sha256:58af3bdb701e0f75da14635ac1442629c
 require_line Dockerfile.dapper 'ADD --checksum=sha256:58af3bdb701e0f75da14635ac1442629c4f8ec4183e63995a005f9b365186a6a https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.26.04.1_all.deb /tmp/ca-certificates.deb'
 require_line Dockerfile '    dpkg -i /tmp/ca-certificates.deb; \'
 require_line Dockerfile.dapper '    dpkg -i /tmp/ca-certificates.deb; \'
-require_text Dockerfile 'URIs: https://snapshot.ubuntu.com/ubuntu/%s\nSuites: resolute resolute-updates resolute-backports resolute-security'
-require_text Dockerfile.dapper 'URIs: https://snapshot.ubuntu.com/ubuntu/%s\nSuites: resolute resolute-updates resolute-backports resolute-security'
+require_text Dockerfile 'URIs: https://snapshot.ubuntu.com/ubuntu/%s\nSuites: resolute-updates resolute-backports resolute-security'
+require_text Dockerfile.dapper 'URIs: https://snapshot.ubuntu.com/ubuntu/%s\nSuites: resolute-updates resolute-backports resolute-security'
 require_text Dockerfile 'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\nSnapshot: no\n'
 require_text Dockerfile.dapper 'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\nSnapshot: no\n'
 require_text Dockerfile 'Acquire::https::CaInfo "/etc/ssl/certs/ca-certificates.crt";\nAcquire::https::Verify-Peer "true";\nAcquire::https::Verify-Host "true";'
@@ -153,7 +153,12 @@ require_text scripts/install-snapshot-packages 'https://archive.ubuntu.com/ubunt
 require_text scripts/install-snapshot-packages '/usr/lib/apt/apt-helper'
 require_text scripts/install-snapshot-packages 'SHA256:'
 require_text scripts/install-snapshot-packages '--no-download'
+require_text ubuntu-apt.lock "UBUNTU_APT_BASE_INRELEASE_SHA256='45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c'"
+require_text scripts/install-snapshot-packages 'base_release_index_changed'
+require_text Dockerfile 'URIs: https://archive.ubuntu.com/ubuntu\nSuites: resolute\n'
+require_text Dockerfile.dapper 'URIs: https://archive.ubuntu.com/ubuntu\nSuites: resolute\n'
 python3 -B scripts/test-install-snapshot-packages.py
+python3 -B scripts/test-security-snapshot-overlay.py
 python3 -B scripts/test-maven-distribution-download.py
 python3 -B scripts/test-apt-security-bootstrap.py -v
 python3 -B scripts/test-apt-fixed-vex.py

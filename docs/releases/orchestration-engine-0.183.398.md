@@ -20,3 +20,10 @@ metadata hash before planning or accepting an archive URI. Update/security
 snapshots, package versions, payload hashes and retained-payload fallback remain
 unchanged. Negative controls reject missing/changed metadata and an unbound
 archive source before installation.
+
+The current security overlay delegates to the same signed-snapshot installer.
+Its 53 exact package versions are retained in the declared 20261129 security
+snapshot instead of being resolved against mutable live indexes that can remove
+an older fixed version. Metadata selects only a closed snapshot/suite format;
+the native installer still refuses added/removed packages or downgrades and
+checks every downloaded payload's size and SHA256.
