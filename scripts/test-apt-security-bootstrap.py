@@ -130,7 +130,7 @@ printf 'INSTALL_REACHED\n' >> calls
         for field, version in {"PYTHON3_14": "3.14.4-1ubuntu0.2",
                                "CURL_BOOTSTRAP": "8.18.0-1ubuntu2.8",
                                "CURL": "8.18.0-1ubuntu2.8",
-                               "CA_CERTIFICATES": "20260816ubuntu0.26.04.2"}.items():
+                               "CA_CERTIFICATES": "20261130ubuntu0.26.04.1"}.items():
             self.assertIn("UBUNTU_APT_" + field + "_VERSION='" + version + "'", lock)
         gate = (REPO / "scripts/check-pasturestack-source").read_text(encoding="utf-8")
         for field, version in {"PYTHON3_14": "3.14.4-1ubuntu0.2",
@@ -152,9 +152,9 @@ printf 'INSTALL_REACHED\n' >> calls
                     self.assertEqual(2, phase.count("for package in " + packages + "; do"))
                     for package in packages.split():
                         if package == "ca-certificates":
-                            self.assertIn("ADD --checksum=sha256:a7e3bf769aec16ba21ca39cba180d6d311dafcbae68346a05f137c5cc26c9ca6 "
+                            self.assertIn("ADD --checksum=sha256:58af3bdb701e0f75da14635ac1442629c4f8ec4183e63995a005f9b365186a6a "
                                           "https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/"
-                                          "ca-certificates_20260816ubuntu0.26.04.2_all.deb /tmp/ca-certificates.deb\n", text)
+                                          "ca-certificates_20261130ubuntu0.26.04.1_all.deb /tmp/ca-certificates.deb\n", text)
                         else:
                             self.assertRegex(text, r"ADD --checksum=sha256:[0-9a-f]{64} https://(?:security|archive)\.ubuntu\.com/[^\n]+ /tmp/" + re.escape(package) + r"\.deb\n")
                     install = phase.index('install-snapshot-packages install -y --no-install-recommends "$@";')
@@ -173,8 +173,8 @@ printf 'INSTALL_REACHED\n' >> calls
                     self.assertNotIn("--allow-downgrades", text)
                 verify(source)
                 for old, changed in (("https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/", "https://untrusted.invalid/"),
-                                     ("ca-certificates_20260816ubuntu0.26.04.2_all.deb", "ca-certificates_20260816ubuntu0.26.04.1_all.deb"),
-                                     ("a7e3bf769aec16ba21ca39cba180d6d311dafcbae68346a05f137c5cc26c9ca6", "0" * 64)):
+                                     ("ca-certificates_20261130ubuntu0.26.04.1_all.deb", "ca-certificates_20260816ubuntu0.26.04.1_all.deb"),
+                                     ("58af3bdb701e0f75da14635ac1442629c4f8ec4183e63995a005f9b365186a6a", "0" * 64)):
                     self.assertIn(old, source)
                     with self.assertRaises(AssertionError):
                         verify(source.replace(old, changed, 1))
