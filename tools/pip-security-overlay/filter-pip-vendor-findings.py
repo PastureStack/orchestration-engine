@@ -20,7 +20,30 @@ RULES = {
     "GHSA-xmj3-9gf7-h52w": ("setuptools", "70.3.0"),
 }
 DISTRO_SEED_PURL = "pkg:deb/ubuntu/python3-pip-whl@25.1.1%2Bdfsg-1ubuntu2?arch=all&distro=ubuntu-26.04"
-DISTRO_SEED_FIXES = {"CVE-2025-66418", "CVE-2025-66471"}
+# These fixes are supplied by the byte-verified wheel, not by old distro metadata.
+DISTRO_SEED_FIXES = {
+    "CVE-2025-66418": "urllib3 2.8.0 includes the upstream 2.6.0 fix",
+    "CVE-2025-66471": "urllib3 2.8.0 includes the upstream 2.6.0 fix",
+    "CVE-2026-21441": "urllib3 2.8.0 includes the upstream 2.6.3 redirect drain fix",
+    "CVE-2026-44431": "urllib3 2.8.0 includes the upstream 2.7.0 cross-origin header fix",
+    "CVE-2026-44432": "urllib3 2.8.0 includes the upstream 2.7.0 partial-read drain fix",
+    "CVE-2026-97689": "urllib3 2.8.0 includes the upstream 2.8.0 bounded chunk parser fix",
+    "CVE-2026-133949": "certifi 2026.10.19 has the compromised emSign ECC Root CA - G3 removed",
+    "CVE-2026-8643": "pip 26.2.2 includes the upstream 26.1.2 entry-point path fix",
+    "CVE-2026-1703": "pip 26.2.2 includes the upstream 26.0 wheel-extraction path fix",
+}
+CERTIFI_BUNDLE_SHA = "50f79f98dac192b20dbf73f35c56f0b0c557ab267ff5199d1117cc1180b70785"
+CORE_SEED_FIXES = {"CVE-2026-8643", "CVE-2026-1703"}
+
+
+def seed_fix_proven(key, proof):
+    if key == "CVE-2026-133949":
+        return (proof.get("certifi") == "2026.10.19"
+                and proof.get("certifiBundleSha256") == CERTIFI_BUNDLE_SHA
+                and proof.get("compromisedEmSignG3Absent") is True)
+    if key in CORE_SEED_FIXES:
+        return proof.get("pipRuntimeFilesByteCompared", 0) > proof["vendorFilesByteCompared"]
+    return True
 
 
 def fixed_distro_seed(proof):
@@ -67,12 +90,12 @@ def apply(raw, proof, subject):
             if (key in DISTRO_SEED_FIXES and section.get("Type") == "ubuntu"
                     and item.get("PkgName") == "python3-pip-whl"
                     and item.get("InstalledVersion") == "25.1.1+dfsg-1ubuntu2"
-                    and purl == DISTRO_SEED_PURL and fixed_distro_seed(proof)
+                    and purl == DISTRO_SEED_PURL and fixed_distro_seed(proof) and seed_fix_proven(key, proof)
                     and any(pkg.get("Identifier", {}).get("PURL") == purl for pkg in section.get("Packages", []))):
                 statements.append({"vulnerability": {"name": key},
                     "products": [{"@id": subject, "subcomponents": [{"@id": purl}]}],
                     "status": "fixed",
-                    "action_statement": "Both selectable distro pip seed locations were inventoried; all pip wheels match SHA-256 " + WHEEL_SHA + "; live and seeded urllib3 are 2.8.0, above the upstream 2.6.0 fixes. No unfixed exception is used."})
+                    "action_statement": "Both selectable distro pip seed locations were inventoried; all pip wheels match SHA-256 " + WHEEL_SHA + "; " + DISTRO_SEED_FIXES[key] + ". No unfixed exception is used."})
                 continue
             expected = RULES.get(key)
             actual = (item.get("PkgName"), item.get("InstalledVersion"))

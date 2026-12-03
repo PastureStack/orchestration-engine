@@ -42,3 +42,10 @@ The child-JVM environment probe derives its binary and classpath from the runnin
 JVM and loaded fixed classes, not mutable executable/classpath properties.
 These are test-harness changes; production authorization and configuration
 interfaces remain unchanged. Full CodeQL verification remains mandatory.
+
+The builder-only risk ledger records exact current package/version/PURL findings
+against freshly hashed Canonical status, with a seven-day review deadline. Fixed
+versions and High/Critical findings remain blocking. Distro pip seed findings
+instead require the already installed fixed wheel, full live pip byte comparison,
+seed inventory and the certifi bundle/compromised-root checks; no no-fix exception
+is used for those already fixed components. Raw scans remain separate.
