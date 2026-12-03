@@ -3,11 +3,15 @@
 # Existing final fixed packages bootstrap the base install; later overlays retain their exact pins.
 
 UBUNTU_APT_SNAPSHOT='20260826T000000Z'
+# The final release pocket is byte-identical on the official archive and this
+# frozen snapshot. Bind the signed metadata before allowing that transport.
+UBUNTU_APT_BASE_INRELEASE_SHA256='45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c'
 UBUNTU_APT_SECURITY_SNAPSHOT='20261002T000000Z'
+UBUNTU_APT_CURRENT_SECURITY_SNAPSHOT='20261203T200000Z'
 UBUNTU_APT_OPENSSL_VERSION='3.5.5-1ubuntu3.7'
 
 UBUNTU_APT_BASH_VERSION='5.3-2ubuntu1'
-UBUNTU_APT_CA_CERTIFICATES_VERSION='20260816ubuntu0.26.04.2'
+UBUNTU_APT_CA_CERTIFICATES_VERSION='20261130ubuntu0.26.04.1'
 # Bootstrap uses the same SHA256-pinned final Curl packages.
 UBUNTU_APT_CURL_BOOTSTRAP_VERSION='8.18.0-1ubuntu2.8'
 UBUNTU_APT_CURL_VERSION='8.18.0-1ubuntu2.8'

@@ -5,8 +5,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import io.github.ibuildthecloud.gdapi.model.Schema;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -18,8 +16,7 @@ import org.junit.Test;
 public class FrozenGenericObjectRoleSchemaTest {
     private Map<String, Schema> read(String role) throws Exception {
         Map<String, Schema> result = new LinkedHashMap<String, Schema>();
-        try (ObjectInputStream input = new ObjectInputStream(new FileInputStream(
-                Paths.get("content", "schema", "v1", role + ".ser").toFile()))) {
+        try (var input = FrozenSchemaInput.open(Paths.get("content", "schema", "v1", role + ".ser"))) {
             for (Object item : (List<?>) input.readObject()) {
                 Schema schema = Schema.class.cast(item);
                 result.put(schema.getId(), schema);

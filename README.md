@@ -8,16 +8,30 @@ Rancher 1.6 ecosystem. It is not affiliated with Rancher Labs or SUSE.
 This fork of [`rancher/cattle`](https://github.com/rancher/cattle) preserves
 upstream history, authorship, licenses, and dependency notices.
 
-## Current published component
+## Managed LB upgrade policy
 
-[Engine 0.183.397](https://github.com/PastureStack/orchestration-engine/releases/tag/v0.183.397) finds Hosts by native hostname and optional
-custom name. Search preserves bounded pagination and the caller's role and API
-Key permissions. Web Console 1.6.235 and optional Bridge 0.2.37 can consume
-the existing wire contract.
+The Engine prevents managed LB upgrades from selecting an older release. Account upgrades
+skip newer, pinned and custom images, preserve primary and secondary rollback
+configurations, and do not rewrite modern LB ports or agent labels.
+
+The optional public setting `lb.instance.image.upgrade` carries the packaged
+recommendation separately from the creation default. It does not overwrite an
+operator's creation setting. Older consoles continue using the existing setting.
 
 Use the matching [Server installation guide](https://github.com/PastureStack/server#quick-start).
-The [component release note](docs/releases/orchestration-engine-0.183.397.md) records the original CI and publication
-evidence. Matching Server deployment and Host acceptance are tracked separately.
+The [release note](docs/releases/orchestration-engine-0.183.398.md) separates
+source validation from deployed browser lifecycle evidence.
+
+[Published component releases](https://github.com/PastureStack/orchestration-engine/releases)
+contain the immutable artifacts and their verification receipts. Source changes
+alone do not mean a new artifact or Server deployment is available.
+
+The Ubuntu final release pocket uses the official archive with the exact signed
+InRelease SHA256 from the frozen snapshot. A changed or missing base index fails
+before package planning. Updates, backports and security stay on their locked
+snapshots; native APT signature validation, package versions, size and SHA256
+checks remain required. This avoids the snapshot service's unavailable large
+base index without switching to newer package metadata.
 
 ## Optional AI resource workflows
 

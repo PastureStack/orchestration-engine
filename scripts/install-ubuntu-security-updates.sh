@@ -8,6 +8,15 @@ trusted_ca=$2
 test "$ID:$VERSION_ID" = ubuntu:26.04
 test -s "$lock"
 test -s "$trusted_ca"
+test "$(grep -c '^# Official Ubuntu 26.04 security/updates snapshot:' "$lock")" -eq 1
+snapshot=$(sed -n 's|^# Official Ubuntu 26.04 security/updates snapshot: \([0-9]\{8\}T[0-9]\{6\}Z\)$|\1|p' "$lock")
+printf '%s\n' "$snapshot" | grep -Eq '^[0-9]{8}T[0-9]{6}Z$'
+suites=$(sed -n 's/^# Snapshot suites: //p' "$lock")
+case "$suites" in
+    '') suites='resolute-updates resolute-security' ;;
+    'resolute-security') ;;
+    *) echo 'Unsupported snapshot suites' >&2; exit 1 ;;
+esac
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 dpkg-query -W -f='${binary:Package}\t${db:Status-Status}\n' | LC_ALL=C sort > "$tmp/before"
@@ -27,7 +36,7 @@ while IFS= read -r entry || test -n "$entry"; do
 done < "$lock"
 if test "$#" -gt 0; then
     mkdir -p "$tmp/lists/partial"
-    printf 'Types: deb\nURIs: https://snapshot.ubuntu.com/ubuntu/20261023T000000Z\nSuites: resolute-updates resolute-security\nComponents: main\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\nSnapshot: no\n' > "$tmp/security.sources"
+    printf 'Types: deb\nURIs: https://snapshot.ubuntu.com/ubuntu/%s\nSuites: %s\nComponents: main\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\nSnapshot: no\n' "$snapshot" "$suites" > "$tmp/security.sources"
     # One native configuration is shared by signed-index update, the exact URI
     # planner and the final no-download solver. No global APT source is changed.
     for path in "$tmp" "$trusted_ca"; do

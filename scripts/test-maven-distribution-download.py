@@ -115,15 +115,16 @@ sha512sum() {
 
 
 GUAVA_URL = "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar"
+GUAVA_CACHE = "https://maven-central.storage-download.googleapis.com/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar"
 GUAVA_SHA256 = "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c"
 GUAVA_PAYLOAD = b"Synthetic Guava fixture; never installed."
 
 
 def guava_block(name):
     source = (REPO / name).read_text(encoding="utf-8")
-    match = re.search(r'(?m)^RUN curl -fsSL .* /tmp/guava-33\.7\.2-jre\.jar "https://[^"\n]+" && \\\n    echo \'[0-9a-f]{64}  /tmp/guava-33\.7\.2-jre\.jar\' \| sha256sum -c -$', source)
+    match = re.search(r'(?m)^RUN \(curl -fsSL [^\n]+\n     curl -fsSL [^\n]+\) && \\\n    echo \'[0-9a-f]{64}  /tmp/guava-33\.7\.2-jre\.jar\' \| sha256sum -c -$', source)
     if not match:
-        raise AssertionError("HTTP-status-aware Guava download followed by checksum is required")
+        raise AssertionError("Grouped fixed-origin Guava transport followed by checksum is required")
     return match[0].removeprefix("RUN ")
 
 
@@ -145,10 +146,13 @@ curl() {
         previous="$value"; url="$value"
     done
     printf '%s\n' "$url" >> "$PST_DOWNLOAD_LOG"
+    case "$PST_DOWNLOAD_MODE:$url" in
+        fallback:*storage-download*|fallback-bad:*storage-download*) return 22 ;;
+    esac
     case "$PST_DOWNLOAD_MODE" in
         http-error) return 22 ;;
         transport-error) return 28 ;;
-        bad-bytes) printf 'corrupted fixture' > "$destination" ;;
+        bad-bytes|fallback-bad) printf 'corrupted fixture' > "$destination" ;;
         *) printf 'Synthetic Guava fixture; never installed.' > "$destination" ;;
     esac
 }
@@ -165,16 +169,16 @@ sha256sum() {
         for name in ("Dockerfile", "Dockerfile.dapper"):
             with self.subTest(builder=name):
                 command = guava_block(name)
-                self.assertEqual([GUAVA_URL], re.findall(r'"(https://[^\"]+)"', command))
-                self.assertIn("curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 --connect-timeout 10 --max-time 300", command)
+                self.assertEqual([GUAVA_CACHE, GUAVA_URL], re.findall(r'"(https://[^\"]+)"', command))
+                self.assertEqual(command.count("curl -fsSL --retry 2 --retry-all-errors --retry-delay 5 --connect-timeout 10 --max-time 120"), 2)
                 self.assertIn("echo '" + GUAVA_SHA256 + "  /tmp/guava-33.7.2-jre.jar' | sha256sum -c -", command)
                 self.assertNotIn("--insecure", command)
-                self.assertNotIn("||", command)
+                self.assertIn(') &&', command)
 
     def test_success_requires_checksum_before_installation(self):
         for name in ("Dockerfile", "Dockerfile.dapper"):
             with self.subTest(builder=name):
-                self.assertEqual((0, [GUAVA_URL, "checksum"]), self.run_block(name, "success"))
+                self.assertEqual((0, [GUAVA_CACHE, "checksum"]), self.run_block(name, "success"))
 
     def test_http_and_transport_errors_stop_before_checksum(self):
         for name in ("Dockerfile", "Dockerfile.dapper"):
@@ -182,14 +186,22 @@ sha256sum() {
                 with self.subTest(builder=name, mode=mode):
                     code, calls = self.run_block(name, mode)
                     self.assertNotEqual(0, code)
-                    self.assertEqual([GUAVA_URL], calls)
+                    self.assertEqual([GUAVA_CACHE, GUAVA_URL], calls)
 
     def test_bad_bytes_fail_terminal_checksum_without_retry_or_install(self):
         for name in ("Dockerfile", "Dockerfile.dapper"):
             with self.subTest(builder=name):
                 code, calls = self.run_block(name, "bad-bytes")
                 self.assertNotEqual(0, code)
-                self.assertEqual([GUAVA_URL, "checksum"], calls)
+                self.assertEqual([GUAVA_CACHE, "checksum"], calls)
+
+    def test_cache_transport_failure_uses_only_original_exact_central_bytes(self):
+        for name in ("Dockerfile", "Dockerfile.dapper"):
+            with self.subTest(builder=name):
+                self.assertEqual((0, [GUAVA_CACHE, GUAVA_URL, "checksum"]), self.run_block(name, "fallback"))
+                code, calls = self.run_block(name, "fallback-bad")
+                self.assertNotEqual(code, 0)
+                self.assertEqual([GUAVA_CACHE, GUAVA_URL, "checksum"], calls)
 
 
 if __name__ == "__main__":

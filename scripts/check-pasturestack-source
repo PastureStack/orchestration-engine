@@ -51,7 +51,7 @@ fi
 
 project_version=$(sed -n 's/^[[:space:]]*<version>\([^<]*\)<\/version>[[:space:]]*$/\1/p' code/meta-parent/pom.xml | head -n 1)
 [[ "$project_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail non_numeric_project_version
-require_line code/meta-parent/pom.xml '    <version>0.183.397</version>'
+require_line code/meta-parent/pom.xml '    <version>0.183.398</version>'
 require_line code/meta-parent/pom.xml '                <version>33.7.2-jre</version>'
 require_line ubuntu-security-packages.lock 'libbrotli1=1.2.0-3ubuntu0.1'
 require_line ubuntu-security-packages.lock 'apt=3.2.1ubuntu0.1'
@@ -63,7 +63,8 @@ for recipe in Dockerfile Dockerfile.dapper; do
     require_line "$recipe" 'ADD --checksum=sha256:94e5d41303265b66af0f8c70ade18bfb77260ad286edee6c8045faddef82b94c https://security.ubuntu.com/ubuntu/pool/main/a/apt/libapt-pkg7.0_3.2.1ubuntu0.1_amd64.deb /tmp/libapt-pkg7.0.deb'
     require_line "$recipe" '    dpkg -i /tmp/libapt-pkg7.0.deb /tmp/apt.deb; \'
     require_line "$recipe" 'ADD --checksum=sha256:bedeef1cf3268f90338c411cdb0a45b224d0660fd2240f310f380316c8244606 https://security.ubuntu.com/ubuntu/pool/main/b/brotli/libbrotli1_1.2.0-3ubuntu0.1_amd64.deb /tmp/libbrotli1.deb'
-    require_line "$recipe" 'RUN curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 --connect-timeout 10 --max-time 300 -o /tmp/guava-33.7.2-jre.jar "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar" && \'
+    require_line "$recipe" 'RUN (curl -fsSL --retry 2 --retry-all-errors --retry-delay 5 --connect-timeout 10 --max-time 120 -o /tmp/guava-33.7.2-jre.jar "https://maven-central.storage-download.googleapis.com/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar" || \'
+    require_line "$recipe" '     curl -fsSL --retry 2 --retry-all-errors --retry-delay 5 --connect-timeout 10 --max-time 120 -o /tmp/guava-33.7.2-jre.jar "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar") && \'
     require_line "$recipe" '    echo '"'"'b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c  /tmp/guava-33.7.2-jre.jar'"'"' | sha256sum -c -'
     require_line "$recipe" '    test "$(dpkg-query -W -f='"'"'${db:Status-Status}'"'"' libbrotli1)" = installed; \'
     require_line "$recipe" '    test "$(dpkg-deb -f /tmp/libbrotli1.deb Version)" = 1.2.0-3ubuntu0.1; \'
@@ -131,12 +132,12 @@ require_text Dockerfile.dapper 'curl="${UBUNTU_APT_CURL_BOOTSTRAP_VERSION}"'
 require_line ubuntu-apt.lock "UBUNTU_APT_PYTHON3_14_VERSION='3.14.4-1ubuntu0.2'"
 require_line Dockerfile '    rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; \'
 require_line Dockerfile.dapper '    rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; \'
-require_line Dockerfile 'ADD --checksum=sha256:a7e3bf769aec16ba21ca39cba180d6d311dafcbae68346a05f137c5cc26c9ca6 https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.26.04.2_all.deb /tmp/ca-certificates.deb'
-require_line Dockerfile.dapper 'ADD --checksum=sha256:a7e3bf769aec16ba21ca39cba180d6d311dafcbae68346a05f137c5cc26c9ca6 https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.26.04.2_all.deb /tmp/ca-certificates.deb'
+require_line Dockerfile 'ADD --checksum=sha256:58af3bdb701e0f75da14635ac1442629c4f8ec4183e63995a005f9b365186a6a https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.26.04.1_all.deb /tmp/ca-certificates.deb'
+require_line Dockerfile.dapper 'ADD --checksum=sha256:58af3bdb701e0f75da14635ac1442629c4f8ec4183e63995a005f9b365186a6a https://security.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.26.04.1_all.deb /tmp/ca-certificates.deb'
 require_line Dockerfile '    dpkg -i /tmp/ca-certificates.deb; \'
 require_line Dockerfile.dapper '    dpkg -i /tmp/ca-certificates.deb; \'
-require_text Dockerfile 'URIs: https://snapshot.ubuntu.com/ubuntu/%s\nSuites: resolute resolute-updates resolute-backports resolute-security'
-require_text Dockerfile.dapper 'URIs: https://snapshot.ubuntu.com/ubuntu/%s\nSuites: resolute resolute-updates resolute-backports resolute-security'
+require_text Dockerfile 'URIs: https://snapshot.ubuntu.com/ubuntu/%s\nSuites: resolute-updates resolute-backports resolute-security'
+require_text Dockerfile.dapper 'URIs: https://snapshot.ubuntu.com/ubuntu/%s\nSuites: resolute-updates resolute-backports resolute-security'
 require_text Dockerfile 'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\nSnapshot: no\n'
 require_text Dockerfile.dapper 'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\nSnapshot: no\n'
 require_text Dockerfile 'Acquire::https::CaInfo "/etc/ssl/certs/ca-certificates.crt";\nAcquire::https::Verify-Peer "true";\nAcquire::https::Verify-Host "true";'
@@ -153,7 +154,14 @@ require_text scripts/install-snapshot-packages 'https://archive.ubuntu.com/ubunt
 require_text scripts/install-snapshot-packages '/usr/lib/apt/apt-helper'
 require_text scripts/install-snapshot-packages 'SHA256:'
 require_text scripts/install-snapshot-packages '--no-download'
+require_text ubuntu-apt.lock "UBUNTU_APT_BASE_INRELEASE_SHA256='45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c'"
+require_text scripts/install-snapshot-packages 'base_release_index_changed'
+require_text Dockerfile 'URIs: https://archive.ubuntu.com/ubuntu\nSuites: resolute\n'
+require_text Dockerfile.dapper 'URIs: https://archive.ubuntu.com/ubuntu\nSuites: resolute\n'
 python3 -B scripts/test-install-snapshot-packages.py
+python3 -B scripts/check-api-key-operation-source.py
+python3 -B scripts/test-api-key-operation-source.py
+python3 -B scripts/test-security-snapshot-overlay.py
 python3 -B scripts/test-maven-distribution-download.py
 python3 -B scripts/test-apt-security-bootstrap.py -v
 python3 -B scripts/test-apt-fixed-vex.py
@@ -500,4 +508,4 @@ require_line README.md 'PastureStack is an independent community effort to prese
 require_line README.md 'Rancher 1.6 ecosystem. It is not affiliated with Rancher Labs or SUSE.'
 require_line ORIGIN.md '- Preserved upstream boundary: `82d154a53f4089fecfb9f320caad826bb4f6055f`'
 
-printf 'PASTURESTACK_SOURCE_GATE_OK version=0.183.397 runtime_sources=github_release images=digest_pinned ubuntu=26.04 ubuntu_snapshot=20260826T000000Z jdk=25.0.5 go=1.27.4 curl=8.18.0-1ubuntu2.8 openssl=3.5.5-1ubuntu3.7 maven=3.9.16 patched_hazelcast=5.7.7 docker_cli=29.10.1 docker_host_29_8_0=exact credential_secret_capacity=mediumtext port_preflight=authoritative volume_preflight=runtime_resolution_aligned volume_preflight_project_schema=authorized volume_preflight_type_set=registered v1_hardware_schema=container-and-launchConfig network_driver_rollback=launch-config-restored stack_driver_rollback=child-launch-config-restored auth_token_session_binding=authorized-create-only auth_token_transport=bare-or-bearer-normalized auth_token_frozen_v1_schema=base-superadmin-token oidc_external_types=validated-before-mutation-owned-stable-account oidc_account_activation=sync-before-mfa oidc_v1_project_member_schema=core-options-merged-scoped oidc_identity_link_owner=explicit-and-verified legacy_token_link_repair=exact-match-only oidc_required_local_recovery=active-admin-only default_project=shared-idempotent-role-preserving,atomic-identity-set oidc_restricted_project_membership=stable-account-aware-required-allowlist-only mfa_policy_confirmation=actor-purpose-digest-single-use auth_config_proxy_identity=caller-platform-credential project_member_collection_acl=requested-project-checked-before-load project_template_v1_public=readonly-frozen-field-merged network_purge=retry-removing dev_artifact=forbidden\n'
+printf 'PASTURESTACK_SOURCE_GATE_OK version=0.183.398 runtime_sources=github_release images=digest_pinned ubuntu=26.04 ubuntu_snapshot=20260826T000000Z jdk=25.0.5 go=1.27.4 curl=8.18.0-1ubuntu2.8 openssl=3.5.5-1ubuntu3.7 maven=3.9.16 patched_hazelcast=5.7.7 docker_cli=29.10.1 docker_host_29_8_0=exact credential_secret_capacity=mediumtext port_preflight=authoritative volume_preflight=runtime_resolution_aligned volume_preflight_project_schema=authorized volume_preflight_type_set=registered v1_hardware_schema=container-and-launchConfig network_driver_rollback=launch-config-restored stack_driver_rollback=child-launch-config-restored auth_token_session_binding=authorized-create-only auth_token_transport=bare-or-bearer-normalized auth_token_frozen_v1_schema=base-superadmin-token oidc_external_types=validated-before-mutation-owned-stable-account oidc_account_activation=sync-before-mfa oidc_v1_project_member_schema=core-options-merged-scoped oidc_identity_link_owner=explicit-and-verified legacy_token_link_repair=exact-match-only oidc_required_local_recovery=active-admin-only default_project=shared-idempotent-role-preserving,atomic-identity-set oidc_restricted_project_membership=stable-account-aware-required-allowlist-only mfa_policy_confirmation=actor-purpose-digest-single-use auth_config_proxy_identity=caller-platform-credential project_member_collection_acl=requested-project-checked-before-load project_template_v1_public=readonly-frozen-field-merged network_purge=retry-removing dev_artifact=forbidden\n'

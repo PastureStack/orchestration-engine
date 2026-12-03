@@ -62,7 +62,7 @@ public class AiContainerNetworkChangeTest {
     }
 
     @Test public void shippedNativePlanSchemaAdmitsOnlyTheNewTypedOperationsAndKeepsPinsInsideExistingJsonParameters() throws Exception {
-        Path root = Path.of(System.getProperty("containerNetwork.sourceRoot", ".")).toAbsolutePath();
+        Path root = Path.of("").toAbsolutePath().normalize();
         while (root != null && !Files.isRegularFile(root.resolve("resources/content/schema/base/aiResourceChangePlan.json"))) root = root.getParent();
         assertNotNull(root);
         Map<?, ?> schema = json.readValue(Files.readString(root.resolve("resources/content/schema/base/aiResourceChangePlan.json")));

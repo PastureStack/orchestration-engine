@@ -86,3 +86,25 @@ app-data 暫存，與原有測試環境一併清理，避免把探測 cache 留�
 執行 `python3 test-pip-vex.py` 可驗證十二組正反控制。
 
 官方政策：https://pip.pypa.io/en/stable/development/vendoring-policy/
+
+## Ubuntu pip seed 的精確修補證明
+
+保留 Ubuntu 套件版本不等於仍使用舊 wheel。對精確的
+`python3-pip-whl@25.1.1+dfsg-1ubuntu2` PURL，只有實際 live pip 全檔案、
+所有可選 seed wheel 與固定 wheel SHA256 一致時，才可記錄 pip／urllib3 修補。
+CVE-2026-8643、CVE-2026-1703 分別由 pip 26.1.2、26.0 修復；本 wheel
+為 26.2.2。urllib3 2.8.0 涵蓋 CVE-2026-21441、CVE-2026-44431、
+CVE-2026-44432、CVE-2026-97689 的上游修補。
+
+CVE-2026-133949 另要求 certifi 2026.10.19 的 cacert.pem SHA256 為
+`50f79f98dac192b20dbf73f35c56f0b0c557ab267ff5199d1117cc1180b70785`，
+且逐張 DER 指紋中不存在受損 emSign ECC Root CA - G3。其公開根憑證作為
+負向 fixture；不因只看版本字串就通過。未知 CVE、不同套件、版本或 PURL
+仍保留；這些已修補項不進入 no_official_fix 清單。
+
+來源：[pip 路徑修補](https://github.com/advisories/GHSA-wf93-45jw-7689)、
+[wheel extraction](https://github.com/advisories/GHSA-6vgw-5pg2-w6jp)、
+[urllib3 redirects](https://github.com/advisories/GHSA-qccp-gfcp-xxvc)、
+[partial reads](https://github.com/advisories/GHSA-mf9v-mfxr-j63j)、
+[chunk parser](https://github.com/advisories/GHSA-vxq7-64xx-v4gw)、
+[certifi 根憑證](https://github.com/advisories/GHSA-6q48-6c7w-9gw2)。

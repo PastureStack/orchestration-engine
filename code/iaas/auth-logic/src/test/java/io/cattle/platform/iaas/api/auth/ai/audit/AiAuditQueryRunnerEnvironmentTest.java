@@ -49,9 +49,18 @@ public class AiAuditQueryRunnerEnvironmentTest {
     }
 
     private static void probe(String upstream) throws Exception {
-        String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
-        String classpath = System.getProperty("surefire.test.class.path", System.getProperty("java.class.path"));
-        ProcessBuilder child = new ProcessBuilder(java, "-cp", classpath, EnvironmentProbe.class.getName());
+        // Run the already executing JVM and only the code sources of fixed classes.
+        // Mutable java.home/classpath properties must not select another executable or payload.
+        String javaExecutable = ProcessHandle.current().info().command().orElseThrow();
+        var locations = new java.util.LinkedHashSet<String>();
+        for (Class<?> type : List.of(EnvironmentProbe.class, AiAuditQueryRunner.class,
+                io.cattle.platform.json.JsonMapper.class, com.fasterxml.jackson.databind.ObjectMapper.class,
+                com.fasterxml.jackson.core.JsonFactory.class, com.fasterxml.jackson.annotation.JsonProperty.class,
+                jakarta.inject.Inject.class)) {
+            locations.add(Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
+        }
+        String classpath = String.join(java.io.File.pathSeparator, locations);
+        ProcessBuilder child = new ProcessBuilder(javaExecutable, "-cp", classpath, EnvironmentProbe.class.getName());
         child.environment().put("HTTP_PROXY", "PRIVATE-PROXY-CANARY");
         child.environment().put("Authorization", "PRIVATE-AUTH-CANARY");
         child.environment().put("Cookie", "PRIVATE-COOKIE-CANARY");

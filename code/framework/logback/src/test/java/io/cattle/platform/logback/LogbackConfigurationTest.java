@@ -253,7 +253,7 @@ public class LogbackConfigurationTest {
         InputStream resource = getClass().getClassLoader().getResourceAsStream("META-INF/cattle/bootstrap/defaults.properties");
         if (resource == null) {
             // Also support the module-only Maven test classpath without adding an app-config dependency.
-            Path directory = Paths.get(System.getProperty("basedir", ".")).toAbsolutePath();
+            Path directory = Paths.get("").toAbsolutePath().normalize();
             while (directory != null) {
                 Path source = directory.resolve("code/packaging/app-config/src/main/resources/META-INF/cattle/bootstrap/defaults.properties");
                 if (Files.isRegularFile(source)) {

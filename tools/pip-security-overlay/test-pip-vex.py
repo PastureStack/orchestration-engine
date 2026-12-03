@@ -5,6 +5,8 @@ import ast
 import hashlib
 import importlib.util
 import json
+import re
+import ssl
 from pathlib import Path
 import tempfile
 import unittest
@@ -21,6 +23,8 @@ class VexBoundary(unittest.TestCase):
     def setUp(self):
         self.proof = {"verifiedWheelSha256": vex.WHEEL_SHA, "verifiedWheelPath": "/usr/share/python-wheels/" + vex.WHEEL_NAME,
                       "pip": "26.2.2+pasturestack.1",
+                      "certifi": "2026.10.19", "certifiBundleSha256": vex.CERTIFI_BUNDLE_SHA,
+                      "compromisedEmSignG3Absent": True, "pipRuntimeFilesByteCompared": 600,
                       "urllib3": "2.8.0", "msgpackImplementation": "pip._vendor.msgpack.fallback",
                       "setuptoolsPackageAbsent": True, "vendorFilesByteCompared": 299,
                       "vulnerableModulesAbsent": ["msgpack._cmsgpack", "setuptools.wheel"],
@@ -56,9 +60,69 @@ class VexBoundary(unittest.TestCase):
         raw = self.distro_fixture();original = deepcopy(raw)
         result, document = vex.apply(raw, self.proof, "urn:test:image")
         self.assertEqual(result["Results"][0]["Vulnerabilities"], [])
-        self.assertEqual([s["status"] for s in document["statements"]], ["fixed", "fixed"])
+        self.assertEqual({s["vulnerability"]["name"] for s in document["statements"]}, {
+            "CVE-2025-66418", "CVE-2025-66471", "CVE-2026-21441", "CVE-2026-44431", "CVE-2026-44432",
+            "CVE-2026-97689", "CVE-2026-133949", "CVE-2026-8643", "CVE-2026-1703"})
+        self.assertTrue(all(s["status"] == "fixed" for s in document["statements"]))
         self.assertTrue(all("justification" not in s for s in document["statements"]))
         self.assertEqual(raw, original)
+
+    def test_certifi_and_core_seed_fixes_require_their_actual_byte_proof(self):
+        for key, field, wrong in [("CVE-2026-133949", "certifi", "2026.8.13"),
+                ("CVE-2026-133949", "certifiBundleSha256", "0" * 64),
+                ("CVE-2026-133949", "compromisedEmSignG3Absent", False),
+                ("CVE-2026-8643", "pipRuntimeFilesByteCompared", 299),
+                ("CVE-2026-1703", "pipRuntimeFilesByteCompared", 0)]:
+            raw = self.distro_fixture(); row = raw["Results"][0]
+            row["Vulnerabilities"] = [v for v in row["Vulnerabilities"] if v["VulnerabilityID"] == key]
+            for missing in (False, True):
+                proof = deepcopy(self.proof)
+                if missing: proof.pop(field)
+                else: proof[field] = wrong
+                with self.subTest(key=key, field=field, missing=missing):
+                    result, document = vex.apply(raw, proof, "urn:test:image")
+                    self.assertEqual(result, raw); self.assertEqual(document["statements"], [])
+
+    def test_actual_prover_rejects_core_tampering_even_with_unchanged_vendor_files(self):
+        from types import SimpleNamespace
+        tree = ast.parse(Path(__file__).with_name("check-pip-vendor-slice.py").read_text())
+        functions = [n for n in tree.body if isinstance(n, ast.FunctionDef)
+                     and n.name in ("verify", "require_absent_vulnerable_modules")]
+        for mutation in ("changed", "extra"):
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory); live = root / "pip"
+                (live / "_vendor").mkdir(parents=True); (live / "_internal").mkdir()
+                (live / "_vendor/a.py").write_bytes(b"vendor")
+                (live / "_internal/core.py").write_bytes(b"core")
+                wheel = root / "wheel.whl"
+                with zipfile.ZipFile(wheel, "w") as archive:
+                    archive.writestr("pip/_vendor/a.py", b"vendor")
+                    archive.writestr("pip/_internal/core.py", b"core")
+                if mutation == "changed": (live / "_internal/core.py").write_bytes(b"tampered")
+                else: (live / "extra.py").write_bytes(b"unrecognized")
+                namespace = {"hashlib": hashlib, "zipfile": zipfile, "Path": Path,
+                    "EXPECTED_SHA": hashlib.sha256(wheel.read_bytes()).hexdigest(),
+                    "pip": SimpleNamespace(__version__="26.2.2+pasturestack.1"),
+                    "urllib3": SimpleNamespace(__version__="2.8.0"),
+                    "msgpack": SimpleNamespace(Unpacker=SimpleNamespace(__module__="pip._vendor.msgpack.fallback")),
+                    "importlib": SimpleNamespace(resources=SimpleNamespace(files=lambda name: live))}
+                exec(compile(ast.Module(body=functions, type_ignores=[]), "<actual-live-byte-prover>", "exec"), namespace)
+                expected = "pip/_internal/core.py" if mutation == "changed" else "Unexpected live pip files"
+                with self.subTest(mutation=mutation), self.assertRaisesRegex(AssertionError, expected):
+                    namespace["verify"](wheel)
+
+    def test_actual_certifi_prover_rejects_the_compromised_root_and_empty_bundle(self):
+        source = Path(__file__).with_name("check-pip-vendor-slice.py").read_text()
+        tree = ast.parse(source); namespace = {"hashlib": hashlib, "re": re, "ssl": ssl}
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "BLOCKED_EMSIGN_SHA" for t in node.targets):
+                exec(compile(ast.Module(body=[node], type_ignores=[]), "<actual-root-constant>", "exec"), namespace)
+            if isinstance(node, ast.FunctionDef) and node.name == "verify_certifi_bundle":
+                exec(compile(ast.Module(body=[node], type_ignores=[]), "<actual-root-prover>", "exec"), namespace)
+        self.assertEqual(namespace["BLOCKED_EMSIGN_SHA"], "86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b")
+        bad = Path(__file__).with_name("fixtures").joinpath("compromised-emsign-g3.pem").read_bytes()
+        for pem in (bad, b""):
+            with self.assertRaises(AssertionError): namespace["verify_certifi_bundle"](pem)
 
     def test_seed_proof_cannot_hide_old_foreign_missing_or_duplicate_wheels(self):
         raw = self.distro_fixture()

@@ -29,11 +29,21 @@ for argument do
 done
 
 . /licenses/ubuntu-apt.lock
+base_release_verified=no
+base_release_index=/var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute_InRelease
+if [ -n "${UBUNTU_APT_BASE_INRELEASE_SHA256:-}" ]; then
+    printf '%s\n' "$UBUNTU_APT_BASE_INRELEASE_SHA256" | grep -Eq '^[0-9a-f]{64}$' || fail invalid_base_release_lock
+    [ -f "$base_release_index" ] && [ ! -L "$base_release_index" ] || fail base_release_index_missing
+    actual_base=$(sha256sum "$base_release_index")
+    [ "${actual_base%% *}" = "$UBUNTU_APT_BASE_INRELEASE_SHA256" ] || fail base_release_index_changed
+    base_release_verified=yes
+fi
 security_lock=/licenses/ubuntu-security-packages.lock
 [ -f "$security_lock" ] && [ ! -L "$security_lock" ] || fail invalid_security_lock
 [ "$(grep -c '^# Official Ubuntu 26.04 security/updates snapshot:' "$security_lock")" = 1 ] || fail invalid_security_snapshot_header
 micro_snapshot=$(sed -n 's|^# Official Ubuntu 26.04 security/updates snapshot: \([0-9]\{8\}T[0-9]\{6\}Z\)$|\1|p' "$security_lock")
-for snapshot in "$UBUNTU_APT_SNAPSHOT" "$UBUNTU_APT_SECURITY_SNAPSHOT" "$micro_snapshot"; do
+current_micro_snapshot=${UBUNTU_APT_CURRENT_SECURITY_SNAPSHOT:-$micro_snapshot}
+for snapshot in "$UBUNTU_APT_SNAPSHOT" "$UBUNTU_APT_SECURITY_SNAPSHOT" "$micro_snapshot" "$current_micro_snapshot"; do
     printf '%s\n' "$snapshot" | grep -Eq '^[0-9]{8}T[0-9]{6}Z$' || fail invalid_snapshot_lock
 done
 archives=/var/cache/apt/archives
@@ -160,12 +170,21 @@ parse_plan()
         printf '%s\n' "$size" | grep -Eq '^[1-9][0-9]*$' || fail invalid_size
         printf '%s\n' "$filename" | grep -Eq '^[a-zA-Z0-9][a-zA-Z0-9.+~%:_-]*\.deb$' || fail invalid_filename
         case "$uri" in
-            https://snapshot.ubuntu.com/ubuntu/*) relative=${uri#https://snapshot.ubuntu.com/ubuntu/} ;;
+            https://snapshot.ubuntu.com/ubuntu/*)
+                relative=${uri#https://snapshot.ubuntu.com/ubuntu/}
+                date=${relative%%/*}
+                case "$date" in "$UBUNTU_APT_SNAPSHOT"|"$UBUNTU_APT_SECURITY_SNAPSHOT"|"$micro_snapshot"|"$current_micro_snapshot") ;; *) fail unlocked_snapshot ;; esac
+                pool=${relative#*/}
+                ;;
+            https://archive.ubuntu.com/ubuntu/pool/*)
+                [ "$base_release_verified" = yes ] || fail unbound_base_release_origin
+                pool=${uri#https://archive.ubuntu.com/ubuntu/}
+                # Preserve the existing official-origin -> frozen snapshot ->
+                # retained exact-payload fallback after native signed planning.
+                uri="https://snapshot.ubuntu.com/ubuntu/$UBUNTU_APT_SNAPSHOT/$pool"
+                ;;
             *) fail invalid_snapshot_uri ;;
         esac
-        date=${relative%%/*}
-        case "$date" in "$UBUNTU_APT_SNAPSHOT"|"$UBUNTU_APT_SECURITY_SNAPSHOT"|"$micro_snapshot") ;; *) fail unlocked_snapshot ;; esac
-        pool=${relative#*/}
         printf '%s\n' "$pool" | grep -Eq '^pool/(main|universe)/[a-z0-9][a-z0-9+.-]*/[a-z0-9][a-z0-9+.-]*/[a-zA-Z0-9][a-zA-Z0-9.+~%:_-]*\.deb$' || fail invalid_pool_path
         leaf=$(decode_leaf "${pool##*/}")
         cache_leaf=$(decode_leaf "$filename")

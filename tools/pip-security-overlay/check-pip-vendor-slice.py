@@ -5,10 +5,12 @@ import hashlib
 import importlib.metadata
 import importlib.resources
 import json
+import re
+import ssl
 from pathlib import Path
 import zipfile
 import pip
-from pip._vendor import msgpack, urllib3
+from pip._vendor import certifi, msgpack, urllib3
 from vendor_source_inventory import inventory, pip_seed_inventory
 
 EXPECTED_SHA = "be5f63d537bbe611dc422fabb6740a44b5997888b592888df5091727f023802a"
@@ -30,6 +32,17 @@ def require_absent_vulnerable_modules(names):
     assert not any(name.startswith("pip/_vendor/setuptools/") for name in names), "Full setuptools module present"
 
 
+BLOCKED_EMSIGN_SHA = "86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b"
+CERTIFI_BUNDLE_SHA = "50f79f98dac192b20dbf73f35c56f0b0c557ab267ff5199d1117cc1180b70785"
+
+
+def verify_certifi_bundle(pem):
+    roots = {hashlib.sha256(ssl.PEM_cert_to_DER_cert(block)).hexdigest()
+             for block in re.findall("-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", pem.decode(), re.S)}
+    assert roots and BLOCKED_EMSIGN_SHA not in roots, "Compromised emSign root present or bundle empty"
+    return hashlib.sha256(pem).hexdigest()
+
+
 def verify(wheel):
     assert hashlib.sha256(wheel.read_bytes()).hexdigest() == EXPECTED_SHA
     assert pip.__version__ == "26.2.2+pasturestack.1"
@@ -37,10 +50,17 @@ def verify(wheel):
     assert msgpack.Unpacker.__module__ == "pip._vendor.msgpack.fallback"
     live = importlib.resources.files("pip")
     checked = 0
+    pip_checked = 0
+    expected_pip_files = set()
     with zipfile.ZipFile(wheel) as archive:
         names = archive.namelist()
         expected_files = set()
         for name in names:
+            if name.startswith("pip/") and not name.endswith("/"):
+                relative = name.removeprefix("pip/")
+                assert live.joinpath(relative).read_bytes() == archive.read(name), name
+                expected_pip_files.add(relative)
+                pip_checked += 1
             if not name.startswith("pip/_vendor/") or name.endswith("/"):
                 continue
             assert live.joinpath(name.removeprefix("pip/")).read_bytes() == archive.read(name), name
@@ -57,6 +77,7 @@ def verify(wheel):
                 yield from live_files(entry, relative + "/")
             else:
                 yield relative
+    assert set(live_files(live)) == expected_pip_files, "Unexpected live pip files"
     observed_files = set(live_files(live.joinpath("_vendor")))
     require_absent_vulnerable_modules("pip/_vendor/" + name for name in observed_files)
     assert observed_files == expected_files, "Unexpected live vendor files"
@@ -66,7 +87,12 @@ def verify(wheel):
             assert distribution.version != "70.3.0", "A full setuptools 70.3.0 distribution is installed"
         if distribution.metadata.get("Name", "").lower() == "msgpack":
             assert distribution.version != "1.1.2", "A separate msgpack 1.1.2 distribution is installed"
-    return {"verifiedWheelSha256": EXPECTED_SHA, "verifiedWheelPath": str(wheel.resolve()), "pip": pip.__version__,
+    assert certifi.__version__ == "2026.10.19"
+    certifi_bundle_sha = verify_certifi_bundle(Path(certifi.where()).read_bytes())
+    assert certifi_bundle_sha == CERTIFI_BUNDLE_SHA, "Unrecognized certifi trust store"
+    return {"certifi": certifi.__version__, "certifiBundleSha256": certifi_bundle_sha,
+            "compromisedEmSignG3Absent": True, "pipRuntimeFilesByteCompared": pip_checked,
+            "verifiedWheelSha256": EXPECTED_SHA, "verifiedWheelPath": str(wheel.resolve()), "pip": pip.__version__,
             "urllib3": urllib3.__version__, "vendorFilesByteCompared": checked,
             "msgpackImplementation": msgpack.Unpacker.__module__,
             "setuptoolsPackageAbsent": True, "vulnerableModulesAbsent": ["msgpack._cmsgpack", "setuptools.wheel"],

@@ -36,10 +36,17 @@ jobs:
           mkdir -p evidence
           git rev-parse HEAD > evidence/source-revision.txt
           : > evidence/source-status.txt
-          sha256sum ubuntu-apt.lock ubuntu-security-packages.lock scripts/install-ubuntu-security-updates.sh .mvn/wrapper/maven-wrapper.properties > evidence/source-locks.sha256
+          sha256sum ubuntu-apt.lock ubuntu-security-packages.lock ubuntu-current-security.lock scripts/install-ubuntu-security-updates.sh scripts/install-current-ubuntu-security-updates.sh .mvn/wrapper/maven-wrapper.properties > evidence/source-locks.sha256
           python3 tools/pip-security-overlay/test-pip-vex.py -v
           python3 scripts/test-rust-coreutils-fixed-vex.py -v
           python3 .github/scripts/test_runtime_vulnerability_policy.py
+
+      - name: Check source contracts before building the Dapper image
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/check-cattle-suppression-inventory
+          bash scripts/check-pasturestack-source
 
       - name: Build and test all Maven modules
         shell: bash
@@ -60,6 +67,18 @@ jobs:
           import xml.etree.ElementTree as ET
 
           required = {
+              'io.cattle.platform.process.driver.EnvironmentUpgradeLifecycleTest': {
+                  'newerPinnedCustomAndEqualImagesAreNeverScheduledOrWaited',
+                  'nativeImageUpgradePreservesRollbackPrimarySecondaryAndServiceSettings',
+                  'transitioningServiceIsNotScheduledAndCannotLeaveAnImpossibleWait',
+                  'packagedRecommendationOverridesOnlyTheUpgradeTargetAndKeepsCreationDefault',
+                  'recommendationIsCapturedBeforeScanningAndCannotChangeIntoADowngrade',
+              },
+              'io.cattle.platform.servicediscovery.api.filter.LoadBalancerDowngradeValidationTest': {
+                  'staleUpgradeCannotOverwriteTheNewerCurrentImage',
+                  'genuineUpgradeAndSameImageConfigurationChangeRetainNativeValidation',
+                  'ordinaryServiceVersionSelectionIsNotChangedByTheLbRule',
+              },
               'io.cattle.platform.iaas.api.auth.ai.view.AiHostSearchTest': {
                   'hostnameAndCustomNameAreSearchableWithoutRewritingTheName',
                   'hostnameSearchKeepsBoundedNativePagesAndTheirContinuation',
@@ -719,6 +738,22 @@ jobs:
                   'authorizationAndSchedulingFailuresRemainVisibleWithoutMutatingOrRemovingTheChild',
                   'nativeHelperRetainsCapturedActorKeyAndParentOperationWithoutCreatingAGrant',
                   'terminalChildrenAreSkippedAndDuplicateChildRowsDoNotDuplicateScheduling',
+              },
+              'io.cattle.platform.resources.FrozenHardwareSchemaTest': {
+                  'frozenV1SchemasKeepHardwareFieldsAndNestedGpuType',
+                  'frozenSchemaReaderRejectsUnexpectedSerializedClasses',
+                  'frozenSchemaReaderRejectsExcessiveGraphDepth',
+              },
+              'io.cattle.platform.resources.FrozenIdentitySecuritySchemaTest': {
+                  'frozenSchemasExposeAccountScopedIdentitySecurityFilters',
+              },
+              'io.cattle.platform.resources.FrozenMfaPolicySchemaTest': {
+                  'administratorSchemaExposesEveryRuntimePolicyField',
+                  'normalUserSchemaDoesNotExposeGlobalMfaSettings',
+                  'administratorAndUserSchemasExposeConventionalStepUpOperations',
+              },
+              'io.cattle.platform.resources.FrozenTokenSessionSchemaTest': {
+                  'everyFrozenSchemaWithTokenAcceptsClientSessionIdOnlyOnCreate',
               },
               'io.cattle.platform.resources.FrozenGenericObjectRoleSchemaTest': {
                   'lowRoleFrozenSchemasCannotRevealGenericStorageCapabilities',
