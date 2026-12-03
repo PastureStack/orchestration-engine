@@ -41,6 +41,7 @@ import jakarta.inject.Named;
 @Named
 public class EnvironmentUpgrade extends AbstractObjectProcessHandler {
     private static final ConfigProperty<String> LB_IMAGE_UUID = ArchaiusUtil.getStringProperty("lb.instance.image.uuid");
+    private static final ConfigProperty<String> LB_UPGRADE_IMAGE = ArchaiusUtil.getStringProperty("lb.instance.image.upgrade");
 
     @Inject
     LoadBalancerInfoDao lbDao;
@@ -67,6 +68,9 @@ public class EnvironmentUpgrade extends AbstractObjectProcessHandler {
     }
 
     public void upgradeServices(Account env) {
+        // Resolve once: eligibility and the native strategy must use the same
+        // recommendation even if an operator changes settings during the scan.
+        String targetImage = upgradeImageUuid();
         List<? extends Service> lbServices = objMgr.find(Service.class, SERVICE.REMOVED, null, SERVICE.ACCOUNT_ID,
                 env.getId(), SERVICE.KIND, ServiceConstants.KIND_LOAD_BALANCER_SERVICE);
         Map<Service, String> upgradeWaitList = new LinkedHashMap<>();
@@ -74,14 +78,14 @@ public class EnvironmentUpgrade extends AbstractObjectProcessHandler {
             Map<String, Object> existingLaunchConfig = getLaunchConfig(DataAccessor.fields(lbService)
                     .withKey(ServiceConstants.FIELD_LAUNCH_CONFIG));
             Object image = existingLaunchConfig.get(InstanceConstants.FIELD_IMAGE_UUID);
-            if (!LoadBalancerImageUpgrade.automaticTargetIsNewer(image, LB_IMAGE_UUID.get())) {
+            if (!LoadBalancerImageUpgrade.automaticTargetIsNewer(image, targetImage)) {
                 continue;
             } else {
                 List<String> validUpgradeStates = Arrays.asList(CommonStatesConstants.ACTIVE,
                         CommonStatesConstants.INACTIVE, CommonStatesConstants.UPDATING_ACTIVE);
                 if (validUpgradeStates.contains(lbService.getState())) {
                     // Legacy schema conversion is separate from a managed image replacement.
-                    InServiceUpgradeStrategy strategy = getUpgradeStrategy(lbService);
+                    InServiceUpgradeStrategy strategy = getUpgradeStrategy(lbService, targetImage);
                     String completionState = CommonStatesConstants.INACTIVE.equals(lbService.getState())
                             ? CommonStatesConstants.INACTIVE : CommonStatesConstants.ACTIVE;
                     if (LoadBalancerImageUpgrade.isLegacy(image)) {
@@ -111,6 +115,19 @@ public class EnvironmentUpgrade extends AbstractObjectProcessHandler {
     }
 
     protected InServiceUpgradeStrategy getUpgradeStrategy(Service service) {
+        return getUpgradeStrategy(service, upgradeImageUuid());
+    }
+
+    private String upgradeImageUuid() {
+        String recommendation = LB_UPGRADE_IMAGE.get();
+        if (recommendation == null || recommendation.trim().isEmpty()) {
+            return LB_IMAGE_UUID.get();
+        }
+        recommendation = recommendation.trim();
+        return recommendation.startsWith("docker:") ? recommendation : "docker:" + recommendation;
+    }
+
+    protected InServiceUpgradeStrategy getUpgradeStrategy(Service service, String targetImage) {
         Map<String, Object> existingLaunchConfig = getLaunchConfig(DataAccessor.fields(service)
                 .withKey(ServiceConstants.FIELD_LAUNCH_CONFIG));
         Map<String, Object> newLaunchConfig = new HashMap<>();
@@ -127,7 +144,7 @@ public class EnvironmentUpgrade extends AbstractObjectProcessHandler {
             newLaunchConfig.put(InstanceConstants.FIELD_PORTS, newPorts);
         }
         // set image
-        newLaunchConfig.put(InstanceConstants.FIELD_IMAGE_UUID, LB_IMAGE_UUID.get());
+        newLaunchConfig.put(InstanceConstants.FIELD_IMAGE_UUID, targetImage);
         // set labels
         Object labelsObj = existingLaunchConfig.get(InstanceConstants.FIELD_LABELS);
         Map<String, String> labels = labelMapForWrite(labelsObj);

@@ -26,13 +26,18 @@ import org.mockito.ArgumentCaptor;
 public class EnvironmentUpgradeLifecycleTest {
     private static final String IMAGE = "docker:ghcr.io/pasturestack/load-balancer-service:";
     private Object oldTarget;
+    private Object oldRecommendation;
 
     @Before public void target() {
         oldTarget = ConfigurationManager.getConfigInstance().getProperty("lb.instance.image.uuid");
+        oldRecommendation = ConfigurationManager.getConfigInstance().getProperty("lb.instance.image.upgrade");
+        ConfigurationManager.getConfigInstance().clearProperty("lb.instance.image.upgrade");
         ConfigurationManager.getConfigInstance().setProperty("lb.instance.image.uuid", IMAGE + "v0.9.37");
     }
 
     @After public void restore() {
+        if (oldRecommendation == null) ConfigurationManager.getConfigInstance().clearProperty("lb.instance.image.upgrade");
+        else ConfigurationManager.getConfigInstance().setProperty("lb.instance.image.upgrade", oldRecommendation);
         if (oldTarget == null) ConfigurationManager.getConfigInstance().clearProperty("lb.instance.image.uuid");
         else ConfigurationManager.getConfigInstance().setProperty("lb.instance.image.uuid", oldTarget);
     }
@@ -103,6 +108,40 @@ public class EnvironmentUpgradeLifecycleTest {
             verifyNoInteractions(handler.lbDao);
             verify(monitor).waitForState(service, state);
         }
+    }
+
+    @Test public void packagedRecommendationOverridesOnlyTheUpgradeTargetAndKeepsCreationDefault() {
+        ConfigurationManager.getConfigInstance().setProperty("lb.instance.image.uuid", IMAGE + "v0.9.35");
+        ConfigurationManager.getConfigInstance().setProperty("lb.instance.image.upgrade", IMAGE.substring("docker:".length()) + "v0.9.38");
+        ObjectManager objects = mock(ObjectManager.class);
+        ObjectProcessManager processes = mock(ObjectProcessManager.class);
+        ServiceRecord service = service(IMAGE + "v0.9.36", "active");
+        EnvironmentUpgrade handler = handler(service, objects, processes, mock(ResourceMonitor.class));
+        handler.upgradeServices(environment());
+        @SuppressWarnings("unchecked") ArgumentCaptor<Map<String, Object>> params = ArgumentCaptor.forClass(Map.class);
+        verify(processes).scheduleProcessInstanceAsync(eq(ServiceConstants.PROCESS_SERVICE_UPGRADE), eq(service), params.capture());
+        InServiceUpgradeStrategy strategy = (InServiceUpgradeStrategy) params.getValue().get("inServiceStrategy");
+        assertEquals(IMAGE + "v0.9.38", ((Map<?, ?>) strategy.getLaunchConfig()).get("imageUuid"));
+        assertEquals(IMAGE + "v0.9.35", ConfigurationManager.getConfigInstance().getProperty("lb.instance.image.uuid"));
+    }
+
+    @Test public void recommendationIsCapturedBeforeScanningAndCannotChangeIntoADowngrade() {
+        ConfigurationManager.getConfigInstance().setProperty("lb.instance.image.upgrade", IMAGE + "v0.9.38");
+        ObjectManager objects = mock(ObjectManager.class);
+        ObjectProcessManager processes = mock(ObjectProcessManager.class);
+        ServiceRecord service = service(IMAGE + "v0.9.36", "active");
+        EnvironmentUpgrade handler = handler(service, objects, processes, mock(ResourceMonitor.class));
+        when(objects.find(Service.class, SERVICE.REMOVED, null, SERVICE.ACCOUNT_ID, 99L,
+            SERVICE.KIND, ServiceConstants.KIND_LOAD_BALANCER_SERVICE)).thenAnswer(invocation -> {
+                ConfigurationManager.getConfigInstance().setProperty("lb.instance.image.upgrade", IMAGE + "v0.9.35");
+                return List.of(service);
+            });
+        handler.upgradeServices(environment());
+        @SuppressWarnings("unchecked") ArgumentCaptor<Map<String, Object>> params = ArgumentCaptor.forClass(Map.class);
+        verify(processes).scheduleProcessInstanceAsync(eq(ServiceConstants.PROCESS_SERVICE_UPGRADE), eq(service), params.capture());
+        InServiceUpgradeStrategy strategy = (InServiceUpgradeStrategy) params.getValue().get("inServiceStrategy");
+        assertEquals(IMAGE + "v0.9.38", ((Map<?, ?>) strategy.getLaunchConfig()).get("imageUuid"));
+        assertEquals(IMAGE + "v0.9.36", ((Map<?, ?>) strategy.getPreviousLaunchConfig()).get("imageUuid"));
     }
 
     @Test public void transitioningServiceIsNotScheduledAndCannotLeaveAnImpossibleWait() {

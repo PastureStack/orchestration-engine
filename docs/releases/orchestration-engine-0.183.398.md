@@ -6,6 +6,10 @@ Account upgrade now selects only a newer managed target, leaves digest pins and 
 
 `lb.instance.image.upgrade` is an optional public recommendation supplied by the Server release. Creation continues using `lb.instance.image`/UUID. No database row or pin rewrite is required to expose the recommendation.
 
+Environment/account upgrades use that recommendation ahead of the creation
+default, capturing it once before scanning services. Eligibility and the native
+strategy therefore cannot read different targets if settings change mid-scan.
+
 The native JDK 25 gate requires executed environment-upgrade and direct API downgrade regression cases in its Surefire receipts. Actual Web Console transactions are tracked separately.
 
 Ubuntu base-index transport now uses the official archive for the final release

@@ -64,6 +64,8 @@ jobs:
                   'newerPinnedCustomAndEqualImagesAreNeverScheduledOrWaited',
                   'nativeImageUpgradePreservesRollbackPrimarySecondaryAndServiceSettings',
                   'transitioningServiceIsNotScheduledAndCannotLeaveAnImpossibleWait',
+                  'packagedRecommendationOverridesOnlyTheUpgradeTargetAndKeepsCreationDefault',
+                  'recommendationIsCapturedBeforeScanningAndCannotChangeIntoADowngrade',
               },
               'io.cattle.platform.servicediscovery.api.filter.LoadBalancerDowngradeValidationTest': {
                   'staleUpgradeCannotOverwriteTheNewerCurrentImage',
