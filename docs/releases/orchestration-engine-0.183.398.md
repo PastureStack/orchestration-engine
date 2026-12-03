@@ -22,8 +22,23 @@ unchanged. Negative controls reject missing/changed metadata and an unbound
 archive source before installation.
 
 The current security overlay delegates to the same signed-snapshot installer.
-Its 53 exact package versions are retained in the declared 20261129 security
+Its 58 exact package versions are retained in the declared 20261203T200000Z security
 snapshot instead of being resolved against mutable live indexes that can remove
 an older fixed version. Metadata selects only a closed snapshot/suite format;
 the native installer still refuses added/removed packages or downgrades and
 checks every downloaded payload's size and SHA256.
+
+The final signed security overlay also fixes the newly reported Git, SASL,
+SQLite, util-linux, Expat and OpenSSL package revisions. OpenSSL remains on the
+same 3.5.5 ABI with the Ubuntu 3.8 security revision. Bootstrap inputs stay pinned;
+both build recipes apply and read back the current overlay after the older one.
+
+Test fixture readers now use an explicit frozen-schema class allowlist and graph
+bounds, with rejection regressions for unexpected classes and excessive depth.
+Source discovery stays in the active checkout; test properties can no longer
+select arbitrary source roots or child executables. The optional native Catalog
+fixture must be built at `target/catalog-private-fixture` in the test module.
+The child-JVM environment probe derives its binary and classpath from the running
+JVM and loaded fixed classes, not mutable executable/classpath properties.
+These are test-harness changes; production authorization and configuration
+interfaces remain unchanged. Full CodeQL verification remains mandatory.

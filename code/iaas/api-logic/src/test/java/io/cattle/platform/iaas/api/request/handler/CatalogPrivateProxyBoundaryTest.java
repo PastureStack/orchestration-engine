@@ -201,9 +201,16 @@ public class CatalogPrivateProxyBoundaryTest {
         final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
         final String base; final HttpServer server; final Process process; final AtomicInteger sourceCalls = new AtomicInteger();
         Owner() throws Exception {
-            String executable = System.getProperty("catalog.private.fixture");
-            if (executable != null) {
-                process = new ProcessBuilder(executable).redirectError(ProcessBuilder.Redirect.DISCARD).start(); server = null;
+            String requested = System.getProperty("catalog.private.fixture");
+            if (requested != null) {
+                // Optional native integration fixture has one build-owned location.
+                // A system property may select that fixture, never an arbitrary executable.
+                java.nio.file.Path executable = java.nio.file.Path.of("target", "catalog-private-fixture").toAbsolutePath().normalize();
+                if (!requested.equals(executable.toString()) || !java.nio.file.Files.isRegularFile(executable)
+                        || java.nio.file.Files.isSymbolicLink(executable)) {
+                    throw new IllegalArgumentException("Native Catalog fixture must use target/catalog-private-fixture");
+                }
+                process = new ProcessBuilder(executable.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start(); server = null;
                 String line = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8)).readLine();
                 Map<?, ?> info = new com.fasterxml.jackson.databind.ObjectMapper().readValue(line, Map.class); base = (String) info.get("baseUrl");
             } else {

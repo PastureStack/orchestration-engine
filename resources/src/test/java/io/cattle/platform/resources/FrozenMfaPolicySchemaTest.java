@@ -9,8 +9,6 @@ import static org.junit.Assert.assertTrue;
 import io.github.ibuildthecloud.gdapi.model.Field;
 import io.github.ibuildthecloud.gdapi.model.Schema;
 
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
@@ -108,8 +106,7 @@ public class FrozenMfaPolicySchemaTest {
     private Schema find(String schemaFile, String id) throws Exception {
         Path path = Paths.get("content", "schema", "v1", schemaFile);
         Object value;
-        try (ObjectInputStream input =
-                     new ObjectInputStream(new FileInputStream(path.toFile()))) {
+        try (var input = FrozenSchemaInput.open(path)) {
             value = input.readObject();
         }
         for (Object item : (List<?>) value) {

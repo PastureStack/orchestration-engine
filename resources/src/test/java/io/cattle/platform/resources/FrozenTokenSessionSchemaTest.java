@@ -7,8 +7,6 @@ import static org.junit.Assert.assertTrue;
 
 import io.github.ibuildthecloud.gdapi.model.Field;
 import io.github.ibuildthecloud.gdapi.model.Schema;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -53,8 +51,7 @@ public class FrozenTokenSessionSchemaTest {
     }
 
     private List<?> readSchemas(Path schemaFile) throws Exception {
-        try (ObjectInputStream input =
-                     new ObjectInputStream(new FileInputStream(schemaFile.toFile()))) {
+        try (var input = FrozenSchemaInput.open(schemaFile)) {
             return (List<?>) input.readObject();
         }
     }

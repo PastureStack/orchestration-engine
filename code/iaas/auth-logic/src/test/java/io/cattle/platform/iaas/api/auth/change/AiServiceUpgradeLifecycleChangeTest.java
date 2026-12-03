@@ -53,7 +53,7 @@ public class AiServiceUpgradeLifecycleChangeTest {
     @After public void cleanup() { ApiContext.remove(); }
 
     @Test public void nativeSchemaAdmitsTheSameThreeActionsWithoutAddingCancelRollback() throws Exception {
-        var root = java.nio.file.Path.of(System.getProperty("user.dir")).toAbsolutePath();
+        var root = java.nio.file.Path.of("").toAbsolutePath().normalize();
         var relative = java.nio.file.Path.of("resources/content/schema/base/aiResourceChangePlan.json");
         while (root != null && !java.nio.file.Files.isRegularFile(root.resolve(relative))) root = root.getParent();
         assertNotNull("Canonical native source schema is required", root);

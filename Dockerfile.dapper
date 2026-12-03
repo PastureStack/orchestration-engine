@@ -212,6 +212,11 @@ RUN set -eux; \
     test "$(stat -c '%a' /tmp/rust-coreutils-regression/new-fifo)" = 600; \
     sh /usr/local/bin/install-ubuntu-security-updates /licenses/ubuntu-security-packages.lock /etc/ssl/certs/ca-certificates.crt; \
     sh /usr/local/bin/install-current-ubuntu-security-updates /licenses/ubuntu-current-security.lock /etc/ssl/certs/ca-certificates.crt; \
+    for package in libssl3t64 openssl openssl-provider-legacy; do \
+        expected=$(sed -n "s/^${package}=//p" /licenses/ubuntu-current-security.lock); \
+        test -n "$expected"; \
+        test "$(dpkg-query -W -f='${Version}' "$package")" = "$expected"; \
+    done; \
     test -z "$(dpkg --audit)"; \
     for package in libpcre2-8-0 libpcre2-posix3; do \
         test "$(dpkg-query -W -f='${Version}' "${package}")" = 10.46-1ubuntu0.1; \

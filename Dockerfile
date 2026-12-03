@@ -18,6 +18,8 @@ FROM ubuntu:26.04@sha256:2260313b31c8c011cd2eebe728008efac1b3982be73eb71348ea264
 
 COPY ubuntu-apt.lock /licenses/ubuntu-apt.lock
 COPY ubuntu-security-packages.lock /licenses/ubuntu-security-packages.lock
+COPY ubuntu-current-security.lock /licenses/ubuntu-current-security.lock
+COPY scripts/install-current-ubuntu-security-updates.sh /usr/local/bin/install-current-ubuntu-security-updates
 COPY scripts/install-ubuntu-security-updates.sh /usr/local/bin/install-ubuntu-security-updates
 COPY scripts/install-python-security-tools.sh /usr/local/bin/install-python-security-tools
 COPY tools/pip-security-overlay /usr/local/lib/pip-security-overlay
@@ -172,6 +174,12 @@ RUN set -eux; \
     done; \
     dpkg -i /tmp/libpcre2-8-0.deb /tmp/libpcre2-posix3.deb; \
     sh /usr/local/bin/install-ubuntu-security-updates /licenses/ubuntu-security-packages.lock /etc/ssl/certs/ca-certificates.crt; \
+    sh /usr/local/bin/install-current-ubuntu-security-updates /licenses/ubuntu-current-security.lock /etc/ssl/certs/ca-certificates.crt; \
+    for package in libssl3t64 openssl openssl-provider-legacy; do \
+        expected=$(sed -n "s/^${package}=//p" /licenses/ubuntu-current-security.lock); \
+        test -n "$expected"; \
+        test "$(dpkg-query -W -f='${Version}' "$package")" = "$expected"; \
+    done; \
     for package in libpcre2-8-0 libpcre2-posix3; do \
         test "$(dpkg-query -W -f='${Version}' "${package}")" = 10.46-1ubuntu0.1; \
     done; \

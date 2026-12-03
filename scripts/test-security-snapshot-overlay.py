@@ -29,6 +29,16 @@ class OverlayTest(unittest.TestCase):
         for text in ('',header+header,header.replace('Z','Z;evil'),header+'# Snapshot suites: foreign\n',header+'# Snapshot suites: resolute-security\n# Snapshot suites: resolute-security\n'):
             result=self.parse(text);self.assertNotEqual(result.returncode,0)
 
+    def test_both_build_recipes_apply_the_current_overlay_after_the_legacy_overlay(self):
+        old = 'sh /usr/local/bin/install-ubuntu-security-updates /licenses/ubuntu-security-packages.lock'
+        current = 'sh /usr/local/bin/install-current-ubuntu-security-updates /licenses/ubuntu-current-security.lock'
+        for name in ('Dockerfile', 'Dockerfile.dapper'):
+            source = (ROOT/name).read_text()
+            self.assertEqual(source.count(current), 1)
+            self.assertLess(source.index(old), source.index(current))
+            self.assertIn('COPY ubuntu-current-security.lock /licenses/ubuntu-current-security.lock', source)
+            self.assertIn('expected=$(sed -n "s/^${package}=//p" /licenses/ubuntu-current-security.lock)', source)
+
     def test_current_wrapper_cannot_own_a_second_unfrozen_install_path(self):
         wrapper=(ROOT/'scripts/install-current-ubuntu-security-updates.sh').read_text()
         self.assertIn('exec /bin/sh /usr/local/bin/install-ubuntu-security-updates "$@"',wrapper)

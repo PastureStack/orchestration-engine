@@ -141,7 +141,7 @@ public class DriverServiceRemoveTest {
             nativeProcesses.setObjectManager(objects); nativeProcesses.setSchemaFactory(schemas);
             ProcessManager transport = mock(ProcessManager.class); nativeProcesses.setProcessManager(transport);
             doAnswer(call -> { schedule(call.getArgument(0)); return null; }).when(transport).scheduleProcessInstance(any());
-            Path root = Path.of(System.getProperty("driverRemoval.engineRoot", ".")).toAbsolutePath();
+            Path root = Path.of("").toAbsolutePath().normalize();
             String relative = "code/packaging/app-config/src/main/resources/META-INF/cattle/process/spring-process-context.xml";
             while (root != null && !root.resolve(relative).toFile().isFile()) root = root.getParent();
             assertNotNull(root); var factory = DocumentBuilderFactory.newInstance();

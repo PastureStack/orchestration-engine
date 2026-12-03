@@ -7,8 +7,6 @@ import static org.junit.Assert.assertTrue;
 import io.github.ibuildthecloud.gdapi.model.Field;
 import io.github.ibuildthecloud.gdapi.model.Schema;
 
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -84,9 +82,30 @@ public class FrozenHardwareSchemaTest {
         assertTrue("No frozen container schemas were checked", checked > 0);
     }
 
+    @Test public void frozenSchemaReaderRejectsUnexpectedSerializedClasses() throws Exception {
+        byte[] bytes = serialized(new java.io.File("not-a-schema"));
+        org.junit.Assert.assertThrows(java.io.InvalidClassException.class, () -> {
+            try (var input = FrozenSchemaInput.open(new java.io.ByteArrayInputStream(bytes))) { input.readObject(); }
+        });
+    }
+
+    @Test public void frozenSchemaReaderRejectsExcessiveGraphDepth() throws Exception {
+        var root = new java.util.ArrayList<Object>(); var current = root;
+        for (int i = 0; i < 100; i++) { var child = new java.util.ArrayList<Object>(); current.add(child); current = child; }
+        byte[] bytes = serialized(root);
+        org.junit.Assert.assertThrows(java.io.InvalidClassException.class, () -> {
+            try (var input = FrozenSchemaInput.open(new java.io.ByteArrayInputStream(bytes))) { input.readObject(); }
+        });
+    }
+
+    private byte[] serialized(Object value) throws Exception {
+        var bytes = new java.io.ByteArrayOutputStream();
+        try (var output = new java.io.ObjectOutputStream(bytes)) { output.writeObject(value); }
+        return bytes.toByteArray();
+    }
+
     private List<?> readSchemas(Path schemaFile) throws Exception {
-        try (ObjectInputStream input =
-                     new ObjectInputStream(new FileInputStream(schemaFile.toFile()))) {
+        try (var input = FrozenSchemaInput.open(schemaFile)) {
             Object value = input.readObject();
             assertTrue("Frozen schema must contain a list: " + schemaFile,
                     value instanceof List<?>);
