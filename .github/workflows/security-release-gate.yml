@@ -47,6 +47,7 @@ jobs:
           set -euo pipefail
           bash scripts/check-cattle-suppression-inventory
           python3 -B scripts/test-security-snapshot-overlay.py
+          python3 -B scripts/test-guava-download.py
           python3 -B scripts/test-install-snapshot-packages.py
 
       - name: Build and test all Maven modules
