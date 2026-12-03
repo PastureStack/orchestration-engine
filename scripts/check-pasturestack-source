@@ -159,6 +159,8 @@ require_text scripts/install-snapshot-packages 'base_release_index_changed'
 require_text Dockerfile 'URIs: https://archive.ubuntu.com/ubuntu\nSuites: resolute\n'
 require_text Dockerfile.dapper 'URIs: https://archive.ubuntu.com/ubuntu\nSuites: resolute\n'
 python3 -B scripts/test-install-snapshot-packages.py
+python3 -B scripts/check-api-key-operation-source.py
+python3 -B scripts/test-api-key-operation-source.py
 python3 -B scripts/test-security-snapshot-overlay.py
 python3 -B scripts/test-maven-distribution-download.py
 python3 -B scripts/test-apt-security-bootstrap.py -v
