@@ -31,10 +31,19 @@ class OverlayTest(unittest.TestCase):
 
     def test_current_wrapper_cannot_own_a_second_unfrozen_install_path(self):
         wrapper=(ROOT/'scripts/install-current-ubuntu-security-updates.sh').read_text()
-        self.assertIn('exec /usr/local/bin/install-ubuntu-security-updates "$@"',wrapper)
+        self.assertIn('exec /bin/sh /usr/local/bin/install-ubuntu-security-updates "$@"',wrapper)
         for text in ('apt-get','apt_security','archive.ubuntu.com','--allow-downgrades'):self.assertNotIn(text,wrapper)
         self.assertIn('APT_CONFIG="$tmp/security.conf"',SOURCE)
         self.assertIn('install-snapshot-packages install -y --only-upgrade --no-install-recommends --no-remove',SOURCE)
+
+    def test_actual_wrapper_handles_the_existing_nonexecutable_copy_and_preserves_arguments(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target=Path(directory)/'shared';target.write_text('#!/bin/sh\nset -eu\ntest "$#" -eq 2\nprintf "%s|%s" "$1" "$2"\n',newline='\n');target.chmod(0o644)
+            path=target.as_posix()
+            if os.name=='nt':path='/'+path[0].lower()+path[2:]
+            wrapper=(ROOT/'scripts/install-current-ubuntu-security-updates.sh').read_text().replace('/usr/local/bin/install-ubuntu-security-updates',shlex.quote(path))
+            result=subprocess.run([shutil.which('sh') or '/bin/sh','-c',wrapper,'fixture','lock with spaces','trusted-ca'],capture_output=True,text=True,timeout=10)
+            self.assertEqual(result.returncode,0,result.stderr);self.assertEqual(result.stdout,'lock with spaces|trusted-ca')
 
 
 if __name__=='__main__':unittest.main()
