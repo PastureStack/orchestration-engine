@@ -163,10 +163,18 @@ esac
 ''')
         # Only fixture paths are substituted in an isolated copy. Production
         # has no configurable apt-helper, cache or lock-file escape hatch.
+        self.base_index = self.home / 'base-InRelease'
+        self.base_index.write_bytes(GOOD)
+        self.base_lock = self.home / 'ubuntu-apt.lock'
+        lock = (ROOT / 'ubuntu-apt.lock').read_text()
+        lock = re.sub(r"(?m)^UBUNTU_APT_BASE_INRELEASE_SHA256=.*$", "UBUNTU_APT_BASE_INRELEASE_SHA256='" + HASH + "'", lock)
+        self.base_lock.write_text(lock, encoding='utf-8', newline='\n')
         script = SOURCE
         for old, new in (
                 ('local_root=/tmp', 'local_root=' + shlex.quote(self.shell_path(self.local_root))),
-                ('. /licenses/ubuntu-apt.lock', '. ' + shlex.quote((ROOT / 'ubuntu-apt.lock').as_posix())),
+                ('. /licenses/ubuntu-apt.lock', '. ' + shlex.quote(self.shell_path(self.base_lock))),
+                ('base_release_index=/var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute_InRelease',
+                 'base_release_index=' + shlex.quote(self.shell_path(self.base_index))),
                 ('security_lock=/licenses/ubuntu-security-packages.lock',
                  'security_lock=' + shlex.quote(self.shell_path(self.security_lock))),
                 ('archives=/var/cache/apt/archives', 'archives=' + shlex.quote(self.cache.as_posix())),
@@ -237,6 +245,41 @@ esac
     def assert_rejected(self, result):
         self.assertNotEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertFalse(self.installed.exists())
+
+    def test_byte_bound_official_base_uses_existing_signed_payload_transport(self):
+        self.write_plan(self.uri_line('https://archive.ubuntu.com/ubuntu/' + POOL))
+        result = self.run_helper(archive='fail', snapshot='ok')
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertTrue(self.installed.exists())
+        self.assertTrue(any(SNAPSHOT + POOL in x for x in self.downloads()))
+
+    def test_changed_or_missing_base_metadata_stops_before_native_plan(self):
+        self.write_plan(self.uri_line('https://archive.ubuntu.com/ubuntu/' + POOL))
+        self.base_index.write_bytes(BAD)
+        result = self.run_helper()
+        self.assert_rejected(result)
+        self.assertIn('base_release_index_changed', result.stderr)
+        self.assertFalse(self.apt_log.exists())
+        self.base_index.unlink()
+        result = self.run_helper()
+        self.assert_rejected(result)
+        self.assertIn('base_release_index_missing', result.stderr)
+
+    def test_archive_cannot_be_admitted_without_the_exact_base_metadata_lock(self):
+        self.base_lock.write_text(re.sub(r'(?m)^UBUNTU_APT_BASE_INRELEASE_SHA256=.*\n', '', self.base_lock.read_text()))
+        self.write_plan(self.uri_line('https://archive.ubuntu.com/ubuntu/' + POOL))
+        result = self.run_helper()
+        self.assert_rejected(result)
+        self.assertIn('unbound_base_release_origin', result.stderr)
+
+    def test_release_metadata_binding_and_frozen_update_pockets_are_present_in_both_recipes(self):
+        self.assertIn("UBUNTU_APT_BASE_INRELEASE_SHA256='45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c'", (ROOT / 'ubuntu-apt.lock').read_text())
+        for name in ('Dockerfile', 'Dockerfile.dapper'):
+            text = (ROOT / name).read_text()
+            self.assertIn('URIs: https://archive.ubuntu.com/ubuntu\\nSuites: resolute\\n', text)
+            self.assertIn('Suites: resolute-updates resolute-backports resolute-security\\n', text)
+            self.assertNotIn('Suites: resolute resolute-updates', text)
+            self.assertIn('Acquire::https::Verify-Peer "true"', text)
 
     def test_posix_syntax_and_fixed_production_transport(self):
         result = subprocess.run([SH, '-n', str(ROOT / 'scripts/install-snapshot-packages')],
