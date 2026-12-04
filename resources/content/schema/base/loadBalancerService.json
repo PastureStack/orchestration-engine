@@ -1,20 +1,28 @@
 {
     "resourceFields": {
         "lbConfig": {
-            "type" : "lbConfig",
+            "type": "lbConfig",
             "nullable": true,
-             "attributes" : {
-                "scheduleUpdate" : true
+            "attributes": {
+                "scheduleUpdate": true
             },
             "required": true
         },
         "launchConfig": {
-            "type" : "launchConfig",
+            "type": "launchConfig",
             "nullable": true,
-             "attributes" : {
-                "scheduleUpdate" : true
+            "attributes": {
+                "scheduleUpdate": true
             },
             "required": true
+        },
+        "secondaryLaunchConfigs": {
+            "type": "array[secondaryLaunchConfig]",
+            "create": true,
+            "required": false,
+            "attributes": {
+                "extendFrozenSchema": true
+            }
         }
     }
 }

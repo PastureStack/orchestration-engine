@@ -4,6 +4,12 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('checker',Path(__file__).with_name('check-api-key-operation-source.py'))
 owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
 class SourceCheck(unittest.TestCase):
+    def test_actual_lb_secondary_field_is_typed_and_explicitly_opted_in(self):
+        root=Path(__file__).resolve().parents[1]
+        schema=json.loads((root/'resources/content/schema/base/loadBalancerService.json').read_text())
+        self.assertEqual(schema['resourceFields']['secondaryLaunchConfigs'],{
+            'type':'array[secondaryLaunchConfig]','create':True,'required':False,
+            'attributes':{'extendFrozenSchema':True}})
     def fixture(self,root):
         sources={'code/a/src/main/java/a/Owner.java':b'class Owner {}\n','resources/content/schema/v1/owner.ser':b'\xac\xed\r\n'}
         for name,body in sources.items():p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(body)

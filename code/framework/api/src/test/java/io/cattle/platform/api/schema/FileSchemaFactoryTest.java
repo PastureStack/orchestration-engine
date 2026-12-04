@@ -3,6 +3,7 @@ package io.cattle.platform.api.schema;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -549,6 +550,114 @@ public class FileSchemaFactoryTest {
         confirmation.setIncludeInList(false); confirmation.setNullable(true);
         schema.getResourceFields().put("securityConfirmation", confirmation);
         return schema;
+    }
+
+    @Test
+    public void exposesPersistedLbSecondaryConfigurationsInFrozenViews() throws Exception {
+        SchemaImpl frozen = schema("loadBalancerService", "loadbalancerservices");
+        frozen.setCollectionMethods(new ArrayList<>(List.of("GET", "POST")));
+        frozen.setResourceMethods(new ArrayList<>(List.of("GET", "PUT")));
+        SchemaImpl core = schema("loadBalancerService", "loadbalancerservices");
+        FieldImpl secondary = new FieldImpl(); secondary.setType("array[secondaryLaunchConfig]");
+        secondary.setCreate(true); secondary.setUpdate(true);
+        secondary.getAttributes().put("extendFrozenSchema", true);
+        core.getResourceFields().put("secondaryLaunchConfigs", secondary);
+        core.getResourceFields().put("unrelatedField", new FieldImpl());
+        FileSchemaFactory factory = loadSchemas("schemas/lb-secondary.bin", serialize(List.of(frozen)), new SingleSchemaFactory(core));
+        Schema loaded = factory.getSchema("loadBalancerService");
+        Field field = loaded.getResourceFields().get("secondaryLaunchConfigs");
+        assertNotNull(field); assertEquals(secondary.getType(), field.getType());
+        assertTrue(field.isCreate()); assertTrue(field.isUpdate()); assertNotSame(secondary, field);
+        assertFalse(loaded.getResourceFields().containsKey("unrelatedField"));
+        assertEquals(frozen.getCollectionMethods(), loaded.getCollectionMethods());
+        assertEquals(frozen.getResourceMethods(), loaded.getResourceMethods());
+    }
+
+    @Test
+    public void readonlyLbSecondaryExposureNeverAddsWriteMethods() throws Exception {
+        SchemaImpl frozen = schema("loadBalancerService", "loadbalancerservices");
+        frozen.setCollectionMethods(new ArrayList<>(List.of("GET")));
+        frozen.setResourceMethods(new ArrayList<>(List.of("GET")));
+        SchemaImpl core = schema("loadBalancerService", "loadbalancerservices");
+        FieldImpl secondary = new FieldImpl(); secondary.setType("array[secondaryLaunchConfig]");
+        secondary.setCreate(true); secondary.setUpdate(true);
+        secondary.getAttributes().put("extendFrozenSchema", true);
+        core.getResourceFields().put("secondaryLaunchConfigs", secondary);
+        Schema loaded = loadSchemas("schemas/lb-secondary-readonly.bin", serialize(List.of(frozen)), new SingleSchemaFactory(core)).getSchema("loadBalancerService");
+        Field field = loaded.getResourceFields().get("secondaryLaunchConfigs");
+        assertNotNull(field); assertFalse(field.isCreate()); assertFalse(field.isUpdate());
+        assertEquals(List.of("GET"), loaded.getCollectionMethods());
+        assertEquals(List.of("GET"), loaded.getResourceMethods());
+        assertTrue(secondary.isCreate()); assertTrue(secondary.isUpdate());
+    }
+
+    @Test
+    public void existingFrozenLbSecondaryRestrictionsRemainUntouched() throws Exception {
+        SchemaImpl frozen = schema("loadBalancerService", "loadbalancerservices");
+        FieldImpl original = new FieldImpl(); original.setType("array[secondaryLaunchConfig]");
+        original.setCreate(false); original.setUpdate(false);
+        frozen.getResourceFields().put("secondaryLaunchConfigs", original);
+        SchemaImpl core = schema("loadBalancerService", "loadbalancerservices");
+        FieldImpl broader = new FieldImpl(); broader.setType("array[secondaryLaunchConfig]");
+        broader.setCreate(true); broader.setUpdate(true); broader.getAttributes().put("extendFrozenSchema", true);
+        core.getResourceFields().put("secondaryLaunchConfigs", broader);
+        Field loaded = loadSchemas("schemas/lb-secondary-restricted.bin", serialize(List.of(frozen)), new SingleSchemaFactory(core)).getSchema("loadBalancerService").getResourceFields().get("secondaryLaunchConfigs");
+        assertFalse(loaded.isCreate()); assertFalse(loaded.isUpdate());
+        assertEquals(original.getType(), loaded.getType());
+    }
+
+    @Test
+    public void secondaryExposureDoesNotExtendOtherFrozenTypesOrMissingCoreFields() throws Exception {
+        for (String type : List.of("service", "dnsService", "loadBalancerService")) {
+            SchemaImpl frozen = schema(type, type + "s");
+            SchemaImpl core = schema(type, type + "s");
+            if (!"loadBalancerService".equals(type)) {
+                FieldImpl secondary = new FieldImpl(); secondary.setType("array[secondaryLaunchConfig]");
+                secondary.getAttributes().put("extendFrozenSchema", true);
+                core.getResourceFields().put("secondaryLaunchConfigs", secondary);
+            }
+            Schema loaded = loadSchemas("schemas/secondary-no-grant-" + type + ".bin", serialize(List.of(frozen)), new SingleSchemaFactory(core)).getSchema(type);
+            assertFalse(type, loaded.getResourceFields().containsKey("secondaryLaunchConfigs"));
+        }
+    }
+
+    @Test
+    public void packagedLbRoleSchemasExposeSecondaryWithoutChangingTheirPermissions() throws Exception {
+        SchemaImpl core = schema("loadBalancerService", "loadbalancerservices");
+        FieldImpl secondary = new FieldImpl();
+        secondary.setType("array[secondaryLaunchConfig]");
+        secondary.setCreate(true); secondary.setUpdate(true);
+        secondary.getAttributes().put("extendFrozenSchema", true);
+        core.getResourceFields().put("secondaryLaunchConfigs", secondary);
+        Path root = Paths.get("").toAbsolutePath();
+        while (root != null && !Files.isRegularFile(root.resolve("resources/content/schema/v1/owner.ser"))) {
+            root = root.getParent();
+        }
+        assertNotNull("Packaged frozen role schemas are required", root);
+        for (String role : List.of("owner", "member", "readonly", "restricted", "user", "admin")) {
+            String name = "schema/v1/" + role + ".ser";
+            byte[] bytes = Files.readAllBytes(root.resolve("resources/content/").resolve(name));
+            Schema before = loadSchemas(name, bytes, new EmptySchemaFactory()).getSchema("loadBalancerService");
+            Schema after = loadSchemas(name, bytes, new SingleSchemaFactory(core)).getSchema("loadBalancerService");
+            if (before == null) {
+                assertNull(role + " cannot acquire a new resource type", after);
+                continue;
+            }
+            assertNotNull(role, after);
+            Field field = after.getResourceFields().get("secondaryLaunchConfigs");
+            assertNotNull(role, field);
+            assertEquals(role, "array[secondaryLaunchConfig]", field.getType());
+            if (before.getResourceFields().containsKey("secondaryLaunchConfigs")) {
+                assertSerializedSchemaEquals(role, before, after);
+            } else {
+                assertEquals(role, before.getCollectionMethods().contains("POST"), field.isCreate());
+                assertEquals(role, before.getResourceMethods().contains("PUT"), field.isUpdate());
+                after.getResourceFields().remove("secondaryLaunchConfigs");
+                assertSerializedSchemaEquals(role, before, after);
+            }
+        }
+        assertTrue("The parent must remain unchanged", secondary.isCreate());
+        assertTrue(secondary.isUpdate());
     }
 
     private FileSchemaFactory loadSchemas(String resourceName, byte[] bytes, SchemaFactory parent) {
