@@ -21,7 +21,21 @@ import org.junit.Test;
 /** Exercise the shipped v2 overlays and formatter, not the frozen v1 snapshots. */
 public class LoadBalancerSecondarySchemaAuthorizationTest {
     private final ObjectMapper json = new ObjectMapper();
-    private final SchemaFactory factory = new SchemaFactoryImpl();
+    private final SchemaFactory factory = new SchemaFactoryImpl() {
+        @Override
+        public SchemaImpl getSchema(String type) {
+            if (!"secondaryLaunchConfig".equals(type)) return (SchemaImpl) super.getSchema(type);
+            SchemaImpl child = new SchemaImpl();
+            child.setId(type);
+            for (String name : List.of("name", "imageUuid")) {
+                FieldImpl field = new FieldImpl();
+                field.setName(name);
+                field.setType("string");
+                child.getResourceFields().put(name, field);
+            }
+            return child;
+        }
+    };
     private final IdFormatter ids = (IdFormatter) Proxy.newProxyInstance(
             IdFormatter.class.getClassLoader(), new Class<?>[] {IdFormatter.class},
             (proxy, method, args) -> "formatId".equals(method.getName()) ? args[1] : null);
@@ -117,7 +131,8 @@ public class LoadBalancerSecondarySchemaAuthorizationTest {
 
     @Test
     public void actualV2FormatterRetainsNonemptyPersistedSidekickForEveryReadableRole() throws Exception {
-        List<?> secondary = List.of(Map.of("name", "qa-protocol-sentinel", "imageUuid", "docker:busybox:1.37.0"));
+        List<?> secondary = List.of(Map.of("type", "secondaryLaunchConfig", "name", "qa-protocol-sentinel",
+                "imageUuid", "docker:busybox:1.37.0"));
         for (String role : List.of("user", "admin", "member", "owner", "restricted", "readonly")) {
             assertFalse(response(projected(role, true), secondary).containsKey("secondaryLaunchConfigs"));
             assertEquals(role, secondary, response(projected(role, false), secondary).get("secondaryLaunchConfigs"));
