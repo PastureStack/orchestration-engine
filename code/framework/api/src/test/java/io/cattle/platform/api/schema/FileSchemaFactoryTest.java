@@ -637,7 +637,7 @@ public class FileSchemaFactoryTest {
         for (String role : List.of("owner", "member", "readonly", "restricted", "user", "admin")) {
             String name = "schema/v1/" + role + ".ser";
             byte[] bytes = Files.readAllBytes(root.resolve("resources/content/").resolve(name));
-            Schema before = loadSchemas(name, bytes, null).getSchema("loadBalancerService");
+            Schema before = loadSchemas(name, bytes, new EmptySchemaFactory()).getSchema("loadBalancerService");
             Schema after = loadSchemas(name, bytes, new SingleSchemaFactory(core)).getSchema("loadBalancerService");
             if (before == null) {
                 assertNull(role + " cannot acquire a new resource type", after);
