@@ -1079,6 +1079,11 @@ public class AllocatorServiceImpl implements AllocatorService, Named {
             request.setResourceUuid(instance.getUuid());
             List<PortSpec> portReservation = new ArrayList<>();
             for(Port port: objectManager.children(instance, Port.class)) {
+                // children includes historical records. Removed ports must not
+                // be re-reserved when a retained instance starts on rollback.
+                if (port.getRemoved() != null) {
+                    continue;
+                }
                 PortSpec spec = new PortSpec();
                 String bindAddress = DataAccessor.fieldString(port, BIND_ADDRESS);
                 if (bindAddress != null) {

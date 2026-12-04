@@ -9,8 +9,8 @@
   "scope": "Declared v1/v2 and source handler/process union; source-only review, not current artifact packaging, live role/state availability or asynchronous completion.",
   "sourceInputs": {
     "algorithm": "c03-source-inputs-v1",
-    "count": 510,
-    "sha256": "a3c683491a8c6aebd3e922c36c50e90ec04900860bf5d2d31f85ad2d9700ea10",
+    "count": 511,
+    "sha256": "e45940ae124627dc4225513d0934bdec00aee0aeddcb073503eefe2f85a71372",
     "anchors": [
       "AbstractObjectManager.java",
       "AbstractSchemaFactory.java",
@@ -87,6 +87,7 @@
       "AiToolCallEventService.java",
       "AiVolumeCreateChange.java",
       "AllocateConstraintLock.java",
+      "AllocatorServiceImpl.java",
       "ApiAuditPayload.java",
       "ApiAuthenticator.java",
       "ApiContainerLogsRead.java",
