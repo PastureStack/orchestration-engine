@@ -987,7 +987,7 @@
         "setServiceLinksInput.serviceLinks" : "cr",
 
         "loadBalancerService" : "r",
-        "loadBalancerService.secondaryLaunchConfigs" : "",
+        "loadBalancerService.secondaryLaunchConfigs" : "r",
         "loadBalancerService.createIndex" : "",
         "loadBalancerService.selectorContainer" : "",
         "loadBalancerService.lbConfig" : "cru",
