@@ -770,6 +770,22 @@ jobs:
                   'privilegedProjectClientsKeepPluginStorage',
                   'pullTaskStorageRemainsPrivateWithoutRemovingTypedStatus',
               },
+              'io.cattle.platform.servicediscovery.process.LoadBalancerServiceUpdatePostListenerTest': {
+                  'listenerPortsBelongOnlyToPrimaryLaunchConfig',
+                  'independentNetworkSidekickDoesNotInheritPrimaryListenerPorts',
+              },
+              'io.cattle.platform.servicediscovery.process.LoadBalancerSidekickPortCleanupTest': {
+                  'historicalSidekickRestartUsesNativePortRemovalWithoutReleasingPrimary',
+                  'cleanupIsIdempotentAfterLegacyCopiesAreRemoved',
+                  'declaredSidekickPortAndIndependentPortsAreRetained',
+                  'wrongLaunchConfigVersionCannotRepairAnotherSnapshot',
+                  'unmanagedForeignAndOrdinaryServiceInstancesRemainUntouched',
+                  'missingOrStoppedNetworkOwnerDoesNotAuthorizePortRemoval',
+                  'protocolAndBindAddressArePartOfPortOwnership',
+                  'removedChildOrInactiveParentCannotProduceARepair',
+                  'anotherDeploymentUnitCannotAuthorizePortRemoval',
+                  'internalOnlyExposedPortIsNotALegacyPublishedPortCopy',
+              },
               'io.cattle.platform.schema.processor.LoadBalancerSecondarySchemaAuthorizationTest': {
                   'shippedV2RoleOverlaysExposeCanonicalSecondaryWithoutAddingWriteAuthority',
                   'actualV2FormatterRetainsNonemptyPersistedSidekickForEveryReadableRole',
