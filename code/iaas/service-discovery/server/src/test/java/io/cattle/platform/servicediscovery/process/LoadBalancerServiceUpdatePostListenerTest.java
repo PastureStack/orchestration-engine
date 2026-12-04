@@ -25,6 +25,8 @@ public class LoadBalancerServiceUpdatePostListenerTest {
                     ServiceConstants.PRIMARY_LAUNCH_CONFIG_NAME));
         assertTrue(LoadBalancerServiceUpdatePostListener.isPrimaryLaunchConfig(instance));
         instance.setNetworkContainerId(42L);
+        assertTrue(LoadBalancerServiceUpdatePostListener.isPrimaryLaunchConfig(instance));
+        DataAccessor.setField(instance, InstanceConstants.FIELD_LABELS, java.util.Collections.emptyMap());
         assertFalse(LoadBalancerServiceUpdatePostListener.isPrimaryLaunchConfig(instance));
     }
 
