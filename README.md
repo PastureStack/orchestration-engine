@@ -30,8 +30,10 @@ Before a managed sidekick starts, native port lifecycle reconciles historical
 undeclared copies only when account, service, deployment unit and canonical
 config version match a running primary. Declared and independent ports remain;
 normal scheduler conflicts are not bypassed.
+New scheduling requests exclude physically removed historical ports. Active and
+inactive ownership checks remain; explicit release still accepts removed ports.
 
-The [release note](docs/releases/orchestration-engine-0.183.401.md) separates
+The [release note](docs/releases/orchestration-engine-0.183.402.md) separates
 source validation from deployed browser lifecycle evidence.
 
 [Published component releases](https://github.com/PastureStack/orchestration-engine/releases)
@@ -209,7 +211,7 @@ Before publishing an Engine artifact, run the complete package gate:
 
 ```sh
 bash scripts/check-cattle-jdk25-full-package
-ENGINE_VERSION=0.183.401 bash scripts/build --release
+ENGINE_VERSION=0.183.402 bash scripts/build --release
 bash scripts/check-release-artifact dist/artifacts/cattle.jar
 ```
 
