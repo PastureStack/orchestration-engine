@@ -11,6 +11,15 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Date;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+
+import io.cattle.platform.core.model.Instance;
+import io.cattle.platform.core.model.Port;
+import io.cattle.platform.core.model.tables.records.InstanceRecord;
+import io.cattle.platform.core.model.tables.records.PortRecord;
+import io.cattle.platform.object.ObjectManager;
 
 import org.junit.Test;
 
@@ -19,6 +28,82 @@ import com.netflix.config.ConfigurationManager;
 import io.cattle.platform.eventing.model.EventVO;
 
 public class AllocatorServiceImplTest {
+
+    @Test
+    public void removedHistoricalPortsAreExcludedButActiveAndInactivePortsStillReserve() throws Exception {
+        PortRecord removed = port(19090, "removed", true);
+        PortRecord active = port(22000, "active", false);
+        PortRecord inactive = port(23000, "inactive", false);
+        PortBindingResourceRequest request = portRequest(Arrays.<Port>asList(removed, active, inactive), false);
+        assertEquals("28953", request.getInstanceId());
+        assertEquals(2, request.getPortRequests().size());
+        assertEquals(Integer.valueOf(22000), request.getPortRequests().get(0).getPublicPort());
+        assertEquals(Integer.valueOf(23000), request.getPortRequests().get(1).getPublicPort());
+    }
+
+    @Test
+    public void allRemovedHistoricalPortsProduceNoNewReservation() throws Exception {
+        assertNull(portRequest(Arrays.<Port>asList(port(19090, "removed", true),
+                port(19999, "purged", true)), false));
+    }
+
+    @Test
+    public void explicitPortReleaseStillIncludesTheRemovedRecords() throws Exception {
+        PortBindingResourceRequest request = portRequest(
+                Arrays.<Port>asList(port(19090, "removed", true)), true);
+        assertEquals(1, request.getPortRequests().size());
+        assertEquals(Integer.valueOf(19090), request.getPortRequests().get(0).getPublicPort());
+    }
+
+    private PortRecord port(int number, String state, boolean removed) {
+        PortRecord port = new PortRecord();
+        port.setPrivatePort(number);
+        port.setPublicPort(number);
+        port.setProtocol("tcp");
+        port.setState(state);
+        if (removed) {
+            port.setRemoved(new Date());
+        }
+        return port;
+    }
+
+    private PortBindingResourceRequest portRequest(final List<Port> ports, boolean explicitRelease) throws Exception {
+        AllocatorServiceImpl allocator = new AllocatorServiceImpl();
+        allocator.objectManager = (ObjectManager) Proxy.newProxyInstance(ObjectManager.class.getClassLoader(),
+                new Class<?>[] {ObjectManager.class}, (proxy, method, arguments) -> {
+                    if ("children".equals(method.getName())) {
+                        return ports; // Actual contract includes removed historical children.
+                    }
+                    throw new UnsupportedOperationException(method.getName());
+                });
+        InstanceRecord instance = new InstanceRecord();
+        instance.setId(28953L);
+        instance.setUuid("retained-sidekick");
+        final String key = "port.scheduler.image.version";
+        Object previous = ConfigurationManager.getConfigInstance().getProperty(key);
+        ConfigurationManager.getConfigInstance().setProperty(key, "v0.7.5");
+        try {
+            Method method;
+            Object[] arguments;
+            if (explicitRelease) {
+                method = AllocatorServiceImpl.class.getDeclaredMethod("populateResourceRequestFromInstanceForPort",
+                        Instance.class, String.class, String.class, String.class, List.class);
+                arguments = new Object[] {instance, "portReservation", "portPool", "v0.8.0", ports};
+            } else {
+                method = AllocatorServiceImpl.class.getDeclaredMethod("populateResourceRequestFromInstance",
+                        Instance.class, String.class, String.class, String.class);
+                arguments = new Object[] {instance, "portReservation", "portPool", "v0.8.0"};
+            }
+            method.setAccessible(true);
+            return (PortBindingResourceRequest) method.invoke(allocator, arguments);
+        } finally {
+            if (previous == null) {
+                ConfigurationManager.getConfigInstance().clearProperty(key);
+            } else {
+                ConfigurationManager.getConfigInstance().setProperty(key, previous);
+            }
+        }
+    }
 
     @Test
     public void portSchedulerVersionReadsDynamicConfigThroughWrapper() {
