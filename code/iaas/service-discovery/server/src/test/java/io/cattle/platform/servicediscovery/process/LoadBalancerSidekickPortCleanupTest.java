@@ -144,7 +144,7 @@ public class LoadBalancerSidekickPortCleanupTest {
                 assertEquals("releasePortsForInstanceUpdate",m.getName());releasedOwner=(Instance)a[0];
                 for(Object port:List.class.cast(a[1]))released.add(Port.class.cast(port));return null;
             });
-            eventService=proxy(EventService.class,(p,m,a)-> {assertEquals("publish",m.getName());invalidations++;return null;});
+            eventService=proxy(EventService.class,(p,m,a)-> {assertEquals("publish",m.getName());invalidations++;return true;});
         }
         void run() {handle(proxy(ProcessState.class,(p,m,a)-> {assertEquals("getResource",m.getName());return child;}),null);}
         @Override protected ExitReason deactivateThenRemove(Object port,Map<String,Object> data) {
