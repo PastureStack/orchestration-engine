@@ -20,6 +20,7 @@ import io.cattle.platform.eventing.model.Event;
 import io.cattle.platform.eventing.model.EventVO;
 import io.cattle.platform.iaas.event.IaasEvents;
 import io.cattle.platform.json.JsonMapper;
+import io.cattle.platform.object.util.DataAccessor;
 import io.cattle.platform.process.common.handler.AbstractObjectProcessLogic;
 import io.cattle.platform.servicediscovery.api.dao.ServiceExposeMapDao;
 import io.cattle.platform.servicediscovery.api.util.ServiceDiscoveryUtil;
@@ -89,6 +90,12 @@ public class LoadBalancerServiceUpdatePostListener extends AbstractObjectProcess
 
         List<? extends Instance> serviceContainers = expMapDao.listServiceManagedInstancesAll(service);
         for (Instance instance : serviceContainers) {
+            // LB listeners belong to the primary launch config, not sidekicks.
+            // Copying them to a shared-network sidekick creates a second port
+            // owner which cannot reserve those same ports on rollback/restart.
+            if (!isPrimaryLaunchConfig(instance)) {
+                continue;
+            }
             List<Port> toCreate = new ArrayList<>();
             List<Port> toRemove = new ArrayList<>();
             Map<String, Port> toRetain = new HashMap<>();
@@ -137,6 +144,15 @@ public class LoadBalancerServiceUpdatePostListener extends AbstractObjectProcess
                 return ports.size();
             }
         };
+    }
+
+    static boolean isPrimaryLaunchConfig(Instance instance) {
+        Object name = DataAccessor.fieldMap(instance, InstanceConstants.FIELD_LABELS)
+                .get(ServiceConstants.LABEL_SERVICE_LAUNCH_CONFIG);
+        // An explicitly identified primary may itself use container networking.
+        // Only the legacy unlabeled fallback needs the network-owner heuristic.
+        return name == null ? instance.getNetworkContainerId() == null :
+                ServiceConstants.PRIMARY_LAUNCH_CONFIG_NAME.equals(name);
     }
     
     private void updateInstanceWithNewPorts(Instance instance) {

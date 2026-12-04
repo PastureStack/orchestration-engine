@@ -220,13 +220,13 @@
     "defaultProcesses": "ebf41ab873c349656c307511712674e0db434a9c4986e08d03ec35d92bdcd6a7"
   },
   "currentSourceReview": {
-    "version": "unreleased-400-lb-v2-secondary-read",
+    "version": "unreleased-401-lb-sidekick-port-ownership",
     "status": "SOURCE_ONLY_NOT_ARTIFACT_OR_RUNTIME_ACCEPTANCE",
     "producerCommit": null,
     "sourceInputs": {
       "algorithm": "c03-source-inputs-v1",
-      "count": 508,
-      "sha256": "ea09d29e9fb3d5412a95dbc1e788485cc7d0221e0600c689cdb90e907e6a5709",
+      "count": 510,
+      "sha256": "a3c683491a8c6aebd3e922c36c50e90ec04900860bf5d2d31f85ad2d9700ea10",
       "anchors": [
         "AbstractObjectManager.java",
         "AbstractSchemaFactory.java",
@@ -345,6 +345,8 @@
         "LaunchConfiguration.java",
         "LoadBalancerImageUpgrade.java",
         "LoadBalancerServiceCreatePostListener.java",
+        "LoadBalancerServiceUpdatePostListener.java",
+        "LoadBalancerSidekickPortCleanup.java",
         "Lock.java",
         "NotWritablePostProcessor.java",
         "PortBindingAddress.java",
@@ -400,17 +402,17 @@
         " collectionAction("
       ]
     },
-    "contractSha256": "3b89dc1d972917c5ccf3321a7a3812e70360b11c456e19cdae28c3daf371c606",
+    "contractSha256": "4bb7ecf55c879b690fecb603837cd07a8c4213cda2e319cc1bde2b952e2f4820",
     "tupleCount": 1396,
-    "reviewManifest": "scripts/api-key-operation-review-0.183.400.json",
-    "reviewManifestSha256": "8d0ca5436fc5fac268690a7b1f19a020462179d3c9cb3967fea86ed303b653df",
+    "reviewManifest": "scripts/api-key-operation-review-0.183.401.json",
+    "reviewManifestSha256": "a7b45634042c70652be8dabc26665df942ceccf43fcc494b00ed8d69ed46f1d8",
     "roleFieldDelta": [],
     "typedFieldDelta": [],
     "typedBaseSchemaDelta": {},
     "dependencyDelta": [],
     "sourceMethodClassification": {
-      "newRegressionMethods": 5,
-      "newRequiredNativeCases": 5,
+      "newRegressionMethods": 12,
+      "newRequiredNativeCases": 12,
       "newProductionHttpTuples": 0
     },
     "previousReview": {
