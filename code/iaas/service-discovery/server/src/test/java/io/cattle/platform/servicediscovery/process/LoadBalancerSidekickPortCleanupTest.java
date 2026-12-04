@@ -29,6 +29,7 @@ public class LoadBalancerSidekickPortCleanupTest {
     @Test
     public void historicalSidekickRestartUsesNativePortRemovalWithoutReleasingPrimary() {
         Harness h = new Harness();
+        assertNull(DataAccessor.fieldString(h.child, ServiceConstants.FIELD_VERSION));
         h.run();
         assertEquals(Arrays.asList(h.copied), h.removed);
         assertEquals(Arrays.asList(h.copied), h.released);
@@ -57,6 +58,8 @@ public class LoadBalancerSidekickPortCleanupTest {
     @Test
     public void wrongLaunchConfigVersionCannotRepairAnotherSnapshot() {
         Harness h = new Harness();h.config.put("version","new");h.run();assertTrue(h.removed.isEmpty());
+        h=new Harness();DataAccessor.setField(h.child,"version","new");h.run();assertEquals(1,h.removed.size());
+        h=new Harness();h.child.setVersion("unknown");DataAccessor.setField(h.child,"version","old");h.run();assertTrue(h.removed.isEmpty());
     }
 
     @Test
@@ -130,7 +133,7 @@ public class LoadBalancerSidekickPortCleanupTest {
             DataAccessor.setField(owner,PortConstants.FIELD_BIND_ADDR,"0.0.0.0");
             childMap.setManaged(true);childMap.setServiceId(12L);parentMap.setManaged(true);parentMap.setServiceId(12L);
             DataAccessor.setField(child,"labels",Collections.singletonMap(ServiceConstants.LABEL_SERVICE_LAUNCH_CONFIG,"sentinel"));
-            DataAccessor.setField(child,"version","old");
+            child.setVersion("old");
             config.put("name","sentinel");config.put("version","old");
             DataAccessor.setField(service,"secondaryLaunchConfigs",Arrays.asList(config));
             expMapDao=proxy(ServiceExposeMapDao.class,(p,m,a)-> {

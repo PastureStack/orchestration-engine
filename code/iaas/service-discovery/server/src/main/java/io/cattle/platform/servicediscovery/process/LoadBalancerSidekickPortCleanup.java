@@ -100,7 +100,7 @@ public class LoadBalancerSidekickPortCleanup extends AbstractObjectProcessLogic
     static Map<String, Object> matchingSidekickConfig(Service service, Instance instance) {
         Object name = DataAccessor.fieldMap(instance, InstanceConstants.FIELD_LABELS)
                 .get(ServiceConstants.LABEL_SERVICE_LAUNCH_CONFIG);
-        String version = DataAccessor.fieldString(instance, ServiceConstants.FIELD_VERSION);
+        String version = instance.getVersion();
         if (!(name instanceof String) || ServiceConstants.PRIMARY_LAUNCH_CONFIG_NAME.equals(name) || version == null) {
             return null;
         }

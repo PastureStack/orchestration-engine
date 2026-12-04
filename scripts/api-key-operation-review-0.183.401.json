@@ -3,7 +3,7 @@
   "version": "unreleased-401-lb-sidekick-port-ownership",
   "scope": "Source-only internal lifecycle correction; not artifact or browser acceptance",
   "reviewedBaseCommit": "a57f2d95920a599c4220cb99cf7a3b7b3fd5931e",
-  "candidateSource": "6c7f5cfd54fe87f86705b10c229a4a9cc3e8a769",
+  "candidateSource": "1f8c89b71e33cade873525625cdaf4141aedc1b4",
   "producerCommit": null,
   "sourceInputs": {
     "baseline": {
@@ -186,7 +186,7 @@
     "current": {
       "algorithm": "c03-source-inputs-v1",
       "count": 510,
-      "sha256": "c860c5cf51822194f09c9c13b03b2fe588619fe7b184d5e14fdccc284ff14aa3",
+      "sha256": "a3c683491a8c6aebd3e922c36c50e90ec04900860bf5d2d31f85ad2d9700ea10",
       "anchors": [
         "AbstractObjectManager.java",
         "AbstractSchemaFactory.java",
@@ -373,7 +373,7 @@
     {
       "path": "code/iaas/service-discovery/server/src/main/java/io/cattle/platform/servicediscovery/process/LoadBalancerSidekickPortCleanup.java",
       "before": null,
-      "after": "e30098f0b0d855a7670d84b1eb8389d3237248190e83b9818015116237c025f8",
+      "after": "f217cb67aed91463f41ac6c4e238f3f9f9cfbb7049b8db8a862efebbab9208c9",
       "originalSourceSha256": null
     }
   ],
@@ -401,6 +401,6 @@
   },
   "archiveSha256": {
     "baseline": "5c1b5ca7f2754275439b8e1c0fad8a663be07b15cad5891fc255797de74ad698",
-    "candidate": "385dd2f2ba18c3b4e8465a8e2f80c99de1075e30933df163e8200244755a903f"
+    "candidate": "444370e469d44dc4765b68376d7224d0a117068e3c17e7b214eca51a12f55e89"
   }
 }

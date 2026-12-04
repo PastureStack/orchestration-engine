@@ -226,7 +226,7 @@
     "sourceInputs": {
       "algorithm": "c03-source-inputs-v1",
       "count": 510,
-      "sha256": "c860c5cf51822194f09c9c13b03b2fe588619fe7b184d5e14fdccc284ff14aa3",
+      "sha256": "a3c683491a8c6aebd3e922c36c50e90ec04900860bf5d2d31f85ad2d9700ea10",
       "anchors": [
         "AbstractObjectManager.java",
         "AbstractSchemaFactory.java",
@@ -402,10 +402,10 @@
         " collectionAction("
       ]
     },
-    "contractSha256": "d76f4816e4a2e3135d578c1adee6565c8e632539f5fe67c7d7dfdc2c4b26abce",
+    "contractSha256": "4bb7ecf55c879b690fecb603837cd07a8c4213cda2e319cc1bde2b952e2f4820",
     "tupleCount": 1396,
     "reviewManifest": "scripts/api-key-operation-review-0.183.401.json",
-    "reviewManifestSha256": "cbb6460c3061dc49247cc55c5da56cf87da581f0a8dd47d488408364468d040b",
+    "reviewManifestSha256": "a7b45634042c70652be8dabc26665df942ceccf43fcc494b00ed8d69ed46f1d8",
     "roleFieldDelta": [],
     "typedFieldDelta": [],
     "typedBaseSchemaDelta": {},
