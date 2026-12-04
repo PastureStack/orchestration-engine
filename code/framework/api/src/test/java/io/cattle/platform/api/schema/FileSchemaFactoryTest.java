@@ -620,6 +620,45 @@ public class FileSchemaFactoryTest {
         }
     }
 
+    @Test
+    public void packagedLbRoleSchemasExposeSecondaryWithoutChangingTheirPermissions() throws Exception {
+        SchemaImpl core = schema("loadBalancerService", "loadbalancerservices");
+        FieldImpl secondary = new FieldImpl();
+        secondary.setType("array[secondaryLaunchConfig]");
+        secondary.setCreate(true); secondary.setUpdate(true);
+        secondary.getAttributes().put("extendFrozenSchema", true);
+        core.getResourceFields().put("secondaryLaunchConfigs", secondary);
+        Path root = Paths.get("").toAbsolutePath();
+        while (root != null && !Files.isRegularFile(root.resolve("resources/content/schema/v1/owner.ser"))) {
+            root = root.getParent();
+        }
+        assertNotNull("Packaged frozen role schemas are required", root);
+        for (String role : List.of("owner", "member", "readonly", "restricted", "user", "admin")) {
+            String name = "schema/v1/" + role + ".ser";
+            byte[] bytes = Files.readAllBytes(root.resolve("resources/content/").resolve(name));
+            Schema before = loadSchemas(name, bytes, null).getSchema("loadBalancerService");
+            Schema after = loadSchemas(name, bytes, new SingleSchemaFactory(core)).getSchema("loadBalancerService");
+            if (before == null) {
+                assertNull(role + " cannot acquire a new resource type", after);
+                continue;
+            }
+            assertNotNull(role, after);
+            Field field = after.getResourceFields().get("secondaryLaunchConfigs");
+            assertNotNull(role, field);
+            assertEquals(role, "array[secondaryLaunchConfig]", field.getType());
+            if (before.getResourceFields().containsKey("secondaryLaunchConfigs")) {
+                assertSerializedSchemaEquals(role, before, after);
+            } else {
+                assertEquals(role, before.getCollectionMethods().contains("POST"), field.isCreate());
+                assertEquals(role, before.getResourceMethods().contains("PUT"), field.isUpdate());
+                after.getResourceFields().remove("secondaryLaunchConfigs");
+                assertSerializedSchemaEquals(role, before, after);
+            }
+        }
+        assertTrue("The parent must remain unchanged", secondary.isCreate());
+        assertTrue(secondary.isUpdate());
+    }
+
     private FileSchemaFactory loadSchemas(String resourceName, byte[] bytes, SchemaFactory parent) {
         Thread.currentThread().setContextClassLoader(new ResourceClassLoader(resourceName, bytes));
         FileSchemaFactory factory = factory(resourceName, parent);

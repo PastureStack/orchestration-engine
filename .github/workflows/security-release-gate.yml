@@ -115,6 +115,7 @@ jobs:
               },
               'io.cattle.platform.api.schema.FileSchemaFactoryTest': {
                   'exposesPersistedLbSecondaryConfigurationsInFrozenViews',
+                  'packagedLbRoleSchemasExposeSecondaryWithoutChangingTheirPermissions',
                   'readonlyLbSecondaryExposureNeverAddsWriteMethods',
                   'existingFrozenLbSecondaryRestrictionsRemainUntouched',
                   'secondaryExposureDoesNotExtendOtherFrozenTypesOrMissingCoreFields',

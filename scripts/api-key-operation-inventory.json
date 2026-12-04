@@ -220,13 +220,13 @@
     "defaultProcesses": "ebf41ab873c349656c307511712674e0db434a9c4986e08d03ec35d92bdcd6a7"
   },
   "currentSourceReview": {
-    "version": "unreleased-398-managed-lb-direction",
+    "version": "unreleased-399-lb-secondary-schema",
     "status": "SOURCE_ONLY_NOT_ARTIFACT_OR_RUNTIME_ACCEPTANCE",
     "producerCommit": null,
     "sourceInputs": {
       "algorithm": "c03-source-inputs-v1",
       "count": 508,
-      "sha256": "98d8afc623fde1b894ec05bdd5bfb9d37ce3e65154aad2d501cbd5d365bd3158",
+      "sha256": "1e24215a4e8b0b07de22e641dede2f31955830e1eb5210ba0ca1fc7e186c6a20",
       "anchors": [
         "AbstractObjectManager.java",
         "AbstractSchemaFactory.java",
@@ -400,17 +400,17 @@
         " collectionAction("
       ]
     },
-    "contractSha256": "7b608cce7762af97b68013d47ef5dd99aeb8a4dc553eba946a111249666a673d",
+    "contractSha256": "0aaebff08e828758b1c7aec0efc4fe38ac941bd62774bbd9c53ec653bcb2e29d",
     "tupleCount": 1396,
-    "reviewManifest": "scripts/api-key-operation-review-0.183.398.json",
-    "reviewManifestSha256": "68720c2bd37bd01c48b8c3ea893125aae7181601073753810a9a71ee3e4d7ea6",
+    "reviewManifest": "scripts/api-key-operation-review-0.183.399.json",
+    "reviewManifestSha256": "5f0999ace0b7e80798bf074b2f3620f20cf7e86a7cc20d5121f19de8e7f19dcf",
     "roleFieldDelta": [],
     "typedFieldDelta": [],
     "typedBaseSchemaDelta": {},
     "dependencyDelta": [],
     "sourceMethodClassification": {
-      "newRegressionMethods": 13,
-      "newRequiredNativeCases": 8,
+      "newRegressionMethods": 5,
+      "newRequiredNativeCases": 5,
       "newProductionHttpTuples": 0
     },
     "previousReview": {
