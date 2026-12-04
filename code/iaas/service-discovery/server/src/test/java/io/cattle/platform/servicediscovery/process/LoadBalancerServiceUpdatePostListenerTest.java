@@ -2,6 +2,12 @@ package io.cattle.platform.servicediscovery.process;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
+
+import io.cattle.platform.core.constants.InstanceConstants;
+import io.cattle.platform.core.constants.ServiceConstants;
+import io.cattle.platform.core.model.tables.records.InstanceRecord;
+import io.cattle.platform.object.util.DataAccessor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +15,26 @@ import java.util.List;
 import org.junit.Test;
 
 public class LoadBalancerServiceUpdatePostListenerTest {
+
+    @Test
+    public void listenerPortsBelongOnlyToPrimaryLaunchConfig() {
+        InstanceRecord instance = new InstanceRecord();
+        assertTrue(LoadBalancerServiceUpdatePostListener.isPrimaryLaunchConfig(instance));
+        DataAccessor.setField(instance, InstanceConstants.FIELD_LABELS,
+                java.util.Collections.singletonMap(ServiceConstants.LABEL_SERVICE_LAUNCH_CONFIG,
+                    ServiceConstants.PRIMARY_LAUNCH_CONFIG_NAME));
+        assertTrue(LoadBalancerServiceUpdatePostListener.isPrimaryLaunchConfig(instance));
+        instance.setNetworkContainerId(42L);
+        assertFalse(LoadBalancerServiceUpdatePostListener.isPrimaryLaunchConfig(instance));
+    }
+
+    @Test
+    public void independentNetworkSidekickDoesNotInheritPrimaryListenerPorts() {
+        InstanceRecord instance = new InstanceRecord();
+        DataAccessor.setField(instance, InstanceConstants.FIELD_LABELS,
+                java.util.Collections.singletonMap(ServiceConstants.LABEL_SERVICE_LAUNCH_CONFIG, "sentinel"));
+        assertFalse(LoadBalancerServiceUpdatePostListener.isPrimaryLaunchConfig(instance));
+    }
 
     @Test
     public void portDefinitionsReturnsEmptyListWhenMissing() {
