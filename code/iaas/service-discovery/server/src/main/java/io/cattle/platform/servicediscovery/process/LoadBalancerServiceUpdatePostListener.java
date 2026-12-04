@@ -149,8 +149,10 @@ public class LoadBalancerServiceUpdatePostListener extends AbstractObjectProcess
     static boolean isPrimaryLaunchConfig(Instance instance) {
         Object name = DataAccessor.fieldMap(instance, InstanceConstants.FIELD_LABELS)
                 .get(ServiceConstants.LABEL_SERVICE_LAUNCH_CONFIG);
-        return instance.getNetworkContainerId() == null &&
-                (name == null || ServiceConstants.PRIMARY_LAUNCH_CONFIG_NAME.equals(name));
+        // An explicitly identified primary may itself use container networking.
+        // Only the legacy unlabeled fallback needs the network-owner heuristic.
+        return name == null ? instance.getNetworkContainerId() == null :
+                ServiceConstants.PRIMARY_LAUNCH_CONFIG_NAME.equals(name);
     }
     
     private void updateInstanceWithNewPorts(Instance instance) {
