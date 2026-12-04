@@ -114,6 +114,10 @@ jobs:
                   'scopedStackReadProvesOnlyItsFreshFourFieldParentAndNeverLendsAProjectGrant',
               },
               'io.cattle.platform.api.schema.FileSchemaFactoryTest': {
+                  'exposesPersistedLbSecondaryConfigurationsInFrozenViews',
+                  'readonlyLbSecondaryExposureNeverAddsWriteMethods',
+                  'existingFrozenLbSecondaryRestrictionsRemainUntouched',
+                  'secondaryExposureDoesNotExtendOtherFrozenTypesOrMissingCoreFields',
                   'preservesCreateOnlyApiKeyFlagInThePackagedFrozenV1UserSchema',
                   'restoresOnlyNativeReadFieldInPackagedFrozenVolumeRoleSchemas',
               },

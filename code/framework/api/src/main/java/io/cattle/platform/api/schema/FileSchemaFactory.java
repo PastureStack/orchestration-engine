@@ -98,6 +98,11 @@ public class FileSchemaFactory extends AbstractSchemaFactory implements Initiali
         mergeApiKeyPolicyFields(schema, coreSchema);
         mergeApiKeyMfaPurposeOption(schema, coreSchema);
         mergeAuditLogReadFields(schema, coreSchema);
+        // A frozen LB view must expose its already persisted secondary configs.
+        // Reuse opt-in field merging without importing other types or methods.
+        if ("loadBalancerService".equals(schema.getId())) {
+            mergeOptInFields(schema, coreSchema);
+        }
         Class<?> clz =  parentSchemaFactory.getSchemaClass(schema.getId());
         if (clz == null) {
             return;
