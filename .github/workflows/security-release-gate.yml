@@ -774,6 +774,11 @@ jobs:
                   'listenerPortsBelongOnlyToPrimaryLaunchConfig',
                   'independentNetworkSidekickDoesNotInheritPrimaryListenerPorts',
               },
+              'io.cattle.platform.allocator.service.impl.AllocatorServiceImplTest': {
+                  'removedHistoricalPortsAreExcludedButActiveAndInactivePortsStillReserve',
+                  'allRemovedHistoricalPortsProduceNoNewReservation',
+                  'explicitPortReleaseStillIncludesTheRemovedRecords',
+              },
               'io.cattle.platform.servicediscovery.process.LoadBalancerSidekickPortCleanupTest': {
                   'historicalSidekickRestartUsesNativePortRemovalWithoutReleasingPrimary',
                   'cleanupIsIdempotentAfterLegacyCopiesAreRemoved',
