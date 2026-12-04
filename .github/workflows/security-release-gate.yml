@@ -770,6 +770,13 @@ jobs:
                   'privilegedProjectClientsKeepPluginStorage',
                   'pullTaskStorageRemainsPrivateWithoutRemovingTypedStatus',
               },
+              'io.cattle.platform.schema.processor.LoadBalancerSecondarySchemaAuthorizationTest': {
+                  'shippedV2RoleOverlaysExposeCanonicalSecondaryWithoutAddingWriteAuthority',
+                  'actualV2FormatterRetainsNonemptyPersistedSidekickForEveryReadableRole',
+                  'emptyAndNullCanonicalSecondaryRemainDistinctAndNeverBorrowUpgradeHistory',
+                  'explicitDenyForOtherServiceKindsAndReadonlyMethodsRemainUntouched',
+                  'authorizationAmendmentIsExactlyOneReadOnlyField',
+              },
               'io.cattle.platform.schema.processor.VolumeNativeSchemaAuthorizationTest': {
                   'currentRoleOverlaysExposeNativeClassificationWithoutGrantingMutation',
                   'readonlyPipelinePreservesCrudWhileRetainingServerOwnedNativeReadField',
