@@ -81,6 +81,9 @@ public class LoadBalancerSidekickPortCleanupTest {
         child.setProtocol("tcp");DataAccessor.setField(child,PortConstants.FIELD_BIND_ADDR,"127.0.0.2");
         DataAccessor.setField(parent,PortConstants.FIELD_BIND_ADDR,"127.0.0.1");
         assertTrue(LoadBalancerSidekickPortCleanup.staleInheritedPorts(Arrays.<Port>asList(child),Arrays.<Port>asList(parent),Collections.<String>emptyList()).isEmpty());
+        DataAccessor.setField(parent,PortConstants.FIELD_BIND_ADDR,null);
+        DataAccessor.setField(child,PortConstants.FIELD_BIND_ADDR,"::");
+        assertTrue(LoadBalancerSidekickPortCleanup.staleInheritedPorts(Arrays.<Port>asList(child),Arrays.<Port>asList(parent),Collections.<String>emptyList()).isEmpty());
     }
 
     @Test
@@ -124,6 +127,7 @@ public class LoadBalancerSidekickPortCleanupTest {
             parent.setId(11L);parent.setAccountId(5L);parent.setState("running");
             child.setDeploymentUnitUuid("unit");parent.setDeploymentUnitUuid("unit");
             service.setId(12L);service.setAccountId(5L);service.setKind("loadBalancerService");
+            DataAccessor.setField(owner,PortConstants.FIELD_BIND_ADDR,"0.0.0.0");
             childMap.setManaged(true);childMap.setServiceId(12L);parentMap.setManaged(true);parentMap.setServiceId(12L);
             DataAccessor.setField(child,"labels",Collections.singletonMap(ServiceConstants.LABEL_SERVICE_LAUNCH_CONFIG,"sentinel"));
             DataAccessor.setField(child,"version","old");

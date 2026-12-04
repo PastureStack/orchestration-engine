@@ -113,21 +113,35 @@ public class LoadBalancerSidekickPortCleanup extends AbstractObjectProcessLogic
         Set<String> ownPorts = new HashSet<>();
         for (Port port : parent) {
             if (port.getRemoved() == null && CommonStatesConstants.ACTIVE.equals(port.getState())) {
-                ownerPorts.add(new PortSpec(port).toSpec());
+                ownerPorts.add(portIdentity(new PortSpec(port)));
             }
         }
         for (String definition : declared) {
-            ownPorts.add(new PortSpec(definition).toSpec());
+            ownPorts.add(portIdentity(new PortSpec(definition)));
         }
         List<Port> stale = new ArrayList<>();
         for (Port port : child) {
-            String spec = new PortSpec(port).toSpec();
+            String spec = portIdentity(new PortSpec(port));
             if (port.getRemoved() == null && port.getPublicPort() != null &&
                     ownerPorts.contains(spec) && !ownPorts.contains(spec)) {
                 stale.add(port);
             }
         }
         return stale;
+    }
+
+    static String portIdentity(PortSpec spec) {
+        // The scheduler materializes the default IPv4 binding as 0.0.0.0;
+        // old unreserved copies may still have null. Match those defaults only,
+        // retaining specific IPv4/IPv6 addresses and distinct protocols.
+        if (spec.getIpAddress() == null || spec.getIpAddress().isEmpty() ||
+                "0.0.0.0".equals(spec.getIpAddress())) {
+            spec.setIpAddress(null);
+        }
+        if (spec.getProtocol() == null || spec.getProtocol().isEmpty()) {
+            spec.setProtocol("tcp");
+        }
+        return spec.toSpec();
     }
 
     @Override public String[] getProcessNames() { return new String[] {InstanceConstants.PROCESS_START}; }
